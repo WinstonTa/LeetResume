@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WinstonTa/LeetResume/schema/leetcode-index.schema.json",
+  "title": "LeetResume index",
+  "description": "Contract between the LeetResume extension (writer) and the LeetWinston site (reader). Contains raw facts only: totals, difficulty splits and streaks are derived by consumers, never stored. Source code lives in separate files referenced by `solutions[lang].path`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "timezone", "updatedAt", "problems", "activity"],
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "Bumped only on breaking changes. Readers must reject unknown major versions."
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "IANA timezone of the user (e.g. America/Los_Angeles). `activity[].date` is a calendar date in this zone, which is what streaks are computed from."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "problems": {
+      "type": "object",
+      "description": "Keyed by LeetCode titleSlug, which is stable and URL-safe.",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": { "$ref": "#/$defs/problem" }
+    },
+    "activity": {
+      "type": "array",
+      "description": "Append-only log of accepted solves, oldest first. Re-solving a problem appends a new entry rather than rewriting history, so heatmaps and streaks stay correct. Entries are deduplicated by `submissionId`.",
+      "items": { "$ref": "#/$defs/activityEntry" }
+    }
+  },
+  "$defs": {
+    "problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frontendId", "title", "difficulty", "tags", "featured", "solutions"],
+      "properties": {
+        "frontendId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display id as LeetCode shows it. A string because it is not always numeric (e.g. \"LCP 01\")."
+        },
+        "questionId": {
+          "type": "string",
+          "description": "LeetCode's internal numeric id. Optional; lets us detect a renamed slug."
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "difficulty": { "enum": ["Easy", "Medium", "Hard"] },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "LeetCode topic tag display names, e.g. \"Hash Table\"."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Shown by default on the portfolio."
+        },
+        "solutions": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "One entry per language, keyed by LeetCode's language slug (python3, cpp, java, ...). Re-solving in the same language replaces that entry.",
+          "propertyNames": { "pattern": "^[a-z0-9_+#]+$" },
+          "additionalProperties": { "$ref": "#/$defs/solution" }
+        },
+        "notes": { "$ref": "#/$defs/notes" }
+      }
+    },
+    "solution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "submittedAt"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^problems/[^/]+/[^/]+$",
+          "description": "Repo-relative path of the source file."
+        },
+        "submittedAt": { "type": "integer", "minimum": 0, "description": "Unix seconds of the accepted submission." },
+        "submissionId": { "type": "string" },
+        "runtime": { "type": "string" },
+        "memory": { "type": "string" }
+      }
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The author's own engineering write-up. Every field is optional so partial notes are valid.",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Algorithmic pattern, e.g. \"two-pointers\". Free text with autocomplete from a built-in vocabulary, so filters group well."
+        },
+        "timeComplexity": { "type": "string", "maxLength": 40 },
+        "spaceComplexity": { "type": "string", "maxLength": 40 },
+        "takeaway": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "One or two sentences a recruiter can read in five seconds."
+        },
+        "thoughtProcess": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Markdown. How the author reasoned: first instinct, dead ends, the insight. Drafted while solving, then edited."
+        },
+        "approaches": {
+          "type": "array",
+          "maxItems": 6,
+          "description": "Progression of approaches, e.g. brute force then optimised.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+              "kind": { "enum": ["brute-force", "improved", "optimal", "alternative"] },
+              "timeComplexity": { "type": "string", "maxLength": 40 },
+              "spaceComplexity": { "type": "string", "maxLength": 40 },
+              "summary": { "type": "string", "maxLength": 600 }
+            }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "activityEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "date", "at", "lang", "submissionId"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Calendar date of the accepted submission in the index `timezone`."
+        },
+        "at": { "type": "integer", "minimum": 0, "description": "Unix seconds." },
+        "lang": { "type": "string" },
+        "submissionId": { "type": "string", "minLength": 1 },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Submissions made on this problem in the session leading to this accept, including the accepted one."
+        },
+        "failedStatuses": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Verdicts of the earlier failed attempts, e.g. [\"Wrong Answer\", \"Time Limit Exceeded\"]."
+        },
+        "elapsedSec": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds from first opening the problem to this accept (best effort)."
+        }
+      }
+    }
+  }
+}
