@@ -11,6 +11,84 @@ export type PageMessage =
 /** Sent from the bridge to the background service worker. */
 export type RuntimeMessage = { type: 'solve-captured'; solve: CapturedSolve };
 
+const MAX_CODE_LENGTH = 1_000_000;
+const LANG_RE = /^[a-z0-9_+#]{1,50}$/;
+const optionalString = (v: unknown, max: number): string | undefined =>
+  typeof v === 'string' && v.length <= max ? v : undefined;
+const optionalPercentile = (v: unknown): number | undefined => toPercentile(v);
+
+/**
+ * Validates and rebuilds a captured solve received by the background worker.
+ * The sender is already known to be this extension, but the content came from
+ * web responses, so shape and size are checked before anything is stored.
+ */
+export function parseCapturedSolve(data: unknown): CapturedSolve | null {
+  if (!isRecord(data)) return null;
+  const d = data;
+  if (typeof d.submissionId !== 'string' || !ID_RE.test(d.submissionId)) return null;
+  if (typeof d.slug !== 'string' || !SLUG_RE.test(d.slug) || d.slug.length > 200) return null;
+  if (typeof d.questionId !== 'string' || d.questionId.length === 0 || d.questionId.length > 20) return null;
+  if (typeof d.frontendId !== 'string' || d.frontendId.length === 0 || d.frontendId.length > 40) return null;
+  if (typeof d.title !== 'string' || d.title.length === 0 || d.title.length > 200) return null;
+  if (d.difficulty !== 'Easy' && d.difficulty !== 'Medium' && d.difficulty !== 'Hard') return null;
+  if (!Array.isArray(d.tags) || d.tags.length > 30 || !d.tags.every((t) => typeof t === 'string' && t.length > 0 && t.length <= 80)) {
+    return null;
+  }
+  if (typeof d.isPaidOnly !== 'boolean') return null;
+  if (typeof d.lang !== 'string' || !LANG_RE.test(d.lang)) return null;
+  if (typeof d.code !== 'string' || d.code.length > MAX_CODE_LENGTH) return null;
+  if (typeof d.submittedAt !== 'number' || !Number.isInteger(d.submittedAt) || d.submittedAt <= 0) return null;
+  if (typeof d.attempts !== 'number' || !Number.isInteger(d.attempts) || d.attempts < 1) return null;
+  if (
+    !Array.isArray(d.failedStatuses) ||
+    d.failedStatuses.length > 20 ||
+    !d.failedStatuses.every((s) => typeof s === 'string' && s.length <= 100)
+  ) {
+    return null;
+  }
+
+  const runtimePercentile = optionalPercentile(d.runtimePercentile);
+  const memoryPercentile = optionalPercentile(d.memoryPercentile);
+  const hasPercentile = runtimePercentile !== undefined || memoryPercentile !== undefined;
+  const percentilesAt =
+    typeof d.percentilesAt === 'number' && Number.isInteger(d.percentilesAt) && d.percentilesAt > 0 ? d.percentilesAt : undefined;
+  // The contract requires a measured-at time with any percentile; a solve without one cannot be stored.
+  if (hasPercentile && percentilesAt === undefined) return null;
+  const elapsedSec =
+    typeof d.elapsedSec === 'number' && Number.isInteger(d.elapsedSec) && d.elapsedSec >= 0 ? d.elapsedSec : undefined;
+
+  const runtime = optionalString(d.runtime, 40);
+  const memory = optionalString(d.memory, 40);
+  return {
+    submissionId: d.submissionId,
+    slug: d.slug,
+    questionId: d.questionId,
+    frontendId: d.frontendId,
+    title: d.title,
+    difficulty: d.difficulty,
+    tags: d.tags as string[],
+    isPaidOnly: d.isPaidOnly,
+    lang: d.lang,
+    code: d.code,
+    submittedAt: d.submittedAt,
+    ...(runtime !== undefined ? { runtime } : {}),
+    ...(memory !== undefined ? { memory } : {}),
+    ...(runtimePercentile !== undefined ? { runtimePercentile } : {}),
+    ...(memoryPercentile !== undefined ? { memoryPercentile } : {}),
+    ...(hasPercentile ? { percentilesAt } : {}),
+    attempts: d.attempts,
+    failedStatuses: d.failedStatuses as string[],
+    ...(elapsedSec !== undefined ? { elapsedSec } : {}),
+  };
+}
+
+/** Validates a message arriving at the background worker. */
+export function parseRuntimeMessage(data: unknown): RuntimeMessage | null {
+  if (!isRecord(data) || data.type !== 'solve-captured') return null;
+  const solve = parseCapturedSolve(data.solve);
+  return solve ? { type: 'solve-captured', solve } : null;
+}
+
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 const ID_RE = /^\d{1,15}$/;
