@@ -10,6 +10,11 @@ export interface Solution {
   submissionId?: string;
   runtime?: string;
   memory?: string;
+  /** 0-100. A snapshot taken at `percentilesAt`. */
+  runtimePercentile?: number;
+  memoryPercentile?: number;
+  /** Unix seconds when the percentiles were measured. Present whenever a percentile is. */
+  percentilesAt?: number;
 }
 
 export interface Approach {

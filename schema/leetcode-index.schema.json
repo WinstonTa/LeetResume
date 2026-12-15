@@ -73,6 +73,10 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["path", "submittedAt"],
+      "dependentRequired": {
+        "runtimePercentile": ["percentilesAt"],
+        "memoryPercentile": ["percentilesAt"]
+      },
       "properties": {
         "path": {
           "type": "string",
@@ -82,7 +86,24 @@
         "submittedAt": { "type": "integer", "minimum": 0, "description": "Unix seconds of the accepted submission." },
         "submissionId": { "type": "string" },
         "runtime": { "type": "string" },
-        "memory": { "type": "string" }
+        "memory": { "type": "string" },
+        "runtimePercentile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Share of accepted submissions this one beat on runtime, as reported by LeetCode when it was judged. A snapshot: LeetCode's distribution moves over time."
+        },
+        "memoryPercentile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Same as runtimePercentile, for memory."
+        },
+        "percentilesAt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Unix seconds when the percentiles were measured (the judge's finish time). Required whenever a percentile is present, so readers can show how stale the figure is."
+        }
       }
     },
     "notes": {
