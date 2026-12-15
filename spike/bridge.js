@@ -1,6 +1,43 @@
 // ISOLATED world. Receives only a submission id from the page, then does the
 // GraphQL lookups itself so nothing the page says is trusted for solution data.
 (() => {
+  // Mirror every log line into a hidden <pre> shared with the MAIN-world script.
+  const console = (() => {
+    const real = window.console;
+    const sink = () => {
+      let el = document.getElementById("__spike_log");
+      if (!el) {
+        el = document.createElement("pre");
+        el.id = "__spike_log";
+        el.hidden = true;
+        document.documentElement.appendChild(el);
+      }
+      return el;
+    };
+    const fmt = (a) =>
+      a
+        .map((x) => {
+          if (typeof x === "string") return x;
+          try {
+            return JSON.stringify(x);
+          } catch {
+            return String(x);
+          }
+        })
+        .join(" ");
+    const rec = (a) => {
+      try {
+        sink().textContent += fmt(a) + "\n";
+      } catch {}
+    };
+    return {
+      log: (...a) => (real.log(...a), rec(a)),
+      warn: (...a) => (real.warn(...a), rec(a)),
+      error: (...a) => (real.error(...a), rec(a)),
+      group: (...a) => (real.group(...a), rec(a)),
+      groupEnd: () => real.groupEnd(),
+    };
+  })();
   const TAG = "[spike:bridge]";
   const CHANNEL = "leetresume-spike";
   // LeetCode status codes we expect to be terminal (10 = Accepted).
