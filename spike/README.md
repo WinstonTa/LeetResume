@@ -18,12 +18,6 @@ Answers one question before we build anything: **does the planned capture path w
 1. Chrome → `chrome://extensions` → enable Developer mode → **Load unpacked** (or press the reload icon if already loaded) → select this `spike/` folder.
 2. Open `https://leetcode.com/problems/two-sum/` while signed in, **reload the page once**, open DevTools → Console, filter on `[spike`.
 3. Submit a wrong solution, then an accepted one. Use **Submit**, not Run.
-4. Copy the whole run to your clipboard by pasting this into the DevTools console, then paste the result to Claude:
-
-   ```js
-   copy(document.getElementById('__spike_log').textContent)
-   ```
-
-   (If `copy` is unavailable, use `console.log(document.getElementById('__spike_log').textContent)` and select the output.) The spike logs code length only, never your code.
+4. Click the **Copy spike log** button at the bottom-right of the LeetCode page, then paste into Claude. If the clipboard is blocked, a text box appears with the log selected: press Ctrl+C. The spike logs code length only, never your code. (DevTools `copy()` is unreliable here, so the page button replaces it.)
 
 Delete this folder once the findings are folded into the real extension.

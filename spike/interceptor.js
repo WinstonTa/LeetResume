@@ -41,7 +41,8 @@
   })();
   const TAG = "[spike:main]";
   const CHANNEL = "leetresume-spike";
-  const CHECK_RE = /\/submissions\/detail\/(\d+)\/check\/?/;
+  // LeetCode now polls /submissions/detail/<id>/v2/check/ (older: .../check/).
+  const CHECK_RE = /\/submissions\/detail\/(\d+)\/(?:v2\/)?check\/?/;
   const SUBMIT_RE = /\/problems\/([^/]+)\/submit\/?/;
   const seenTerminal = new Set();
   const seenPaths = new Set();
@@ -75,6 +76,10 @@
   const handleCheck = (id, body) => {
     // Pending polls have state PENDING/STARTED; only a terminal SUCCESS carries a verdict.
     console.log(TAG, "check poll", id, body && body.state, body && body.status_msg);
+    // Learn the v2 payload shape (truncated; contains verdict data, not your code).
+    try {
+      console.log(TAG, "check body", JSON.stringify(body).slice(0, 700));
+    } catch {}
     if (!body || body.state !== "SUCCESS") return;
     if (seenTerminal.has(id)) return;
     seenTerminal.add(id);

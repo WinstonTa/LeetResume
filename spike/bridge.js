@@ -40,8 +40,10 @@
   })();
   const TAG = "[spike:bridge]";
   const CHANNEL = "leetresume-spike";
-  // LeetCode status codes we expect to be terminal (10 = Accepted).
-  const TERMINAL = new Set([10, 11, 12, 13, 14, 15, 16, 20]);
+  // Terminal verdicts (10 = Accepted). Round 2 showed statusCode 16 arrives ~130ms
+  // after submit for both a wrong and an accepted solution, so it must mean
+  // "still judging": keep polling through it.
+  const TERMINAL = new Set([10, 11, 12, 13, 14, 15, 20]);
 
   const csrf = () => (document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/) || [])[1] || "";
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -133,6 +135,30 @@
       console.log(TAG, "verdict seen via check endpoint:", d.payload.statusMsg, d.payload.submissionId);
     }
   });
+
+  // On-page copy button: a real click gives clipboard permission, unlike DevTools copy().
+  const button = document.createElement("button");
+  button.textContent = "Copy spike log";
+  button.style.cssText =
+    "position:fixed;right:12px;bottom:12px;z-index:2147483647;padding:8px 12px;background:#111;color:#fff;" +
+    "border:1px solid #888;border-radius:6px;font:12px sans-serif;cursor:pointer";
+  button.addEventListener("click", async () => {
+    const el = document.getElementById("__spike_log");
+    const text = el ? el.textContent : "(log is empty)";
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = `Copied ${text.split("\n").length - 1} lines`;
+    } catch {
+      // Fallback: show the text selected so Ctrl+C works.
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;right:12px;bottom:56px;width:460px;height:260px;z-index:2147483647";
+      document.documentElement.appendChild(ta);
+      ta.select();
+      button.textContent = "Press Ctrl+C now";
+    }
+  });
+  document.documentElement.appendChild(button);
 
   console.log(TAG, "ready");
 })();
