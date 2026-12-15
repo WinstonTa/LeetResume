@@ -17,7 +17,10 @@
           "submittedAt": 1781000000,
           "submissionId": "1400000001",
           "runtime": "42 ms",
-          "memory": "17.4 MB"
+          "memory": "17.4 MB",
+          "runtimePercentile": 69.11,
+          "memoryPercentile": 54.57,
+          "percentilesAt": 1781000000
         }
       },
       "notes": {

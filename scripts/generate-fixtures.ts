@@ -181,6 +181,9 @@ function solve(entry: Entry, at: number, lang: string) {
     submissionId,
     runtime: `${int(0, 180)} ms`,
     memory: `${(10 + rand() * 30).toFixed(1)} MB`,
+    runtimePercentile: Math.round(rand() * 10000) / 100,
+    memoryPercentile: Math.round(rand() * 10000) / 100,
+    percentilesAt: at,
   };
   if (existing) {
     existing.solutions[lang] = solutionEntry;
@@ -263,7 +266,7 @@ const minimal: LeetcodeIndex = {
       tags: ['Array', 'Hash Table'],
       featured: true,
       solutions: {
-        python3: { path: solutionPath('1', 'two-sum', 'python3'), submittedAt: AT, submissionId: '1400000001', runtime: '42 ms', memory: '17.4 MB' },
+        python3: { path: solutionPath('1', 'two-sum', 'python3'), submittedAt: AT, submissionId: '1400000001', runtime: '42 ms', memory: '17.4 MB', runtimePercentile: 69.11, memoryPercentile: 54.57, percentilesAt: AT },
       },
       notes: { pattern: 'hash-map', timeComplexity: 'O(n)', spaceComplexity: 'O(n)', takeaway: 'One pass, look up the complement.' },
     },
@@ -291,6 +294,8 @@ const invalid: Record<string, unknown> = {
   'out-of-order': edit((m, a) => { m.activity.unshift({ ...a, submissionId: '1400000002', at: AT + 100, date: localDate(AT + 100, TZ) }); }),
   'lang-not-in-solutions': edit((_m, a) => { a.lang = 'cpp'; }),
   'bad-timezone': { ...clone(minimal), timezone: 'Mars/Olympus_Mons' },
+  'percentile-out-of-range': edit((_m, _a, p) => { p.solutions['python3']!.runtimePercentile = 101; }),
+  'percentile-without-timestamp': edit((_m, _a, p) => { delete p.solutions['python3']!.percentilesAt; }),
 };
 
 mkdirSync(path.join(root, 'invalid'), { recursive: true });

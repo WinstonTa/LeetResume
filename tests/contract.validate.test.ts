@@ -41,6 +41,8 @@ describe('validateIndex: rejects invalid input', () => {
     'out-of-order': /chronological/,
     'lang-not-in-solutions': /missing from problems/,
     'bad-timezone': /not a valid IANA zone/,
+    'percentile-out-of-range': /<= 100/,
+    'percentile-without-timestamp': /percentilesAt/,
   };
 
   it('has an expectation for every invalid fixture file', () => {
