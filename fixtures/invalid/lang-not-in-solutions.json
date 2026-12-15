@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "timezone": "America/Los_Angeles",
+  "updatedAt": "2026-06-09T10:13:20.000Z",
+  "problems": {
+    "two-sum": {
+      "frontendId": "1",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "featured": true,
+      "solutions": {
+        "python3": {
+          "path": "problems/0001-two-sum/solution.py",
+          "submittedAt": 1781000000,
+          "submissionId": "1400000001",
+          "runtime": "42 ms",
+          "memory": "17.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "One pass, look up the complement."
+      }
+    }
+  },
+  "activity": [
+    {
+      "slug": "two-sum",
+      "date": "2026-06-09",
+      "at": 1781000000,
+      "lang": "cpp",
+      "submissionId": "1400000001",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6314 @@
+{
+  "version": 1,
+  "timezone": "America/Los_Angeles",
+  "updatedAt": "2026-12-15T05:56:03.000Z",
+  "problems": {
+    "largest-rectangle-in-histogram": {
+      "frontendId": "84",
+      "title": "Largest Rectangle in Histogram",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0084-largest-rectangle-in-histogram/solution.py",
+          "submittedAt": 1780384130,
+          "submissionId": "1400000044",
+          "runtime": "109 ms",
+          "memory": "19.1 MB"
+        },
+        "cpp": {
+          "path": "problems/0084-largest-rectangle-in-histogram/solution.cpp",
+          "submittedAt": 1792219430,
+          "submissionId": "1400005756",
+          "runtime": "162 ms",
+          "memory": "14.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "two-pointers",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Largest Rectangle in Histogram."
+      }
+    },
+    "practice-problem-2076": {
+      "frontendId": "2076",
+      "title": "Practice Problem 2076",
+      "difficulty": "Medium",
+      "tags": [
+        "Stack",
+        "Sorting"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2076-practice-problem-2076/solution.cpp",
+          "submittedAt": 1780383492,
+          "submissionId": "1400000076",
+          "runtime": "4 ms",
+          "memory": "17.4 MB"
+        },
+        "python3": {
+          "path": "problems/2076-practice-problem-2076/solution.py",
+          "submittedAt": 1795670039,
+          "submissionId": "1400007866",
+          "runtime": "39 ms",
+          "memory": "19.1 MB"
+        },
+        "java": {
+          "path": "problems/2076-practice-problem-2076/solution.java",
+          "submittedAt": 1796009937,
+          "submissionId": "1400007964",
+          "runtime": "136 ms",
+          "memory": "30.3 MB"
+        }
+      }
+    },
+    "practice-problem-2058": {
+      "frontendId": "2058",
+      "title": "Practice Problem 2058",
+      "difficulty": "Medium",
+      "tags": [
+        "Heap (Priority Queue)",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2058-practice-problem-2058/solution.py",
+          "submittedAt": 1780371929,
+          "submissionId": "1400000128",
+          "runtime": "138 ms",
+          "memory": "22.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2058."
+      }
+    },
+    "practice-problem-2059": {
+      "frontendId": "2059",
+      "title": "Practice Problem 2059",
+      "difficulty": "Easy",
+      "tags": [
+        "Stack",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2059-practice-problem-2059/solution.cpp",
+          "submittedAt": 1780891620,
+          "submissionId": "1400000300",
+          "runtime": "92 ms",
+          "memory": "33.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "bfs",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2059."
+      }
+    },
+    "course-schedule": {
+      "frontendId": "207",
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph",
+        "Topological Sort"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0207-course-schedule/solution.py",
+          "submittedAt": 1794456676,
+          "submissionId": "1400006957",
+          "runtime": "179 ms",
+          "memory": "32.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "heap",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Course Schedule."
+      }
+    },
+    "permutations": {
+      "frontendId": "46",
+      "title": "Permutations",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0046-permutations/solution.py",
+          "submittedAt": 1780623644,
+          "submissionId": "1400000236",
+          "runtime": "72 ms",
+          "memory": "27.9 MB"
+        }
+      }
+    },
+    "practice-problem-2069": {
+      "frontendId": "2069",
+      "title": "Practice Problem 2069",
+      "difficulty": "Easy",
+      "tags": [
+        "Sorting",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2069-practice-problem-2069/solution.py",
+          "submittedAt": 1780628964,
+          "submissionId": "1400000266",
+          "runtime": "55 ms",
+          "memory": "10.6 MB"
+        },
+        "cpp": {
+          "path": "problems/2069-practice-problem-2069/solution.cpp",
+          "submittedAt": 1794636770,
+          "submissionId": "1400007083",
+          "runtime": "3 ms",
+          "memory": "33.5 MB"
+        }
+      }
+    },
+    "find-minimum-in-rotated-sorted-array": {
+      "frontendId": "153",
+      "title": "Find Minimum in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/0153-find-minimum-in-rotated-sorted-array/solution.cpp",
+          "submittedAt": 1781235807,
+          "submissionId": "1400000350",
+          "runtime": "166 ms",
+          "memory": "12.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "greedy",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Find Minimum in Rotated Sorted Array."
+      }
+    },
+    "subarray-sum-equals-k": {
+      "frontendId": "560",
+      "title": "Subarray Sum Equals K",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Prefix Sum"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0560-subarray-sum-equals-k/solution.py",
+          "submittedAt": 1781330612,
+          "submissionId": "1400000390",
+          "runtime": "30 ms",
+          "memory": "19.0 MB"
+        },
+        "java": {
+          "path": "problems/0560-subarray-sum-equals-k/solution.java",
+          "submittedAt": 1797131262,
+          "submissionId": "1400008576",
+          "runtime": "20 ms",
+          "memory": "38.3 MB"
+        }
+      }
+    },
+    "practice-problem-2131": {
+      "frontendId": "2131",
+      "title": "Practice Problem 2131",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2131-practice-problem-2131/solution.java",
+          "submittedAt": 1781326064,
+          "submissionId": "1400000417",
+          "runtime": "178 ms",
+          "memory": "10.2 MB"
+        }
+      }
+    },
+    "practice-problem-2075": {
+      "frontendId": "2075",
+      "title": "Practice Problem 2075",
+      "difficulty": "Easy",
+      "tags": [
+        "Heap (Priority Queue)",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2075-practice-problem-2075/solution.py",
+          "submittedAt": 1781497639,
+          "submissionId": "1400000469",
+          "runtime": "113 ms",
+          "memory": "15.8 MB"
+        },
+        "java": {
+          "path": "problems/2075-practice-problem-2075/solution.java",
+          "submittedAt": 1793930011,
+          "submissionId": "1400006687",
+          "runtime": "154 ms",
+          "memory": "17.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "bfs",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Practice Problem 2075."
+      }
+    },
+    "practice-problem-2089": {
+      "frontendId": "2089",
+      "title": "Practice Problem 2089",
+      "difficulty": "Easy",
+      "tags": [
+        "Heap (Priority Queue)",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2089-practice-problem-2089/solution.cpp",
+          "submittedAt": 1781591626,
+          "submissionId": "1400000481",
+          "runtime": "164 ms",
+          "memory": "13.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "binary-search",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2089."
+      }
+    },
+    "practice-problem-2102": {
+      "frontendId": "2102",
+      "title": "Practice Problem 2102",
+      "difficulty": "Easy",
+      "tags": [
+        "Stack",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2102-practice-problem-2102/solution.cpp",
+          "submittedAt": 1781659673,
+          "submissionId": "1400000520",
+          "runtime": "26 ms",
+          "memory": "25.2 MB"
+        }
+      }
+    },
+    "lru-cache": {
+      "frontendId": "146",
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Linked List",
+        "Design",
+        "Doubly-Linked List"
+      ],
+      "featured": true,
+      "solutions": {
+        "cpp": {
+          "path": "problems/0146-lru-cache/solution.cpp",
+          "submittedAt": 1781664914,
+          "submissionId": "1400000578",
+          "runtime": "41 ms",
+          "memory": "33.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "design",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(capacity)",
+        "takeaway": "Hash map for lookup plus a doubly linked list for recency order gives O(1) get and put.",
+        "thoughtProcess": "Need O(1) lookup *and* O(1) \"move to most recent\" and \"evict oldest\". A map alone cannot order; a list alone cannot look up.\n\nCombine them: the map stores key -> list node. Sentinel head/tail nodes remove all the null-pointer edge cases."
+      }
+    },
+    "practice-problem-2078": {
+      "frontendId": "2078",
+      "title": "Practice Problem 2078",
+      "difficulty": "Hard",
+      "tags": [
+        "Greedy",
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2078-practice-problem-2078/solution.py",
+          "submittedAt": 1781763305,
+          "submissionId": "1400000601",
+          "runtime": "70 ms",
+          "memory": "22.7 MB"
+        }
+      }
+    },
+    "practice-problem-2104": {
+      "frontendId": "2104",
+      "title": "Practice Problem 2104",
+      "difficulty": "Hard",
+      "tags": [
+        "Heap (Priority Queue)",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2104-practice-problem-2104/solution.py",
+          "submittedAt": 1781853116,
+          "submissionId": "1400000659",
+          "runtime": "30 ms",
+          "memory": "21.6 MB"
+        },
+        "cpp": {
+          "path": "problems/2104-practice-problem-2104/solution.cpp",
+          "submittedAt": 1795309824,
+          "submissionId": "1400007634",
+          "runtime": "147 ms",
+          "memory": "25.6 MB"
+        }
+      }
+    },
+    "practice-problem-2045": {
+      "frontendId": "2045",
+      "title": "Practice Problem 2045",
+      "difficulty": "Easy",
+      "tags": [
+        "Greedy",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2045-practice-problem-2045/solution.py",
+          "submittedAt": 1781852090,
+          "submissionId": "1400000671",
+          "runtime": "48 ms",
+          "memory": "30.5 MB"
+        },
+        "java": {
+          "path": "problems/2045-practice-problem-2045/solution.java",
+          "submittedAt": 1797058625,
+          "submissionId": "1400008512",
+          "runtime": "159 ms",
+          "memory": "21.1 MB"
+        }
+      },
+      "notes": {
+        "pattern": "backtracking",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2045."
+      }
+    },
+    "practice-problem-2072": {
+      "frontendId": "2072",
+      "title": "Practice Problem 2072",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2072-practice-problem-2072/solution.cpp",
+          "submittedAt": 1781836522,
+          "submissionId": "1400000722",
+          "runtime": "87 ms",
+          "memory": "24.8 MB"
+        }
+      }
+    },
+    "practice-problem-2043": {
+      "frontendId": "2043",
+      "title": "Practice Problem 2043",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2043-practice-problem-2043/solution.py",
+          "submittedAt": 1794624723,
+          "submissionId": "1400007031",
+          "runtime": "45 ms",
+          "memory": "16.9 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2043."
+      }
+    },
+    "practice-problem-2068": {
+      "frontendId": "2068",
+      "title": "Practice Problem 2068",
+      "difficulty": "Easy",
+      "tags": [
+        "Greedy",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2068-practice-problem-2068/solution.py",
+          "submittedAt": 1782004655,
+          "submissionId": "1400000781",
+          "runtime": "47 ms",
+          "memory": "22.6 MB"
+        },
+        "java": {
+          "path": "problems/2068-practice-problem-2068/solution.java",
+          "submittedAt": 1796955644,
+          "submissionId": "1400008382",
+          "runtime": "46 ms",
+          "memory": "31.9 MB"
+        }
+      },
+      "notes": {
+        "pattern": "sliding-window",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2068."
+      }
+    },
+    "practice-problem-2128": {
+      "frontendId": "2128",
+      "title": "Practice Problem 2128",
+      "difficulty": "Hard",
+      "tags": [
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2128-practice-problem-2128/solution.cpp",
+          "submittedAt": 1786348204,
+          "submissionId": "1400003405",
+          "runtime": "148 ms",
+          "memory": "39.4 MB"
+        },
+        "python3": {
+          "path": "problems/2128-practice-problem-2128/solution.py",
+          "submittedAt": 1785308216,
+          "submissionId": "1400002542",
+          "runtime": "14 ms",
+          "memory": "17.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "binary-search",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2128."
+      }
+    },
+    "practice-problem-2095": {
+      "frontendId": "2095",
+      "title": "Practice Problem 2095",
+      "difficulty": "Medium",
+      "tags": [
+        "Binary Search",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2095-practice-problem-2095/solution.java",
+          "submittedAt": 1782103822,
+          "submissionId": "1400000854",
+          "runtime": "11 ms",
+          "memory": "37.7 MB"
+        },
+        "cpp": {
+          "path": "problems/2095-practice-problem-2095/solution.cpp",
+          "submittedAt": 1789104274,
+          "submissionId": "1400004307",
+          "runtime": "97 ms",
+          "memory": "38.7 MB"
+        }
+      }
+    },
+    "practice-problem-2135": {
+      "frontendId": "2135",
+      "title": "Practice Problem 2135",
+      "difficulty": "Medium",
+      "tags": [
+        "Two Pointers",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2135-practice-problem-2135/solution.cpp",
+          "submittedAt": 1782179045,
+          "submissionId": "1400000905",
+          "runtime": "96 ms",
+          "memory": "29.5 MB"
+        }
+      }
+    },
+    "practice-problem-2146": {
+      "frontendId": "2146",
+      "title": "Practice Problem 2146",
+      "difficulty": "Medium",
+      "tags": [
+        "Sorting",
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2146-practice-problem-2146/solution.py",
+          "submittedAt": 1782199047,
+          "submissionId": "1400000952",
+          "runtime": "91 ms",
+          "memory": "38.5 MB"
+        },
+        "java": {
+          "path": "problems/2146-practice-problem-2146/solution.java",
+          "submittedAt": 1795229280,
+          "submissionId": "1400007586",
+          "runtime": "132 ms",
+          "memory": "22.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "stack",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2146."
+      }
+    },
+    "practice-problem-2049": {
+      "frontendId": "2049",
+      "title": "Practice Problem 2049",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2049-practice-problem-2049/solution.cpp",
+          "submittedAt": 1782353466,
+          "submissionId": "1400000962",
+          "runtime": "112 ms",
+          "memory": "28.0 MB"
+        },
+        "python3": {
+          "path": "problems/2049-practice-problem-2049/solution.py",
+          "submittedAt": 1793342122,
+          "submissionId": "1400006542",
+          "runtime": "78 ms",
+          "memory": "13.0 MB"
+        }
+      }
+    },
+    "practice-problem-2118": {
+      "frontendId": "2118",
+      "title": "Practice Problem 2118",
+      "difficulty": "Hard",
+      "tags": [
+        "Graph",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2118-practice-problem-2118/solution.java",
+          "submittedAt": 1782350511,
+          "submissionId": "1400001020",
+          "runtime": "29 ms",
+          "memory": "13.8 MB"
+        },
+        "cpp": {
+          "path": "problems/2118-practice-problem-2118/solution.cpp",
+          "submittedAt": 1782884265,
+          "submissionId": "1400001350",
+          "runtime": "126 ms",
+          "memory": "10.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "binary-search",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2118."
+      }
+    },
+    "network-delay-time": {
+      "frontendId": "743",
+      "title": "Network Delay Time",
+      "difficulty": "Medium",
+      "tags": [
+        "Graph",
+        "Heap (Priority Queue)",
+        "Shortest Path"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0743-network-delay-time/solution.py",
+          "submittedAt": 1794896742,
+          "submissionId": "1400007229",
+          "runtime": "94 ms",
+          "memory": "22.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "sliding-window",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Network Delay Time."
+      }
+    },
+    "practice-problem-2139": {
+      "frontendId": "2139",
+      "title": "Practice Problem 2139",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Heap (Priority Queue)"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2139-practice-problem-2139/solution.py",
+          "submittedAt": 1782537782,
+          "submissionId": "1400001083",
+          "runtime": "143 ms",
+          "memory": "19.1 MB"
+        },
+        "cpp": {
+          "path": "problems/2139-practice-problem-2139/solution.cpp",
+          "submittedAt": 1795073770,
+          "submissionId": "1400007375",
+          "runtime": "176 ms",
+          "memory": "19.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "greedy",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2139."
+      }
+    },
+    "practice-problem-2091": {
+      "frontendId": "2091",
+      "title": "Practice Problem 2091",
+      "difficulty": "Medium",
+      "tags": [
+        "Greedy",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2091-practice-problem-2091/solution.cpp",
+          "submittedAt": 1782626667,
+          "submissionId": "1400001124",
+          "runtime": "134 ms",
+          "memory": "25.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2091."
+      }
+    },
+    "coin-change": {
+      "frontendId": "322",
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Breadth-First Search"
+      ],
+      "featured": true,
+      "solutions": {
+        "python3": {
+          "path": "problems/0322-coin-change/solution.py",
+          "submittedAt": 1782629089,
+          "submissionId": "1400001161",
+          "runtime": "71 ms",
+          "memory": "16.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dynamic-programming",
+        "timeComplexity": "O(amount * coins)",
+        "spaceComplexity": "O(amount)",
+        "takeaway": "Greedy fails for arbitrary coin sets; build the minimum count bottom-up per amount.",
+        "thoughtProcess": "Greedy (largest coin first) breaks on coins [1,3,4], amount 6: it gives 4+1+1 but 3+3 is better.\n\nThe subproblem is \"fewest coins for amount a\", and dp[a] = 1 + min(dp[a - c])."
+      }
+    },
+    "validate-binary-search-tree": {
+      "frontendId": "98",
+      "title": "Validate Binary Search Tree",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Search Tree",
+        "Binary Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0098-validate-binary-search-tree/solution.py",
+          "submittedAt": 1782610895,
+          "submissionId": "1400001189",
+          "runtime": "56 ms",
+          "memory": "26.6 MB"
+        }
+      }
+    },
+    "linked-list-cycle": {
+      "frontendId": "141",
+      "title": "Linked List Cycle",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Linked List",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/0141-linked-list-cycle/solution.java",
+          "submittedAt": 1782707179,
+          "submissionId": "1400001238",
+          "runtime": "48 ms",
+          "memory": "14.5 MB"
+        },
+        "python3": {
+          "path": "problems/0141-linked-list-cycle/solution.py",
+          "submittedAt": 1795333358,
+          "submissionId": "1400007721",
+          "runtime": "84 ms",
+          "memory": "29.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Linked List Cycle."
+      }
+    },
+    "practice-problem-2106": {
+      "frontendId": "2106",
+      "title": "Practice Problem 2106",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2106-practice-problem-2106/solution.py",
+          "submittedAt": 1793681123,
+          "submissionId": "1400006611",
+          "runtime": "150 ms",
+          "memory": "26.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dfs",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2106."
+      }
+    },
+    "practice-problem-2042": {
+      "frontendId": "2042",
+      "title": "Practice Problem 2042",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2042-practice-problem-2042/solution.py",
+          "submittedAt": 1782791548,
+          "submissionId": "1400001306",
+          "runtime": "59 ms",
+          "memory": "38.8 MB"
+        },
+        "java": {
+          "path": "problems/2042-practice-problem-2042/solution.java",
+          "submittedAt": 1782965593,
+          "submissionId": "1400001461",
+          "runtime": "153 ms",
+          "memory": "25.3 MB"
+        },
+        "cpp": {
+          "path": "problems/2042-practice-problem-2042/solution.cpp",
+          "submittedAt": 1794971529,
+          "submissionId": "1400007257",
+          "runtime": "131 ms",
+          "memory": "23.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "sliding-window",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2042."
+      }
+    },
+    "practice-problem-2082": {
+      "frontendId": "2082",
+      "title": "Practice Problem 2082",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2082-practice-problem-2082/solution.py",
+          "submittedAt": 1782873813,
+          "submissionId": "1400001390",
+          "runtime": "77 ms",
+          "memory": "25.5 MB"
+        },
+        "java": {
+          "path": "problems/2082-practice-problem-2082/solution.java",
+          "submittedAt": 1794446212,
+          "submissionId": "1400007002",
+          "runtime": "109 ms",
+          "memory": "39.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "greedy",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2082."
+      }
+    },
+    "best-time-to-buy-and-sell-stock": {
+      "frontendId": "121",
+      "title": "Best Time to Buy and Sell Stock",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0121-best-time-to-buy-and-sell-stock/solution.py",
+          "submittedAt": 1782978667,
+          "submissionId": "1400001432",
+          "runtime": "76 ms",
+          "memory": "16.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "trie",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Best Time to Buy and Sell Stock."
+      }
+    },
+    "practice-problem-2132": {
+      "frontendId": "2132",
+      "title": "Practice Problem 2132",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Hash Table"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2132-practice-problem-2132/solution.py",
+          "submittedAt": 1782963668,
+          "submissionId": "1400001488",
+          "runtime": "125 ms",
+          "memory": "33.5 MB"
+        }
+      }
+    },
+    "practice-problem-2067": {
+      "frontendId": "2067",
+      "title": "Practice Problem 2067",
+      "difficulty": "Hard",
+      "tags": [
+        "Binary Search",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2067-practice-problem-2067/solution.py",
+          "submittedAt": 1794724193,
+          "submissionId": "1400007133",
+          "runtime": "92 ms",
+          "memory": "26.1 MB"
+        },
+        "java": {
+          "path": "problems/2067-practice-problem-2067/solution.java",
+          "submittedAt": 1794985570,
+          "submissionId": "1400007339",
+          "runtime": "110 ms",
+          "memory": "11.9 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dfs",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2067."
+      }
+    },
+    "practice-problem-2103": {
+      "frontendId": "2103",
+      "title": "Practice Problem 2103",
+      "difficulty": "Hard",
+      "tags": [
+        "Sorting",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2103-practice-problem-2103/solution.py",
+          "submittedAt": 1783052163,
+          "submissionId": "1400001575",
+          "runtime": "156 ms",
+          "memory": "15.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2103."
+      }
+    },
+    "add-two-numbers": {
+      "frontendId": "2",
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Math",
+        "Recursion"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0002-add-two-numbers/solution.py",
+          "submittedAt": 1783215402,
+          "submissionId": "1400001613",
+          "runtime": "13 ms",
+          "memory": "31.1 MB"
+        },
+        "java": {
+          "path": "problems/0002-add-two-numbers/solution.java",
+          "submittedAt": 1793244492,
+          "submissionId": "1400006415",
+          "runtime": "17 ms",
+          "memory": "38.2 MB"
+        },
+        "cpp": {
+          "path": "problems/0002-add-two-numbers/solution.cpp",
+          "submittedAt": 1793339591,
+          "submissionId": "1400006447",
+          "runtime": "146 ms",
+          "memory": "33.4 MB"
+        }
+      }
+    },
+    "practice-problem-2122": {
+      "frontendId": "2122",
+      "title": "Practice Problem 2122",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2122-practice-problem-2122/solution.py",
+          "submittedAt": 1796957530,
+          "submissionId": "1400008463",
+          "runtime": "77 ms",
+          "memory": "34.3 MB"
+        },
+        "java": {
+          "path": "problems/2122-practice-problem-2122/solution.java",
+          "submittedAt": 1795315235,
+          "submissionId": "1400007683",
+          "runtime": "101 ms",
+          "memory": "37.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "two-pointers",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2122."
+      }
+    },
+    "practice-problem-2121": {
+      "frontendId": "2121",
+      "title": "Practice Problem 2121",
+      "difficulty": "Easy",
+      "tags": [
+        "Dynamic Programming",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2121-practice-problem-2121/solution.py",
+          "submittedAt": 1783389956,
+          "submissionId": "1400001685",
+          "runtime": "59 ms",
+          "memory": "39.0 MB"
+        }
+      }
+    },
+    "practice-problem-2144": {
+      "frontendId": "2144",
+      "title": "Practice Problem 2144",
+      "difficulty": "Easy",
+      "tags": [
+        "Stack",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2144-practice-problem-2144/solution.cpp",
+          "submittedAt": 1783475071,
+          "submissionId": "1400001726",
+          "runtime": "147 ms",
+          "memory": "17.0 MB"
+        },
+        "java": {
+          "path": "problems/2144-practice-problem-2144/solution.java",
+          "submittedAt": 1795760748,
+          "submissionId": "1400007927",
+          "runtime": "161 ms",
+          "memory": "22.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "binary-search",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2144."
+      }
+    },
+    "longest-substring-without-repeating-characters": {
+      "frontendId": "3",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "featured": true,
+      "solutions": {
+        "python3": {
+          "path": "problems/0003-longest-substring-without-repeating-characters/solution.py",
+          "submittedAt": 1783478397,
+          "submissionId": "1400001768",
+          "runtime": "115 ms",
+          "memory": "37.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "sliding-window",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(k)",
+        "takeaway": "Keep a window with no repeats; on a duplicate, jump the left edge past its previous index.",
+        "thoughtProcess": "Brute force checks every substring, O(n^3). A window that only grows right and shrinks from the left cuts that to one pass.\n\nStoring last-seen index per character lets the left edge jump instead of creeping.",
+        "approaches": [
+          {
+            "name": "Check all substrings",
+            "kind": "brute-force",
+            "timeComplexity": "O(n^3)",
+            "spaceComplexity": "O(k)"
+          },
+          {
+            "name": "Sliding window + last-seen map",
+            "kind": "optimal",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(k)"
+          }
+        ]
+      }
+    },
+    "practice-problem-2116": {
+      "frontendId": "2116",
+      "title": "Practice Problem 2116",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2116-practice-problem-2116/solution.java",
+          "submittedAt": 1783497258,
+          "submissionId": "1400001805",
+          "runtime": "46 ms",
+          "memory": "22.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "union-find",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2116."
+      }
+    },
+    "practice-problem-2134": {
+      "frontendId": "2134",
+      "title": "Practice Problem 2134",
+      "difficulty": "Hard",
+      "tags": [
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2134-practice-problem-2134/solution.py",
+          "submittedAt": 1783578659,
+          "submissionId": "1400001823",
+          "runtime": "17 ms",
+          "memory": "26.3 MB"
+        }
+      }
+    },
+    "sliding-window-maximum": {
+      "frontendId": "239",
+      "title": "Sliding Window Maximum",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Queue",
+        "Sliding Window",
+        "Monotonic Queue"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/0239-sliding-window-maximum/solution.java",
+          "submittedAt": 1783829025,
+          "submissionId": "1400001860",
+          "runtime": "134 ms",
+          "memory": "21.0 MB"
+        },
+        "python3": {
+          "path": "problems/0239-sliding-window-maximum/solution.py",
+          "submittedAt": 1785824710,
+          "submissionId": "1400002870",
+          "runtime": "111 ms",
+          "memory": "32.7 MB"
+        },
+        "cpp": {
+          "path": "problems/0239-sliding-window-maximum/solution.cpp",
+          "submittedAt": 1796111838,
+          "submissionId": "1400008036",
+          "runtime": "115 ms",
+          "memory": "37.6 MB"
+        }
+      }
+    },
+    "practice-problem-2073": {
+      "frontendId": "2073",
+      "title": "Practice Problem 2073",
+      "difficulty": "Medium",
+      "tags": [
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2073-practice-problem-2073/solution.py",
+          "submittedAt": 1793086619,
+          "submissionId": "1400006302",
+          "runtime": "164 ms",
+          "memory": "23.5 MB"
+        },
+        "cpp": {
+          "path": "problems/2073-practice-problem-2073/solution.cpp",
+          "submittedAt": 1785461899,
+          "submissionId": "1400002784",
+          "runtime": "88 ms",
+          "memory": "12.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2073."
+      }
+    },
+    "practice-problem-2044": {
+      "frontendId": "2044",
+      "title": "Practice Problem 2044",
+      "difficulty": "Easy",
+      "tags": [
+        "Stack",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2044-practice-problem-2044/solution.py",
+          "submittedAt": 1794206969,
+          "submissionId": "1400006824",
+          "runtime": "82 ms",
+          "memory": "29.9 MB"
+        },
+        "cpp": {
+          "path": "problems/2044-practice-problem-2044/solution.cpp",
+          "submittedAt": 1789958875,
+          "submissionId": "1400004713",
+          "runtime": "49 ms",
+          "memory": "36.1 MB"
+        }
+      },
+      "notes": {
+        "pattern": "heap",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2044."
+      }
+    },
+    "practice-problem-2120": {
+      "frontendId": "2120",
+      "title": "Practice Problem 2120",
+      "difficulty": "Medium",
+      "tags": [
+        "Sorting",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2120-practice-problem-2120/solution.py",
+          "submittedAt": 1783919231,
+          "submissionId": "1400001990",
+          "runtime": "66 ms",
+          "memory": "25.1 MB"
+        }
+      }
+    },
+    "practice-problem-2050": {
+      "frontendId": "2050",
+      "title": "Practice Problem 2050",
+      "difficulty": "Easy",
+      "tags": [
+        "Dynamic Programming",
+        "Sorting"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2050-practice-problem-2050/solution.cpp",
+          "submittedAt": 1784002710,
+          "submissionId": "1400002023",
+          "runtime": "4 ms",
+          "memory": "26.0 MB"
+        },
+        "java": {
+          "path": "problems/2050-practice-problem-2050/solution.java",
+          "submittedAt": 1793683204,
+          "submissionId": "1400006646",
+          "runtime": "54 ms",
+          "memory": "13.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2050."
+      }
+    },
+    "practice-problem-2150": {
+      "frontendId": "2150",
+      "title": "Practice Problem 2150",
+      "difficulty": "Easy",
+      "tags": [
+        "Backtracking",
+        "Math"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2150-practice-problem-2150/solution.py",
+          "submittedAt": 1784188338,
+          "submissionId": "1400002046",
+          "runtime": "111 ms",
+          "memory": "32.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "greedy",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2150."
+      }
+    },
+    "practice-problem-2062": {
+      "frontendId": "2062",
+      "title": "Practice Problem 2062",
+      "difficulty": "Easy",
+      "tags": [
+        "Binary Search",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2062-practice-problem-2062/solution.py",
+          "submittedAt": 1784176051,
+          "submissionId": "1400002074",
+          "runtime": "3 ms",
+          "memory": "36.9 MB"
+        }
+      },
+      "notes": {
+        "pattern": "trie",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2062."
+      }
+    },
+    "practice-problem-2126": {
+      "frontendId": "2126",
+      "title": "Practice Problem 2126",
+      "difficulty": "Medium",
+      "tags": [
+        "Two Pointers",
+        "Math"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2126-practice-problem-2126/solution.py",
+          "submittedAt": 1784425690,
+          "submissionId": "1400002113",
+          "runtime": "172 ms",
+          "memory": "24.6 MB"
+        },
+        "cpp": {
+          "path": "problems/2126-practice-problem-2126/solution.cpp",
+          "submittedAt": 1795224830,
+          "submissionId": "1400007561",
+          "runtime": "39 ms",
+          "memory": "12.1 MB"
+        }
+      },
+      "notes": {
+        "pattern": "two-pointers",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2126."
+      }
+    },
+    "practice-problem-2136": {
+      "frontendId": "2136",
+      "title": "Practice Problem 2136",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Heap (Priority Queue)"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2136-practice-problem-2136/solution.cpp",
+          "submittedAt": 1784531147,
+          "submissionId": "1400002176",
+          "runtime": "31 ms",
+          "memory": "39.7 MB"
+        },
+        "python3": {
+          "path": "problems/2136-practice-problem-2136/solution.py",
+          "submittedAt": 1786174005,
+          "submissionId": "1400003195",
+          "runtime": "108 ms",
+          "memory": "27.4 MB"
+        }
+      }
+    },
+    "practice-problem-2086": {
+      "frontendId": "2086",
+      "title": "Practice Problem 2086",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2086-practice-problem-2086/solution.py",
+          "submittedAt": 1784521718,
+          "submissionId": "1400002204",
+          "runtime": "68 ms",
+          "memory": "29.7 MB"
+        },
+        "java": {
+          "path": "problems/2086-practice-problem-2086/solution.java",
+          "submittedAt": 1794977624,
+          "submissionId": "1400007310",
+          "runtime": "37 ms",
+          "memory": "11.1 MB"
+        },
+        "cpp": {
+          "path": "problems/2086-practice-problem-2086/solution.cpp",
+          "submittedAt": 1797227350,
+          "submissionId": "1400008637",
+          "runtime": "23 ms",
+          "memory": "30.5 MB"
+        }
+      }
+    },
+    "practice-problem-2047": {
+      "frontendId": "2047",
+      "title": "Practice Problem 2047",
+      "difficulty": "Hard",
+      "tags": [
+        "Dynamic Programming",
+        "Heap (Priority Queue)"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2047-practice-problem-2047/solution.cpp",
+          "submittedAt": 1784781323,
+          "submissionId": "1400002223",
+          "runtime": "118 ms",
+          "memory": "16.8 MB"
+        }
+      }
+    },
+    "longest-common-subsequence": {
+      "frontendId": "1143",
+      "title": "Longest Common Subsequence",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/1143-longest-common-subsequence/solution.py",
+          "submittedAt": 1795228437,
+          "submissionId": "1400007514",
+          "runtime": "142 ms",
+          "memory": "36.5 MB"
+        }
+      }
+    },
+    "practice-problem-2064": {
+      "frontendId": "2064",
+      "title": "Practice Problem 2064",
+      "difficulty": "Medium",
+      "tags": [
+        "Sorting",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2064-practice-problem-2064/solution.java",
+          "submittedAt": 1785037758,
+          "submissionId": "1400002309",
+          "runtime": "157 ms",
+          "memory": "34.1 MB"
+        },
+        "python3": {
+          "path": "problems/2064-practice-problem-2064/solution.py",
+          "submittedAt": 1794208992,
+          "submissionId": "1400006860",
+          "runtime": "124 ms",
+          "memory": "29.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "trie",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2064."
+      }
+    },
+    "practice-problem-2115": {
+      "frontendId": "2115",
+      "title": "Practice Problem 2115",
+      "difficulty": "Easy",
+      "tags": [
+        "Graph",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2115-practice-problem-2115/solution.py",
+          "submittedAt": 1785034261,
+          "submissionId": "1400002339",
+          "runtime": "150 ms",
+          "memory": "14.7 MB"
+        }
+      }
+    },
+    "practice-problem-2048": {
+      "frontendId": "2048",
+      "title": "Practice Problem 2048",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2048-practice-problem-2048/solution.py",
+          "submittedAt": 1785999492,
+          "submissionId": "1400003081",
+          "runtime": "83 ms",
+          "memory": "34.9 MB"
+        }
+      }
+    },
+    "practice-problem-2081": {
+      "frontendId": "2081",
+      "title": "Practice Problem 2081",
+      "difficulty": "Medium",
+      "tags": [
+        "Stack",
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2081-practice-problem-2081/solution.cpp",
+          "submittedAt": 1785220005,
+          "submissionId": "1400002434",
+          "runtime": "26 ms",
+          "memory": "33.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "heap",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2081."
+      }
+    },
+    "practice-problem-2100": {
+      "frontendId": "2100",
+      "title": "Practice Problem 2100",
+      "difficulty": "Hard",
+      "tags": [
+        "Hash Table",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2100-practice-problem-2100/solution.py",
+          "submittedAt": 1785201282,
+          "submissionId": "1400002466",
+          "runtime": "156 ms",
+          "memory": "21.9 MB"
+        }
+      }
+    },
+    "practice-problem-2133": {
+      "frontendId": "2133",
+      "title": "Practice Problem 2133",
+      "difficulty": "Medium",
+      "tags": [
+        "Graph",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2133-practice-problem-2133/solution.cpp",
+          "submittedAt": 1785309295,
+          "submissionId": "1400002488",
+          "runtime": "46 ms",
+          "memory": "23.1 MB"
+        }
+      }
+    },
+    "merge-intervals": {
+      "frontendId": "56",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Sorting"
+      ],
+      "featured": true,
+      "solutions": {
+        "python3": {
+          "path": "problems/0056-merge-intervals/solution.py",
+          "submittedAt": 1785291348,
+          "submissionId": "1400002556",
+          "runtime": "79 ms",
+          "memory": "18.6 MB"
+        },
+        "java": {
+          "path": "problems/0056-merge-intervals/solution.java",
+          "submittedAt": 1785814381,
+          "submissionId": "1400002943",
+          "runtime": "43 ms",
+          "memory": "32.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "sorting",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Sort by start; then overlap is only ever a comparison with the last merged interval.",
+        "thoughtProcess": "Unsorted, any interval may overlap any other. Sorting by start turns it into a single sweep: if the next start is <= the current end, extend the end with max(); otherwise begin a new interval.\n\nGotcha: use max() on the end, since one interval can fully contain the next."
+      }
+    },
+    "practice-problem-2123": {
+      "frontendId": "2123",
+      "title": "Practice Problem 2123",
+      "difficulty": "Medium",
+      "tags": [
+        "Graph",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2123-practice-problem-2123/solution.py",
+          "submittedAt": 1791768921,
+          "submissionId": "1400005402",
+          "runtime": "43 ms",
+          "memory": "14.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2123."
+      }
+    },
+    "binary-search": {
+      "frontendId": "704",
+      "title": "Binary Search",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0704-binary-search/solution.py",
+          "submittedAt": 1785382636,
+          "submissionId": "1400002651",
+          "runtime": "79 ms",
+          "memory": "38.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Binary Search."
+      }
+    },
+    "practice-problem-2077": {
+      "frontendId": "2077",
+      "title": "Practice Problem 2077",
+      "difficulty": "Hard",
+      "tags": [
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2077-practice-problem-2077/solution.py",
+          "submittedAt": 1793430668,
+          "submissionId": "1400006553",
+          "runtime": "39 ms",
+          "memory": "12.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2077."
+      }
+    },
+    "practice-problem-2130": {
+      "frontendId": "2130",
+      "title": "Practice Problem 2130",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2130-practice-problem-2130/solution.cpp",
+          "submittedAt": 1785471615,
+          "submissionId": "1400002721",
+          "runtime": "13 ms",
+          "memory": "23.7 MB"
+        }
+      }
+    },
+    "top-k-frequent-elements": {
+      "frontendId": "347",
+      "title": "Top K Frequent Elements",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Heap (Priority Queue)",
+        "Bucket Sort"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0347-top-k-frequent-elements/solution.py",
+          "submittedAt": 1785481910,
+          "submissionId": "1400002739",
+          "runtime": "93 ms",
+          "memory": "13.1 MB"
+        },
+        "java": {
+          "path": "problems/0347-top-k-frequent-elements/solution.java",
+          "submittedAt": 1790733214,
+          "submissionId": "1400005000",
+          "runtime": "52 ms",
+          "memory": "10.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dynamic-programming",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Top K Frequent Elements."
+      }
+    },
+    "two-sum": {
+      "frontendId": "1",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "featured": true,
+      "solutions": {
+        "python3": {
+          "path": "problems/0001-two-sum/solution.py",
+          "submittedAt": 1797062050,
+          "submissionId": "1400008501",
+          "runtime": "130 ms",
+          "memory": "23.5 MB"
+        },
+        "cpp": {
+          "path": "problems/0001-two-sum/solution.cpp",
+          "submittedAt": 1788938158,
+          "submissionId": "1400004264",
+          "runtime": "21 ms",
+          "memory": "38.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Store each value's index as you scan; look up the complement instead of re-scanning.",
+        "thoughtProcess": "First instinct was two nested loops, O(n^2).\n\nThe repeated work is \"have I seen target - x before?\". A hash map answers that in O(1), so one pass is enough.\n\nEdge case: the same element must not be used twice, so check the map *before* inserting the current value.",
+        "approaches": [
+          {
+            "name": "Nested loops",
+            "kind": "brute-force",
+            "timeComplexity": "O(n^2)",
+            "spaceComplexity": "O(1)",
+            "summary": "Check every pair."
+          },
+          {
+            "name": "One-pass hash map",
+            "kind": "optimal",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(n)",
+            "summary": "Look up the complement while scanning."
+          }
+        ]
+      }
+    },
+    "implement-trie-prefix-tree": {
+      "frontendId": "208",
+      "title": "Implement Trie (Prefix Tree)",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Design",
+        "Trie"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0208-implement-trie-prefix-tree/solution.py",
+          "submittedAt": 1785822327,
+          "submissionId": "1400002906",
+          "runtime": "8 ms",
+          "memory": "10.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Implement Trie (Prefix Tree)."
+      }
+    },
+    "search-in-rotated-sorted-array": {
+      "frontendId": "33",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0033-search-in-rotated-sorted-array/solution.py",
+          "submittedAt": 1785915940,
+          "submissionId": "1400002963",
+          "runtime": "5 ms",
+          "memory": "20.7 MB"
+        },
+        "cpp": {
+          "path": "problems/0033-search-in-rotated-sorted-array/solution.cpp",
+          "submittedAt": 1796347277,
+          "submissionId": "1400008111",
+          "runtime": "10 ms",
+          "memory": "36.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "backtracking",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Search in Rotated Sorted Array."
+      }
+    },
+    "practice-problem-2084": {
+      "frontendId": "2084",
+      "title": "Practice Problem 2084",
+      "difficulty": "Easy",
+      "tags": [
+        "Heap (Priority Queue)",
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2084-practice-problem-2084/solution.py",
+          "submittedAt": 1785901485,
+          "submissionId": "1400003003",
+          "runtime": "44 ms",
+          "memory": "26.3 MB"
+        }
+      }
+    },
+    "practice-problem-2090": {
+      "frontendId": "2090",
+      "title": "Practice Problem 2090",
+      "difficulty": "Medium",
+      "tags": [
+        "Binary Search",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2090-practice-problem-2090/solution.java",
+          "submittedAt": 1796012691,
+          "submissionId": "1400007998",
+          "runtime": "88 ms",
+          "memory": "37.2 MB"
+        }
+      }
+    },
+    "binary-tree-inorder-traversal": {
+      "frontendId": "94",
+      "title": "Binary Tree Inorder Traversal",
+      "difficulty": "Easy",
+      "tags": [
+        "Stack",
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/0094-binary-tree-inorder-traversal/solution.java",
+          "submittedAt": 1797296943,
+          "submissionId": "1400008659",
+          "runtime": "49 ms",
+          "memory": "33.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "backtracking",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Binary Tree Inorder Traversal."
+      }
+    },
+    "practice-problem-2119": {
+      "frontendId": "2119",
+      "title": "Practice Problem 2119",
+      "difficulty": "Easy",
+      "tags": [
+        "Binary Search",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2119-practice-problem-2119/solution.py",
+          "submittedAt": 1794890555,
+          "submissionId": "1400007185",
+          "runtime": "14 ms",
+          "memory": "30.1 MB"
+        }
+      }
+    },
+    "practice-problem-2079": {
+      "frontendId": "2079",
+      "title": "Practice Problem 2079",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2079-practice-problem-2079/solution.py",
+          "submittedAt": 1786159604,
+          "submissionId": "1400003239",
+          "runtime": "148 ms",
+          "memory": "14.1 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dfs",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2079."
+      }
+    },
+    "practice-problem-2110": {
+      "frontendId": "2110",
+      "title": "Practice Problem 2110",
+      "difficulty": "Medium",
+      "tags": [
+        "Greedy",
+        "Math"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2110-practice-problem-2110/solution.cpp",
+          "submittedAt": 1786169771,
+          "submissionId": "1400003285",
+          "runtime": "7 ms",
+          "memory": "10.6 MB"
+        }
+      }
+    },
+    "binary-tree-level-order-traversal": {
+      "frontendId": "102",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0102-binary-tree-level-order-traversal/solution.py",
+          "submittedAt": 1786237442,
+          "submissionId": "1400003297",
+          "runtime": "31 ms",
+          "memory": "33.1 MB"
+        }
+      }
+    },
+    "practice-problem-2074": {
+      "frontendId": "2074",
+      "title": "Practice Problem 2074",
+      "difficulty": "Medium",
+      "tags": [
+        "Sorting",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2074-practice-problem-2074/solution.py",
+          "submittedAt": 1786241589,
+          "submissionId": "1400003350",
+          "runtime": "177 ms",
+          "memory": "13.9 MB"
+        }
+      }
+    },
+    "find-median-from-data-stream": {
+      "frontendId": "295",
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "tags": [
+        "Two Pointers",
+        "Design",
+        "Heap (Priority Queue)",
+        "Data Stream"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/0295-find-median-from-data-stream/solution.cpp",
+          "submittedAt": 1786258366,
+          "submissionId": "1400003384",
+          "runtime": "42 ms",
+          "memory": "31.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Find Median from Data Stream."
+      }
+    },
+    "practice-problem-2124": {
+      "frontendId": "2124",
+      "title": "Practice Problem 2124",
+      "difficulty": "Medium",
+      "tags": [
+        "Heap (Priority Queue)",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2124-practice-problem-2124/solution.cpp",
+          "submittedAt": 1795415560,
+          "submissionId": "1400007738",
+          "runtime": "168 ms",
+          "memory": "31.2 MB"
+        },
+        "python3": {
+          "path": "problems/2124-practice-problem-2124/solution.py",
+          "submittedAt": 1795072229,
+          "submissionId": "1400007457",
+          "runtime": "111 ms",
+          "memory": "37.4 MB"
+        }
+      }
+    },
+    "practice-problem-2099": {
+      "frontendId": "2099",
+      "title": "Practice Problem 2099",
+      "difficulty": "Easy",
+      "tags": [
+        "String",
+        "Math"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2099-practice-problem-2099/solution.py",
+          "submittedAt": 1786324407,
+          "submissionId": "1400003505",
+          "runtime": "108 ms",
+          "memory": "24.8 MB"
+        }
+      }
+    },
+    "practice-problem-2143": {
+      "frontendId": "2143",
+      "title": "Practice Problem 2143",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2143-practice-problem-2143/solution.py",
+          "submittedAt": 1787459419,
+          "submissionId": "1400003517",
+          "runtime": "165 ms",
+          "memory": "38.2 MB"
+        },
+        "java": {
+          "path": "problems/2143-practice-problem-2143/solution.java",
+          "submittedAt": 1792114432,
+          "submissionId": "1400005627",
+          "runtime": "167 ms",
+          "memory": "32.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "greedy",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2143."
+      }
+    },
+    "practice-problem-2065": {
+      "frontendId": "2065",
+      "title": "Practice Problem 2065",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2065-practice-problem-2065/solution.cpp",
+          "submittedAt": 1787644208,
+          "submissionId": "1400003566",
+          "runtime": "47 ms",
+          "memory": "26.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "heap",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2065."
+      }
+    },
+    "3sum": {
+      "frontendId": "15",
+      "title": "3Sum",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0015-3sum/solution.py",
+          "submittedAt": 1787812050,
+          "submissionId": "1400003615",
+          "runtime": "176 ms",
+          "memory": "29.6 MB"
+        },
+        "cpp": {
+          "path": "problems/0015-3sum/solution.cpp",
+          "submittedAt": 1796111485,
+          "submissionId": "1400008073",
+          "runtime": "171 ms",
+          "memory": "30.1 MB"
+        }
+      }
+    },
+    "practice-problem-2071": {
+      "frontendId": "2071",
+      "title": "Practice Problem 2071",
+      "difficulty": "Medium",
+      "tags": [
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2071-practice-problem-2071/solution.py",
+          "submittedAt": 1787973010,
+          "submissionId": "1400003644",
+          "runtime": "159 ms",
+          "memory": "28.6 MB"
+        }
+      }
+    },
+    "practice-problem-2080": {
+      "frontendId": "2080",
+      "title": "Practice Problem 2080",
+      "difficulty": "Medium",
+      "tags": [
+        "Backtracking",
+        "Hash Table"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2080-practice-problem-2080/solution.cpp",
+          "submittedAt": 1787968277,
+          "submissionId": "1400003667",
+          "runtime": "105 ms",
+          "memory": "19.8 MB"
+        }
+      }
+    },
+    "practice-problem-2108": {
+      "frontendId": "2108",
+      "title": "Practice Problem 2108",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2108-practice-problem-2108/solution.java",
+          "submittedAt": 1787990236,
+          "submissionId": "1400003706",
+          "runtime": "148 ms",
+          "memory": "23.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "bfs",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2108."
+      }
+    },
+    "practice-problem-2142": {
+      "frontendId": "2142",
+      "title": "Practice Problem 2142",
+      "difficulty": "Easy",
+      "tags": [
+        "Backtracking",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2142-practice-problem-2142/solution.py",
+          "submittedAt": 1797314163,
+          "submissionId": "1400008697",
+          "runtime": "60 ms",
+          "memory": "17.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dynamic-programming",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Practice Problem 2142."
+      }
+    },
+    "practice-problem-2096": {
+      "frontendId": "2096",
+      "title": "Practice Problem 2096",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "Math"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2096-practice-problem-2096/solution.py",
+          "submittedAt": 1788056436,
+          "submissionId": "1400003790",
+          "runtime": "117 ms",
+          "memory": "33.4 MB"
+        }
+      }
+    },
+    "container-with-most-water": {
+      "frontendId": "11",
+      "title": "Container With Most Water",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0011-container-with-most-water/solution.py",
+          "submittedAt": 1788069729,
+          "submissionId": "1400003834",
+          "runtime": "106 ms",
+          "memory": "21.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Container With Most Water."
+      }
+    },
+    "practice-problem-2051": {
+      "frontendId": "2051",
+      "title": "Practice Problem 2051",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2051-practice-problem-2051/solution.py",
+          "submittedAt": 1788141775,
+          "submissionId": "1400003872",
+          "runtime": "144 ms",
+          "memory": "26.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2051."
+      }
+    },
+    "practice-problem-2046": {
+      "frontendId": "2046",
+      "title": "Practice Problem 2046",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Hash Table"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2046-practice-problem-2046/solution.py",
+          "submittedAt": 1796703295,
+          "submissionId": "1400008336",
+          "runtime": "62 ms",
+          "memory": "27.1 MB"
+        }
+      }
+    },
+    "minimum-window-substring": {
+      "frontendId": "76",
+      "title": "Minimum Window Substring",
+      "difficulty": "Hard",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "featured": true,
+      "solutions": {
+        "cpp": {
+          "path": "problems/0076-minimum-window-substring/solution.cpp",
+          "submittedAt": 1788233944,
+          "submissionId": "1400003934",
+          "runtime": "113 ms",
+          "memory": "35.2 MB"
+        },
+        "python3": {
+          "path": "problems/0076-minimum-window-substring/solution.py",
+          "submittedAt": 1789882110,
+          "submissionId": "1400004645",
+          "runtime": "85 ms",
+          "memory": "34.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "sliding-window",
+        "timeComplexity": "O(n + m)",
+        "spaceComplexity": "O(m)",
+        "takeaway": "Expand until the window is valid, then shrink from the left while it stays valid."
+      }
+    },
+    "number-of-islands": {
+      "frontendId": "200",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union Find",
+        "Matrix"
+      ],
+      "featured": true,
+      "solutions": {
+        "java": {
+          "path": "problems/0200-number-of-islands/solution.java",
+          "submittedAt": 1788420618,
+          "submissionId": "1400003965",
+          "runtime": "119 ms",
+          "memory": "15.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dfs",
+        "timeComplexity": "O(m*n)",
+        "spaceComplexity": "O(m*n)",
+        "takeaway": "Flood-fill each unvisited land cell once and count the fills."
+      }
+    },
+    "edit-distance": {
+      "frontendId": "72",
+      "title": "Edit Distance",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0072-edit-distance/solution.py",
+          "submittedAt": 1788403952,
+          "submissionId": "1400004016",
+          "runtime": "116 ms",
+          "memory": "18.5 MB"
+        }
+      }
+    },
+    "practice-problem-2087": {
+      "frontendId": "2087",
+      "title": "Practice Problem 2087",
+      "difficulty": "Easy",
+      "tags": [
+        "Backtracking",
+        "Binary Search"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2087-practice-problem-2087/solution.py",
+          "submittedAt": 1788406648,
+          "submissionId": "1400004041",
+          "runtime": "130 ms",
+          "memory": "17.3 MB"
+        }
+      }
+    },
+    "practice-problem-2041": {
+      "frontendId": "2041",
+      "title": "Practice Problem 2041",
+      "difficulty": "Medium",
+      "tags": [
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2041-practice-problem-2041/solution.py",
+          "submittedAt": 1788664611,
+          "submissionId": "1400004092",
+          "runtime": "132 ms",
+          "memory": "33.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2041."
+      }
+    },
+    "practice-problem-2140": {
+      "frontendId": "2140",
+      "title": "Practice Problem 2140",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2140-practice-problem-2140/solution.cpp",
+          "submittedAt": 1788662117,
+          "submissionId": "1400004127",
+          "runtime": "133 ms",
+          "memory": "11.4 MB"
+        },
+        "python3": {
+          "path": "problems/2140-practice-problem-2140/solution.py",
+          "submittedAt": 1793171031,
+          "submissionId": "1400006383",
+          "runtime": "69 ms",
+          "memory": "27.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "trie",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2140."
+      }
+    },
+    "practice-problem-2083": {
+      "frontendId": "2083",
+      "title": "Practice Problem 2083",
+      "difficulty": "Medium",
+      "tags": [
+        "Stack",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2083-practice-problem-2083/solution.cpp",
+          "submittedAt": 1788831601,
+          "submissionId": "1400004153",
+          "runtime": "106 ms",
+          "memory": "31.1 MB"
+        }
+      }
+    },
+    "practice-problem-2147": {
+      "frontendId": "2147",
+      "title": "Practice Problem 2147",
+      "difficulty": "Easy",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2147-practice-problem-2147/solution.cpp",
+          "submittedAt": 1788833816,
+          "submissionId": "1400004207",
+          "runtime": "94 ms",
+          "memory": "19.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Practice Problem 2147."
+      }
+    },
+    "practice-problem-2066": {
+      "frontendId": "2066",
+      "title": "Practice Problem 2066",
+      "difficulty": "Easy",
+      "tags": [
+        "Sorting",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2066-practice-problem-2066/solution.py",
+          "submittedAt": 1788834823,
+          "submissionId": "1400004223",
+          "runtime": "22 ms",
+          "memory": "37.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "backtracking",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2066."
+      }
+    },
+    "practice-problem-2054": {
+      "frontendId": "2054",
+      "title": "Practice Problem 2054",
+      "difficulty": "Hard",
+      "tags": [
+        "Dynamic Programming",
+        "Math"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2054-practice-problem-2054/solution.py",
+          "submittedAt": 1789091208,
+          "submissionId": "1400004354",
+          "runtime": "27 ms",
+          "memory": "12.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "stack",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2054."
+      }
+    },
+    "product-of-array-except-self": {
+      "frontendId": "238",
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/0238-product-of-array-except-self/solution.cpp",
+          "submittedAt": 1789458061,
+          "submissionId": "1400004385",
+          "runtime": "95 ms",
+          "memory": "23.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Product of Array Except Self."
+      }
+    },
+    "practice-problem-2056": {
+      "frontendId": "2056",
+      "title": "Practice Problem 2056",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2056-practice-problem-2056/solution.java",
+          "submittedAt": 1789454042,
+          "submissionId": "1400004419",
+          "runtime": "57 ms",
+          "memory": "21.5 MB"
+        }
+      }
+    },
+    "valid-palindrome": {
+      "frontendId": "125",
+      "title": "Valid Palindrome",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/0125-valid-palindrome/solution.cpp",
+          "submittedAt": 1789525391,
+          "submissionId": "1400004458",
+          "runtime": "81 ms",
+          "memory": "18.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "trie",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Valid Palindrome."
+      }
+    },
+    "reverse-linked-list": {
+      "frontendId": "206",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/0206-reverse-linked-list/solution.java",
+          "submittedAt": 1796358330,
+          "submissionId": "1400008198",
+          "runtime": "87 ms",
+          "memory": "24.9 MB"
+        },
+        "cpp": {
+          "path": "problems/0206-reverse-linked-list/solution.cpp",
+          "submittedAt": 1794288250,
+          "submissionId": "1400006949",
+          "runtime": "170 ms",
+          "memory": "34.9 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dynamic-programming",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Reverse Linked List."
+      }
+    },
+    "kth-largest-element-in-an-array": {
+      "frontendId": "215",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Quickselect"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0215-kth-largest-element-in-an-array/solution.py",
+          "submittedAt": 1789701614,
+          "submissionId": "1400004530",
+          "runtime": "145 ms",
+          "memory": "17.3 MB"
+        }
+      }
+    },
+    "practice-problem-2094": {
+      "frontendId": "2094",
+      "title": "Practice Problem 2094",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2094-practice-problem-2094/solution.py",
+          "submittedAt": 1793322169,
+          "submissionId": "1400006491",
+          "runtime": "15 ms",
+          "memory": "24.9 MB"
+        }
+      },
+      "notes": {
+        "pattern": "sliding-window",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2094."
+      }
+    },
+    "practice-problem-2127": {
+      "frontendId": "2127",
+      "title": "Practice Problem 2127",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2127-practice-problem-2127/solution.py",
+          "submittedAt": 1789780612,
+          "submissionId": "1400004597",
+          "runtime": "141 ms",
+          "memory": "26.2 MB"
+        },
+        "java": {
+          "path": "problems/2127-practice-problem-2127/solution.java",
+          "submittedAt": 1796537558,
+          "submissionId": "1400008261",
+          "runtime": "62 ms",
+          "memory": "38.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "heap",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2127."
+      }
+    },
+    "practice-problem-2057": {
+      "frontendId": "2057",
+      "title": "Practice Problem 2057",
+      "difficulty": "Hard",
+      "tags": [
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2057-practice-problem-2057/solution.py",
+          "submittedAt": 1789885448,
+          "submissionId": "1400004667",
+          "runtime": "140 ms",
+          "memory": "25.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "heap",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Practice Problem 2057."
+      }
+    },
+    "practice-problem-2129": {
+      "frontendId": "2129",
+      "title": "Practice Problem 2129",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Sorting"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2129-practice-problem-2129/solution.py",
+          "submittedAt": 1790140982,
+          "submissionId": "1400004764",
+          "runtime": "74 ms",
+          "memory": "33.4 MB"
+        }
+      },
+      "notes": {
+        "pattern": "hash-map",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2129."
+      }
+    },
+    "practice-problem-2061": {
+      "frontendId": "2061",
+      "title": "Practice Problem 2061",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Math"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2061-practice-problem-2061/solution.py",
+          "submittedAt": 1790311560,
+          "submissionId": "1400004773",
+          "runtime": "19 ms",
+          "memory": "39.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "stack",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2061."
+      }
+    },
+    "valid-parentheses": {
+      "frontendId": "20",
+      "title": "Valid Parentheses",
+      "difficulty": "Easy",
+      "tags": [
+        "String",
+        "Stack"
+      ],
+      "featured": true,
+      "solutions": {
+        "java": {
+          "path": "problems/0020-valid-parentheses/solution.java",
+          "submittedAt": 1790320354,
+          "submissionId": "1400004825",
+          "runtime": "114 ms",
+          "memory": "27.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "stack",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Nesting means last-opened must be first-closed, which is exactly a stack.",
+        "thoughtProcess": "Counting brackets fails on \"([)]\": counts balance but nesting is wrong.\n\nWhat matters is *order*, and the most recent unmatched opener must close first: LIFO, so a stack."
+      }
+    },
+    "practice-problem-2052": {
+      "frontendId": "2052",
+      "title": "Practice Problem 2052",
+      "difficulty": "Hard",
+      "tags": [
+        "Graph",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2052-practice-problem-2052/solution.java",
+          "submittedAt": 1790318919,
+          "submissionId": "1400004860",
+          "runtime": "31 ms",
+          "memory": "13.5 MB"
+        },
+        "cpp": {
+          "path": "problems/2052-practice-problem-2052/solution.cpp",
+          "submittedAt": 1796433581,
+          "submissionId": "1400008237",
+          "runtime": "153 ms",
+          "memory": "30.0 MB"
+        }
+      }
+    },
+    "practice-problem-2107": {
+      "frontendId": "2107",
+      "title": "Practice Problem 2107",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2107-practice-problem-2107/solution.py",
+          "submittedAt": 1790407771,
+          "submissionId": "1400004895",
+          "runtime": "71 ms",
+          "memory": "29.6 MB"
+        },
+        "java": {
+          "path": "problems/2107-practice-problem-2107/solution.java",
+          "submittedAt": 1795400300,
+          "submissionId": "1400007826",
+          "runtime": "82 ms",
+          "memory": "17.9 MB"
+        },
+        "cpp": {
+          "path": "problems/2107-practice-problem-2107/solution.cpp",
+          "submittedAt": 1796970652,
+          "submissionId": "1400008399",
+          "runtime": "12 ms",
+          "memory": "18.4 MB"
+        }
+      }
+    },
+    "practice-problem-2101": {
+      "frontendId": "2101",
+      "title": "Practice Problem 2101",
+      "difficulty": "Medium",
+      "tags": [
+        "Backtracking",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2101-practice-problem-2101/solution.py",
+          "submittedAt": 1790647288,
+          "submissionId": "1400004950",
+          "runtime": "38 ms",
+          "memory": "25.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2101."
+      }
+    },
+    "practice-problem-2097": {
+      "frontendId": "2097",
+      "title": "Practice Problem 2097",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2097-practice-problem-2097/solution.py",
+          "submittedAt": 1790737185,
+          "submissionId": "1400004963",
+          "runtime": "83 ms",
+          "memory": "32.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "two-pointers",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2097."
+      }
+    },
+    "practice-problem-2093": {
+      "frontendId": "2093",
+      "title": "Practice Problem 2093",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2093-practice-problem-2093/solution.py",
+          "submittedAt": 1794035538,
+          "submissionId": "1400006727",
+          "runtime": "79 ms",
+          "memory": "11.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "dynamic-programming",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2093."
+      }
+    },
+    "practice-problem-2040": {
+      "frontendId": "2040",
+      "title": "Practice Problem 2040",
+      "difficulty": "Medium",
+      "tags": [
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2040-practice-problem-2040/solution.py",
+          "submittedAt": 1791162938,
+          "submissionId": "1400005099",
+          "runtime": "149 ms",
+          "memory": "17.6 MB"
+        }
+      }
+    },
+    "practice-problem-2117": {
+      "frontendId": "2117",
+      "title": "Practice Problem 2117",
+      "difficulty": "Medium",
+      "tags": [
+        "Greedy"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2117-practice-problem-2117/solution.cpp",
+          "submittedAt": 1791178859,
+          "submissionId": "1400005109",
+          "runtime": "1 ms",
+          "memory": "21.1 MB"
+        },
+        "python3": {
+          "path": "problems/2117-practice-problem-2117/solution.py",
+          "submittedAt": 1796370688,
+          "submissionId": "1400008165",
+          "runtime": "177 ms",
+          "memory": "36.6 MB"
+        },
+        "java": {
+          "path": "problems/2117-practice-problem-2117/solution.java",
+          "submittedAt": 1796711758,
+          "submissionId": "1400008310",
+          "runtime": "177 ms",
+          "memory": "17.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "bfs",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2117."
+      }
+    },
+    "practice-problem-2109": {
+      "frontendId": "2109",
+      "title": "Practice Problem 2109",
+      "difficulty": "Easy",
+      "tags": [
+        "Graph",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2109-practice-problem-2109/solution.py",
+          "submittedAt": 1791442787,
+          "submissionId": "1400005164",
+          "runtime": "41 ms",
+          "memory": "25.6 MB"
+        },
+        "cpp": {
+          "path": "problems/2109-practice-problem-2109/solution.cpp",
+          "submittedAt": 1794117927,
+          "submissionId": "1400006793",
+          "runtime": "91 ms",
+          "memory": "22.8 MB"
+        }
+      }
+    },
+    "maximum-subarray": {
+      "frontendId": "53",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0053-maximum-subarray/solution.py",
+          "submittedAt": 1791430359,
+          "submissionId": "1400005195",
+          "runtime": "35 ms",
+          "memory": "24.5 MB"
+        }
+      }
+    },
+    "guess-numbers": {
+      "frontendId": "LCP 01",
+      "title": "Guess Numbers",
+      "difficulty": "Easy",
+      "tags": [
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/lcp-01-guess-numbers/solution.py",
+          "submittedAt": 1791507738,
+          "submissionId": "1400005222",
+          "runtime": "29 ms",
+          "memory": "25.0 MB"
+        },
+        "java": {
+          "path": "problems/lcp-01-guess-numbers/solution.java",
+          "submittedAt": 1797125483,
+          "submissionId": "1400008601",
+          "runtime": "174 ms",
+          "memory": "38.2 MB"
+        }
+      }
+    },
+    "practice-problem-2070": {
+      "frontendId": "2070",
+      "title": "Practice Problem 2070",
+      "difficulty": "Easy",
+      "tags": [
+        "Dynamic Programming",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2070-practice-problem-2070/solution.py",
+          "submittedAt": 1791597212,
+          "submissionId": "1400005281",
+          "runtime": "118 ms",
+          "memory": "20.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "bfs",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2070."
+      }
+    },
+    "practice-problem-2141": {
+      "frontendId": "2141",
+      "title": "Practice Problem 2141",
+      "difficulty": "Medium",
+      "tags": [
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2141-practice-problem-2141/solution.cpp",
+          "submittedAt": 1795666923,
+          "submissionId": "1400007906",
+          "runtime": "136 ms",
+          "memory": "22.6 MB"
+        }
+      },
+      "notes": {
+        "pattern": "union-find",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2141."
+      }
+    },
+    "climbing-stairs": {
+      "frontendId": "70",
+      "title": "Climbing Stairs",
+      "difficulty": "Easy",
+      "tags": [
+        "Math",
+        "Dynamic Programming",
+        "Memoization"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/0070-climbing-stairs/solution.cpp",
+          "submittedAt": 1791691184,
+          "submissionId": "1400005336",
+          "runtime": "86 ms",
+          "memory": "19.1 MB"
+        }
+      },
+      "notes": {
+        "pattern": "heap",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Climbing Stairs."
+      }
+    },
+    "practice-problem-2138": {
+      "frontendId": "2138",
+      "title": "Practice Problem 2138",
+      "difficulty": "Medium",
+      "tags": [
+        "Sorting",
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "java": {
+          "path": "problems/2138-practice-problem-2138/solution.java",
+          "submittedAt": 1791683615,
+          "submissionId": "1400005392",
+          "runtime": "83 ms",
+          "memory": "25.9 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2138."
+      }
+    },
+    "practice-problem-2055": {
+      "frontendId": "2055",
+      "title": "Practice Problem 2055",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2055-practice-problem-2055/solution.py",
+          "submittedAt": 1791769262,
+          "submissionId": "1400005461",
+          "runtime": "172 ms",
+          "memory": "39.5 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(log n)",
+        "takeaway": "Key idea for Practice Problem 2055."
+      }
+    },
+    "merge-two-sorted-lists": {
+      "frontendId": "21",
+      "title": "Merge Two Sorted Lists",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0021-merge-two-sorted-lists/solution.py",
+          "submittedAt": 1791864805,
+          "submissionId": "1400005476",
+          "runtime": "122 ms",
+          "memory": "20.2 MB"
+        }
+      }
+    },
+    "group-anagrams": {
+      "frontendId": "49",
+      "title": "Group Anagrams",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Sorting"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0049-group-anagrams/solution.py",
+          "submittedAt": 1791868556,
+          "submissionId": "1400005524",
+          "runtime": "74 ms",
+          "memory": "10.8 MB"
+        },
+        "cpp": {
+          "path": "problems/0049-group-anagrams/solution.cpp",
+          "submittedAt": 1794800275,
+          "submissionId": "1400007167",
+          "runtime": "109 ms",
+          "memory": "12.0 MB"
+        }
+      }
+    },
+    "practice-problem-2063": {
+      "frontendId": "2063",
+      "title": "Practice Problem 2063",
+      "difficulty": "Easy",
+      "tags": [
+        "Math",
+        "Graph"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2063-practice-problem-2063/solution.py",
+          "submittedAt": 1791868003,
+          "submissionId": "1400005554",
+          "runtime": "31 ms",
+          "memory": "31.7 MB"
+        }
+      },
+      "notes": {
+        "pattern": "binary-search",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2063."
+      }
+    },
+    "practice-problem-2125": {
+      "frontendId": "2125",
+      "title": "Practice Problem 2125",
+      "difficulty": "Hard",
+      "tags": [
+        "Graph",
+        "Hash Table"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2125-practice-problem-2125/solution.cpp",
+          "submittedAt": 1791958674,
+          "submissionId": "1400005599",
+          "runtime": "28 ms",
+          "memory": "27.6 MB"
+        },
+        "java": {
+          "path": "problems/2125-practice-problem-2125/solution.java",
+          "submittedAt": 1794034597,
+          "submissionId": "1400006741",
+          "runtime": "7 ms",
+          "memory": "15.0 MB"
+        }
+      }
+    },
+    "practice-problem-2060": {
+      "frontendId": "2060",
+      "title": "Practice Problem 2060",
+      "difficulty": "Medium",
+      "tags": [
+        "Greedy",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2060-practice-problem-2060/solution.cpp",
+          "submittedAt": 1792133152,
+          "submissionId": "1400005665",
+          "runtime": "81 ms",
+          "memory": "30.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2060."
+      }
+    },
+    "practice-problem-2112": {
+      "frontendId": "2112",
+      "title": "Practice Problem 2112",
+      "difficulty": "Medium",
+      "tags": [
+        "Sorting",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "cpp": {
+          "path": "problems/2112-practice-problem-2112/solution.cpp",
+          "submittedAt": 1795401407,
+          "submissionId": "1400007784",
+          "runtime": "115 ms",
+          "memory": "36.9 MB"
+        }
+      }
+    },
+    "practice-problem-2111": {
+      "frontendId": "2111",
+      "title": "Practice Problem 2111",
+      "difficulty": "Medium",
+      "tags": [
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2111-practice-problem-2111/solution.py",
+          "submittedAt": 1792298232,
+          "submissionId": "1400005787",
+          "runtime": "18 ms",
+          "memory": "26.0 MB"
+        }
+      }
+    },
+    "practice-problem-2148": {
+      "frontendId": "2148",
+      "title": "Practice Problem 2148",
+      "difficulty": "Hard",
+      "tags": [
+        "Backtracking",
+        "Hash Table"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2148-practice-problem-2148/solution.py",
+          "submittedAt": 1792472643,
+          "submissionId": "1400005829",
+          "runtime": "146 ms",
+          "memory": "15.0 MB"
+        }
+      },
+      "notes": {
+        "pattern": "stack",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Key idea for Practice Problem 2148."
+      }
+    },
+    "practice-problem-2098": {
+      "frontendId": "2098",
+      "title": "Practice Problem 2098",
+      "difficulty": "Easy",
+      "tags": [
+        "Sorting",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2098-practice-problem-2098/solution.py",
+          "submittedAt": 1792475337,
+          "submissionId": "1400005854",
+          "runtime": "2 ms",
+          "memory": "27.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "prefix-sum",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2098."
+      }
+    },
+    "practice-problem-2085": {
+      "frontendId": "2085",
+      "title": "Practice Problem 2085",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Tree"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2085-practice-problem-2085/solution.py",
+          "submittedAt": 1792567799,
+          "submissionId": "1400005892",
+          "runtime": "7 ms",
+          "memory": "24.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "topological-sort",
+        "timeComplexity": "O(n^2)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2085."
+      }
+    },
+    "practice-problem-2088": {
+      "frontendId": "2088",
+      "title": "Practice Problem 2088",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2088-practice-problem-2088/solution.py",
+          "submittedAt": 1792555342,
+          "submissionId": "1400005934",
+          "runtime": "15 ms",
+          "memory": "33.3 MB"
+        }
+      },
+      "notes": {
+        "pattern": "stack",
+        "timeComplexity": "O(log n)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2088."
+      }
+    },
+    "practice-problem-2053": {
+      "frontendId": "2053",
+      "title": "Practice Problem 2053",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2053-practice-problem-2053/solution.py",
+          "submittedAt": 1792655562,
+          "submissionId": "1400005962",
+          "runtime": "69 ms",
+          "memory": "11.3 MB"
+        },
+        "cpp": {
+          "path": "problems/2053-practice-problem-2053/solution.cpp",
+          "submittedAt": 1794283219,
+          "submissionId": "1400006905",
+          "runtime": "145 ms",
+          "memory": "32.2 MB"
+        }
+      }
+    },
+    "practice-problem-2145": {
+      "frontendId": "2145",
+      "title": "Practice Problem 2145",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2145-practice-problem-2145/solution.py",
+          "submittedAt": 1792635375,
+          "submissionId": "1400005995",
+          "runtime": "108 ms",
+          "memory": "10.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "two-pointers",
+        "timeComplexity": "O(n log n)",
+        "spaceComplexity": "O(n log n)",
+        "takeaway": "Key idea for Practice Problem 2145."
+      }
+    },
+    "practice-problem-2092": {
+      "frontendId": "2092",
+      "title": "Practice Problem 2092",
+      "difficulty": "Medium",
+      "tags": [
+        "Greedy",
+        "Backtracking"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2092-practice-problem-2092/solution.py",
+          "submittedAt": 1792717463,
+          "submissionId": "1400006036",
+          "runtime": "169 ms",
+          "memory": "17.9 MB"
+        }
+      }
+    },
+    "practice-problem-2149": {
+      "frontendId": "2149",
+      "title": "Practice Problem 2149",
+      "difficulty": "Hard",
+      "tags": [
+        "Dynamic Programming",
+        "Array"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2149-practice-problem-2149/solution.py",
+          "submittedAt": 1792735356,
+          "submissionId": "1400006091",
+          "runtime": "110 ms",
+          "memory": "20.5 MB"
+        }
+      }
+    },
+    "practice-problem-2113": {
+      "frontendId": "2113",
+      "title": "Practice Problem 2113",
+      "difficulty": "Easy",
+      "tags": [
+        "Greedy",
+        "Two Pointers"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2113-practice-problem-2113/solution.py",
+          "submittedAt": 1792719876,
+          "submissionId": "1400006111",
+          "runtime": "153 ms",
+          "memory": "37.8 MB"
+        }
+      },
+      "notes": {
+        "pattern": "bfs",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2113."
+      }
+    },
+    "practice-problem-2137": {
+      "frontendId": "2137",
+      "title": "Practice Problem 2137",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2137-practice-problem-2137/solution.py",
+          "submittedAt": 1797309072,
+          "submissionId": "1400008732",
+          "runtime": "119 ms",
+          "memory": "24.1 MB"
+        }
+      }
+    },
+    "practice-problem-2114": {
+      "frontendId": "2114",
+      "title": "Practice Problem 2114",
+      "difficulty": "Medium",
+      "tags": [
+        "Backtracking",
+        "Stack"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2114-practice-problem-2114/solution.py",
+          "submittedAt": 1792992465,
+          "submissionId": "1400006197",
+          "runtime": "24 ms",
+          "memory": "34.7 MB"
+        },
+        "cpp": {
+          "path": "problems/2114-practice-problem-2114/solution.cpp",
+          "submittedAt": 1795064448,
+          "submissionId": "1400007424",
+          "runtime": "153 ms",
+          "memory": "33.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "trie",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Key idea for Practice Problem 2114."
+      }
+    },
+    "practice-problem-2105": {
+      "frontendId": "2105",
+      "title": "Practice Problem 2105",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Heap (Priority Queue)"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/2105-practice-problem-2105/solution.py",
+          "submittedAt": 1793063776,
+          "submissionId": "1400006222",
+          "runtime": "54 ms",
+          "memory": "15.0 MB"
+        },
+        "cpp": {
+          "path": "problems/2105-practice-problem-2105/solution.cpp",
+          "submittedAt": 1795156032,
+          "submissionId": "1400007494",
+          "runtime": "140 ms",
+          "memory": "31.2 MB"
+        }
+      },
+      "notes": {
+        "pattern": "greedy",
+        "timeComplexity": "O(1)",
+        "spaceComplexity": "O(n^2)",
+        "takeaway": "Key idea for Practice Problem 2105."
+      }
+    }
+  },
+  "activity": [
+    {
+      "slug": "practice-problem-2058",
+      "date": "2026-06-01",
+      "at": 1780371929,
+      "lang": "python3",
+      "submissionId": "1400000128",
+      "attempts": 1,
+      "elapsedSec": 2245
+    },
+    {
+      "slug": "practice-problem-2076",
+      "date": "2026-06-01",
+      "at": 1780383492,
+      "lang": "cpp",
+      "submissionId": "1400000076",
+      "attempts": 1,
+      "elapsedSec": 2112
+    },
+    {
+      "slug": "largest-rectangle-in-histogram",
+      "date": "2026-06-02",
+      "at": 1780384130,
+      "lang": "python3",
+      "submissionId": "1400000044",
+      "attempts": 1,
+      "elapsedSec": 3507
+    },
+    {
+      "slug": "practice-problem-2059",
+      "date": "2026-06-03",
+      "at": 1780537980,
+      "lang": "cpp",
+      "submissionId": "1400000158",
+      "attempts": 1,
+      "elapsedSec": 2576
+    },
+    {
+      "slug": "permutations",
+      "date": "2026-06-04",
+      "at": 1780623644,
+      "lang": "python3",
+      "submissionId": "1400000236",
+      "attempts": 1,
+      "elapsedSec": 1015
+    },
+    {
+      "slug": "practice-problem-2069",
+      "date": "2026-06-04",
+      "at": 1780628964,
+      "lang": "python3",
+      "submissionId": "1400000266",
+      "attempts": 4,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Memory Limit Exceeded",
+        "Compile Error"
+      ],
+      "elapsedSec": 2858
+    },
+    {
+      "slug": "course-schedule",
+      "date": "2026-06-04",
+      "at": 1780632076,
+      "lang": "python3",
+      "submissionId": "1400000189",
+      "attempts": 1,
+      "elapsedSec": 1714
+    },
+    {
+      "slug": "practice-problem-2059",
+      "date": "2026-06-07",
+      "at": 1780891620,
+      "lang": "cpp",
+      "submissionId": "1400000300",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Runtime Error"
+      ],
+      "elapsedSec": 4159
+    },
+    {
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "date": "2026-06-11",
+      "at": 1781235807,
+      "lang": "cpp",
+      "submissionId": "1400000350",
+      "attempts": 3,
+      "failedStatuses": [
+        "Compile Error",
+        "Runtime Error"
+      ],
+      "elapsedSec": 1754
+    },
+    {
+      "slug": "practice-problem-2131",
+      "date": "2026-06-12",
+      "at": 1781326064,
+      "lang": "java",
+      "submissionId": "1400000417",
+      "attempts": 4,
+      "failedStatuses": [
+        "Runtime Error",
+        "Compile Error",
+        "Runtime Error"
+      ],
+      "elapsedSec": 4756
+    },
+    {
+      "slug": "subarray-sum-equals-k",
+      "date": "2026-06-12",
+      "at": 1781330612,
+      "lang": "python3",
+      "submissionId": "1400000390",
+      "attempts": 1,
+      "elapsedSec": 1423
+    },
+    {
+      "slug": "practice-problem-2075",
+      "date": "2026-06-14",
+      "at": 1781497639,
+      "lang": "python3",
+      "submissionId": "1400000469",
+      "attempts": 1,
+      "elapsedSec": 2870
+    },
+    {
+      "slug": "practice-problem-2089",
+      "date": "2026-06-15",
+      "at": 1781591626,
+      "lang": "cpp",
+      "submissionId": "1400000481",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 4072
+    },
+    {
+      "slug": "practice-problem-2102",
+      "date": "2026-06-16",
+      "at": 1781659673,
+      "lang": "cpp",
+      "submissionId": "1400000520",
+      "attempts": 1,
+      "elapsedSec": 3141
+    },
+    {
+      "slug": "lru-cache",
+      "date": "2026-06-16",
+      "at": 1781664914,
+      "lang": "cpp",
+      "submissionId": "1400000578",
+      "attempts": 1,
+      "elapsedSec": 1401
+    },
+    {
+      "slug": "practice-problem-2078",
+      "date": "2026-06-17",
+      "at": 1781763305,
+      "lang": "python3",
+      "submissionId": "1400000601",
+      "attempts": 1,
+      "elapsedSec": 3861
+    },
+    {
+      "slug": "practice-problem-2072",
+      "date": "2026-06-18",
+      "at": 1781836522,
+      "lang": "cpp",
+      "submissionId": "1400000722",
+      "attempts": 1,
+      "elapsedSec": 2808
+    },
+    {
+      "slug": "practice-problem-2045",
+      "date": "2026-06-18",
+      "at": 1781852090,
+      "lang": "python3",
+      "submissionId": "1400000671",
+      "attempts": 1,
+      "elapsedSec": 1085
+    },
+    {
+      "slug": "practice-problem-2104",
+      "date": "2026-06-19",
+      "at": 1781853116,
+      "lang": "python3",
+      "submissionId": "1400000659",
+      "attempts": 3,
+      "failedStatuses": [
+        "Runtime Error",
+        "Compile Error"
+      ],
+      "elapsedSec": 3894
+    },
+    {
+      "slug": "practice-problem-2068",
+      "date": "2026-06-20",
+      "at": 1782004655,
+      "lang": "python3",
+      "submissionId": "1400000781",
+      "attempts": 1,
+      "elapsedSec": 1223
+    },
+    {
+      "slug": "practice-problem-2043",
+      "date": "2026-06-20",
+      "at": 1782012490,
+      "lang": "python3",
+      "submissionId": "1400000744",
+      "attempts": 3,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 1461
+    },
+    {
+      "slug": "practice-problem-2128",
+      "date": "2026-06-21",
+      "at": 1782102769,
+      "lang": "cpp",
+      "submissionId": "1400000837",
+      "attempts": 2,
+      "failedStatuses": [
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 3927
+    },
+    {
+      "slug": "practice-problem-2095",
+      "date": "2026-06-21",
+      "at": 1782103822,
+      "lang": "java",
+      "submissionId": "1400000854",
+      "attempts": 1,
+      "elapsedSec": 1834
+    },
+    {
+      "slug": "practice-problem-2135",
+      "date": "2026-06-22",
+      "at": 1782179045,
+      "lang": "cpp",
+      "submissionId": "1400000905",
+      "attempts": 1,
+      "elapsedSec": 2613
+    },
+    {
+      "slug": "practice-problem-2146",
+      "date": "2026-06-23",
+      "at": 1782199047,
+      "lang": "python3",
+      "submissionId": "1400000952",
+      "attempts": 1,
+      "elapsedSec": 3487
+    },
+    {
+      "slug": "practice-problem-2118",
+      "date": "2026-06-24",
+      "at": 1782350511,
+      "lang": "java",
+      "submissionId": "1400001020",
+      "attempts": 2,
+      "failedStatuses": [
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 524
+    },
+    {
+      "slug": "practice-problem-2049",
+      "date": "2026-06-24",
+      "at": 1782353466,
+      "lang": "cpp",
+      "submissionId": "1400000962",
+      "attempts": 1,
+      "elapsedSec": 1839
+    },
+    {
+      "slug": "network-delay-time",
+      "date": "2026-06-25",
+      "at": 1782373729,
+      "lang": "python3",
+      "submissionId": "1400001037",
+      "attempts": 1,
+      "elapsedSec": 2458
+    },
+    {
+      "slug": "practice-problem-2139",
+      "date": "2026-06-26",
+      "at": 1782537782,
+      "lang": "python3",
+      "submissionId": "1400001083",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 3593
+    },
+    {
+      "slug": "validate-binary-search-tree",
+      "date": "2026-06-27",
+      "at": 1782610895,
+      "lang": "python3",
+      "submissionId": "1400001189",
+      "attempts": 1,
+      "elapsedSec": 417
+    },
+    {
+      "slug": "practice-problem-2091",
+      "date": "2026-06-27",
+      "at": 1782626667,
+      "lang": "cpp",
+      "submissionId": "1400001124",
+      "attempts": 1,
+      "elapsedSec": 3086
+    },
+    {
+      "slug": "coin-change",
+      "date": "2026-06-27",
+      "at": 1782629089,
+      "lang": "python3",
+      "submissionId": "1400001161",
+      "attempts": 1,
+      "elapsedSec": 1686
+    },
+    {
+      "slug": "practice-problem-2106",
+      "date": "2026-06-28",
+      "at": 1782701229,
+      "lang": "python3",
+      "submissionId": "1400001269",
+      "attempts": 2,
+      "failedStatuses": [
+        "Compile Error"
+      ],
+      "elapsedSec": 3590
+    },
+    {
+      "slug": "linked-list-cycle",
+      "date": "2026-06-28",
+      "at": 1782707179,
+      "lang": "java",
+      "submissionId": "1400001238",
+      "attempts": 1,
+      "elapsedSec": 3843
+    },
+    {
+      "slug": "practice-problem-2042",
+      "date": "2026-06-29",
+      "at": 1782791548,
+      "lang": "python3",
+      "submissionId": "1400001306",
+      "attempts": 1,
+      "elapsedSec": 741
+    },
+    {
+      "slug": "practice-problem-2082",
+      "date": "2026-06-30",
+      "at": 1782873813,
+      "lang": "python3",
+      "submissionId": "1400001390",
+      "attempts": 1,
+      "elapsedSec": 979
+    },
+    {
+      "slug": "practice-problem-2118",
+      "date": "2026-06-30",
+      "at": 1782884265,
+      "lang": "cpp",
+      "submissionId": "1400001350",
+      "attempts": 1,
+      "elapsedSec": 2315
+    },
+    {
+      "slug": "practice-problem-2132",
+      "date": "2026-07-01",
+      "at": 1782963668,
+      "lang": "python3",
+      "submissionId": "1400001488",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ],
+      "elapsedSec": 3706
+    },
+    {
+      "slug": "practice-problem-2042",
+      "date": "2026-07-01",
+      "at": 1782965593,
+      "lang": "java",
+      "submissionId": "1400001461",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 2135
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock",
+      "date": "2026-07-02",
+      "at": 1782978667,
+      "lang": "python3",
+      "submissionId": "1400001432",
+      "attempts": 2,
+      "failedStatuses": [
+        "Compile Error"
+      ],
+      "elapsedSec": 1778
+    },
+    {
+      "slug": "practice-problem-2067",
+      "date": "2026-07-02",
+      "at": 1783043938,
+      "lang": "python3",
+      "submissionId": "1400001517",
+      "attempts": 1,
+      "elapsedSec": 2796
+    },
+    {
+      "slug": "practice-problem-2103",
+      "date": "2026-07-02",
+      "at": 1783052163,
+      "lang": "python3",
+      "submissionId": "1400001575",
+      "attempts": 1,
+      "elapsedSec": 3360
+    },
+    {
+      "slug": "add-two-numbers",
+      "date": "2026-07-04",
+      "at": 1783215402,
+      "lang": "python3",
+      "submissionId": "1400001613",
+      "attempts": 2,
+      "failedStatuses": [
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 1502
+    },
+    {
+      "slug": "practice-problem-2122",
+      "date": "2026-07-04",
+      "at": 1783222961,
+      "lang": "python3",
+      "submissionId": "1400001641",
+      "attempts": 4,
+      "failedStatuses": [
+        "Runtime Error",
+        "Runtime Error",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 4232
+    },
+    {
+      "slug": "practice-problem-2121",
+      "date": "2026-07-06",
+      "at": 1783389956,
+      "lang": "python3",
+      "submissionId": "1400001685",
+      "attempts": 1,
+      "elapsedSec": 2902
+    },
+    {
+      "slug": "practice-problem-2144",
+      "date": "2026-07-07",
+      "at": 1783475071,
+      "lang": "cpp",
+      "submissionId": "1400001726",
+      "attempts": 1,
+      "elapsedSec": 2195
+    },
+    {
+      "slug": "longest-substring-without-repeating-characters",
+      "date": "2026-07-07",
+      "at": 1783478397,
+      "lang": "python3",
+      "submissionId": "1400001768",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ],
+      "elapsedSec": 1951
+    },
+    {
+      "slug": "practice-problem-2116",
+      "date": "2026-07-08",
+      "at": 1783497258,
+      "lang": "java",
+      "submissionId": "1400001805",
+      "attempts": 1,
+      "elapsedSec": 2133
+    },
+    {
+      "slug": "practice-problem-2134",
+      "date": "2026-07-08",
+      "at": 1783578659,
+      "lang": "python3",
+      "submissionId": "1400001823",
+      "attempts": 1,
+      "elapsedSec": 4007
+    },
+    {
+      "slug": "practice-problem-2073",
+      "date": "2026-07-11",
+      "at": 1783818578,
+      "lang": "python3",
+      "submissionId": "1400001917",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Time Limit Exceeded",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 1110
+    },
+    {
+      "slug": "practice-problem-2044",
+      "date": "2026-07-11",
+      "at": 1783818958,
+      "lang": "python3",
+      "submissionId": "1400001941",
+      "attempts": 1,
+      "elapsedSec": 609
+    },
+    {
+      "slug": "sliding-window-maximum",
+      "date": "2026-07-11",
+      "at": 1783829025,
+      "lang": "java",
+      "submissionId": "1400001860",
+      "attempts": 1,
+      "elapsedSec": 3261
+    },
+    {
+      "slug": "practice-problem-2120",
+      "date": "2026-07-12",
+      "at": 1783919231,
+      "lang": "python3",
+      "submissionId": "1400001990",
+      "attempts": 3,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 906
+    },
+    {
+      "slug": "practice-problem-2050",
+      "date": "2026-07-13",
+      "at": 1784002710,
+      "lang": "cpp",
+      "submissionId": "1400002023",
+      "attempts": 4,
+      "failedStatuses": [
+        "Compile Error",
+        "Runtime Error",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 403
+    },
+    {
+      "slug": "practice-problem-2062",
+      "date": "2026-07-15",
+      "at": 1784176051,
+      "lang": "python3",
+      "submissionId": "1400002074",
+      "attempts": 1,
+      "elapsedSec": 1692
+    },
+    {
+      "slug": "practice-problem-2150",
+      "date": "2026-07-16",
+      "at": 1784188338,
+      "lang": "python3",
+      "submissionId": "1400002046",
+      "attempts": 1,
+      "elapsedSec": 2470
+    },
+    {
+      "slug": "practice-problem-2126",
+      "date": "2026-07-18",
+      "at": 1784425690,
+      "lang": "python3",
+      "submissionId": "1400002113",
+      "attempts": 1,
+      "elapsedSec": 2804
+    },
+    {
+      "slug": "practice-problem-2086",
+      "date": "2026-07-19",
+      "at": 1784521718,
+      "lang": "python3",
+      "submissionId": "1400002204",
+      "attempts": 1,
+      "elapsedSec": 4632
+    },
+    {
+      "slug": "practice-problem-2136",
+      "date": "2026-07-20",
+      "at": 1784531147,
+      "lang": "cpp",
+      "submissionId": "1400002176",
+      "attempts": 1,
+      "elapsedSec": 3869
+    },
+    {
+      "slug": "practice-problem-2047",
+      "date": "2026-07-22",
+      "at": 1784781323,
+      "lang": "cpp",
+      "submissionId": "1400002223",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ],
+      "elapsedSec": 3401
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "date": "2026-07-24",
+      "at": 1784949529,
+      "lang": "python3",
+      "submissionId": "1400002261",
+      "attempts": 1,
+      "elapsedSec": 2310
+    },
+    {
+      "slug": "practice-problem-2115",
+      "date": "2026-07-25",
+      "at": 1785034261,
+      "lang": "python3",
+      "submissionId": "1400002339",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 3915
+    },
+    {
+      "slug": "practice-problem-2064",
+      "date": "2026-07-25",
+      "at": 1785037758,
+      "lang": "java",
+      "submissionId": "1400002309",
+      "attempts": 1,
+      "elapsedSec": 757
+    },
+    {
+      "slug": "practice-problem-2048",
+      "date": "2026-07-25",
+      "at": 1785046547,
+      "lang": "python3",
+      "submissionId": "1400002376",
+      "attempts": 4,
+      "failedStatuses": [
+        "Runtime Error",
+        "Memory Limit Exceeded",
+        "Runtime Error"
+      ],
+      "elapsedSec": 739
+    },
+    {
+      "slug": "practice-problem-2100",
+      "date": "2026-07-27",
+      "at": 1785201282,
+      "lang": "python3",
+      "submissionId": "1400002466",
+      "attempts": 1,
+      "elapsedSec": 4714
+    },
+    {
+      "slug": "practice-problem-2081",
+      "date": "2026-07-27",
+      "at": 1785220005,
+      "lang": "cpp",
+      "submissionId": "1400002434",
+      "attempts": 1,
+      "elapsedSec": 3286
+    },
+    {
+      "slug": "merge-intervals",
+      "date": "2026-07-28",
+      "at": 1785291348,
+      "lang": "python3",
+      "submissionId": "1400002556",
+      "attempts": 1,
+      "elapsedSec": 2889
+    },
+    {
+      "slug": "practice-problem-2128",
+      "date": "2026-07-28",
+      "at": 1785308216,
+      "lang": "python3",
+      "submissionId": "1400002542",
+      "attempts": 1,
+      "elapsedSec": 3684
+    },
+    {
+      "slug": "practice-problem-2133",
+      "date": "2026-07-29",
+      "at": 1785309295,
+      "lang": "cpp",
+      "submissionId": "1400002488",
+      "attempts": 1,
+      "elapsedSec": 3468
+    },
+    {
+      "slug": "practice-problem-2077",
+      "date": "2026-07-29",
+      "at": 1785374871,
+      "lang": "python3",
+      "submissionId": "1400002684",
+      "attempts": 2,
+      "failedStatuses": [
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 1950
+    },
+    {
+      "slug": "binary-search",
+      "date": "2026-07-29",
+      "at": 1785382636,
+      "lang": "python3",
+      "submissionId": "1400002651",
+      "attempts": 1,
+      "elapsedSec": 725
+    },
+    {
+      "slug": "practice-problem-2123",
+      "date": "2026-07-30",
+      "at": 1785396458,
+      "lang": "python3",
+      "submissionId": "1400002609",
+      "attempts": 1,
+      "elapsedSec": 1658
+    },
+    {
+      "slug": "practice-problem-2073",
+      "date": "2026-07-30",
+      "at": 1785461899,
+      "lang": "cpp",
+      "submissionId": "1400002784",
+      "attempts": 1,
+      "elapsedSec": 2639
+    },
+    {
+      "slug": "practice-problem-2130",
+      "date": "2026-07-30",
+      "at": 1785471615,
+      "lang": "cpp",
+      "submissionId": "1400002721",
+      "attempts": 1,
+      "elapsedSec": 1868
+    },
+    {
+      "slug": "top-k-frequent-elements",
+      "date": "2026-07-31",
+      "at": 1785481910,
+      "lang": "python3",
+      "submissionId": "1400002739",
+      "attempts": 1,
+      "elapsedSec": 1882
+    },
+    {
+      "slug": "two-sum",
+      "date": "2026-08-02",
+      "at": 1785732893,
+      "lang": "python3",
+      "submissionId": "1400002813",
+      "attempts": 1,
+      "elapsedSec": 4698
+    },
+    {
+      "slug": "merge-intervals",
+      "date": "2026-08-03",
+      "at": 1785814381,
+      "lang": "java",
+      "submissionId": "1400002943",
+      "attempts": 1,
+      "elapsedSec": 1946
+    },
+    {
+      "slug": "implement-trie-prefix-tree",
+      "date": "2026-08-03",
+      "at": 1785822327,
+      "lang": "python3",
+      "submissionId": "1400002906",
+      "attempts": 1,
+      "elapsedSec": 3941
+    },
+    {
+      "slug": "sliding-window-maximum",
+      "date": "2026-08-03",
+      "at": 1785824710,
+      "lang": "python3",
+      "submissionId": "1400002870",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Memory Limit Exceeded",
+        "Compile Error"
+      ],
+      "elapsedSec": 1811
+    },
+    {
+      "slug": "practice-problem-2084",
+      "date": "2026-08-04",
+      "at": 1785901485,
+      "lang": "python3",
+      "submissionId": "1400003003",
+      "attempts": 1,
+      "elapsedSec": 4368
+    },
+    {
+      "slug": "practice-problem-2090",
+      "date": "2026-08-04",
+      "at": 1785912928,
+      "lang": "java",
+      "submissionId": "1400003043",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 3897
+    },
+    {
+      "slug": "search-in-rotated-sorted-array",
+      "date": "2026-08-05",
+      "at": 1785915940,
+      "lang": "python3",
+      "submissionId": "1400002963",
+      "attempts": 1,
+      "elapsedSec": 3349
+    },
+    {
+      "slug": "binary-tree-inorder-traversal",
+      "date": "2026-08-05",
+      "at": 1785986473,
+      "lang": "java",
+      "submissionId": "1400003131",
+      "attempts": 1,
+      "elapsedSec": 1515
+    },
+    {
+      "slug": "practice-problem-2048",
+      "date": "2026-08-05",
+      "at": 1785999492,
+      "lang": "python3",
+      "submissionId": "1400003081",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 2002
+    },
+    {
+      "slug": "practice-problem-2119",
+      "date": "2026-08-06",
+      "at": 1786070652,
+      "lang": "python3",
+      "submissionId": "1400003149",
+      "attempts": 1,
+      "elapsedSec": 2417
+    },
+    {
+      "slug": "practice-problem-2079",
+      "date": "2026-08-07",
+      "at": 1786159604,
+      "lang": "python3",
+      "submissionId": "1400003239",
+      "attempts": 3,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 2128
+    },
+    {
+      "slug": "practice-problem-2110",
+      "date": "2026-08-07",
+      "at": 1786169771,
+      "lang": "cpp",
+      "submissionId": "1400003285",
+      "attempts": 1,
+      "elapsedSec": 524
+    },
+    {
+      "slug": "practice-problem-2136",
+      "date": "2026-08-08",
+      "at": 1786174005,
+      "lang": "python3",
+      "submissionId": "1400003195",
+      "attempts": 1,
+      "elapsedSec": 2836
+    },
+    {
+      "slug": "binary-tree-level-order-traversal",
+      "date": "2026-08-08",
+      "at": 1786237442,
+      "lang": "python3",
+      "submissionId": "1400003297",
+      "attempts": 1,
+      "elapsedSec": 2649
+    },
+    {
+      "slug": "practice-problem-2074",
+      "date": "2026-08-08",
+      "at": 1786241589,
+      "lang": "python3",
+      "submissionId": "1400003350",
+      "attempts": 1,
+      "elapsedSec": 444
+    },
+    {
+      "slug": "find-median-from-data-stream",
+      "date": "2026-08-08",
+      "at": 1786258366,
+      "lang": "cpp",
+      "submissionId": "1400003384",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ],
+      "elapsedSec": 4103
+    },
+    {
+      "slug": "practice-problem-2099",
+      "date": "2026-08-09",
+      "at": 1786324407,
+      "lang": "python3",
+      "submissionId": "1400003505",
+      "attempts": 4,
+      "failedStatuses": [
+        "Compile Error",
+        "Time Limit Exceeded",
+        "Runtime Error"
+      ],
+      "elapsedSec": 3830
+    },
+    {
+      "slug": "practice-problem-2124",
+      "date": "2026-08-09",
+      "at": 1786328929,
+      "lang": "cpp",
+      "submissionId": "1400003452",
+      "attempts": 1,
+      "elapsedSec": 1956
+    },
+    {
+      "slug": "practice-problem-2128",
+      "date": "2026-08-10",
+      "at": 1786348204,
+      "lang": "cpp",
+      "submissionId": "1400003405",
+      "attempts": 4,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Compile Error",
+        "Runtime Error"
+      ],
+      "elapsedSec": 1020
+    },
+    {
+      "slug": "practice-problem-2143",
+      "date": "2026-08-22",
+      "at": 1787459419,
+      "lang": "python3",
+      "submissionId": "1400003517",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 1549
+    },
+    {
+      "slug": "practice-problem-2065",
+      "date": "2026-08-25",
+      "at": 1787644208,
+      "lang": "cpp",
+      "submissionId": "1400003566",
+      "attempts": 1,
+      "elapsedSec": 4167
+    },
+    {
+      "slug": "3sum",
+      "date": "2026-08-26",
+      "at": 1787812050,
+      "lang": "python3",
+      "submissionId": "1400003615",
+      "attempts": 3,
+      "failedStatuses": [
+        "Runtime Error",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 3129
+    },
+    {
+      "slug": "practice-problem-2080",
+      "date": "2026-08-28",
+      "at": 1787968277,
+      "lang": "cpp",
+      "submissionId": "1400003667",
+      "attempts": 1,
+      "elapsedSec": 2793
+    },
+    {
+      "slug": "practice-problem-2071",
+      "date": "2026-08-28",
+      "at": 1787973010,
+      "lang": "python3",
+      "submissionId": "1400003644",
+      "attempts": 2,
+      "failedStatuses": [
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 3985
+    },
+    {
+      "slug": "practice-problem-2108",
+      "date": "2026-08-29",
+      "at": 1787990236,
+      "lang": "java",
+      "submissionId": "1400003706",
+      "attempts": 1,
+      "elapsedSec": 3609
+    },
+    {
+      "slug": "practice-problem-2096",
+      "date": "2026-08-29",
+      "at": 1788056436,
+      "lang": "python3",
+      "submissionId": "1400003790",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ],
+      "elapsedSec": 1302
+    },
+    {
+      "slug": "practice-problem-2142",
+      "date": "2026-08-29",
+      "at": 1788066834,
+      "lang": "python3",
+      "submissionId": "1400003766",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Wrong Answer",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 3558
+    },
+    {
+      "slug": "container-with-most-water",
+      "date": "2026-08-29",
+      "at": 1788069729,
+      "lang": "python3",
+      "submissionId": "1400003834",
+      "attempts": 1,
+      "elapsedSec": 1550
+    },
+    {
+      "slug": "practice-problem-2051",
+      "date": "2026-08-30",
+      "at": 1788141775,
+      "lang": "python3",
+      "submissionId": "1400003872",
+      "attempts": 1,
+      "elapsedSec": 4799
+    },
+    {
+      "slug": "practice-problem-2046",
+      "date": "2026-08-30",
+      "at": 1788144300,
+      "lang": "python3",
+      "submissionId": "1400003889",
+      "attempts": 1,
+      "elapsedSec": 2777
+    },
+    {
+      "slug": "minimum-window-substring",
+      "date": "2026-08-31",
+      "at": 1788233944,
+      "lang": "cpp",
+      "submissionId": "1400003934",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 1363
+    },
+    {
+      "slug": "edit-distance",
+      "date": "2026-09-02",
+      "at": 1788403952,
+      "lang": "python3",
+      "submissionId": "1400004016",
+      "attempts": 3,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 1769
+    },
+    {
+      "slug": "practice-problem-2087",
+      "date": "2026-09-02",
+      "at": 1788406648,
+      "lang": "python3",
+      "submissionId": "1400004041",
+      "attempts": 3,
+      "failedStatuses": [
+        "Compile Error",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 1632
+    },
+    {
+      "slug": "number-of-islands",
+      "date": "2026-09-03",
+      "at": 1788420618,
+      "lang": "java",
+      "submissionId": "1400003965",
+      "attempts": 3,
+      "failedStatuses": [
+        "Compile Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 2667
+    },
+    {
+      "slug": "practice-problem-2140",
+      "date": "2026-09-05",
+      "at": 1788662117,
+      "lang": "cpp",
+      "submissionId": "1400004127",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 1400
+    },
+    {
+      "slug": "practice-problem-2041",
+      "date": "2026-09-05",
+      "at": 1788664611,
+      "lang": "python3",
+      "submissionId": "1400004092",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Compile Error",
+        "Runtime Error"
+      ],
+      "elapsedSec": 2882
+    },
+    {
+      "slug": "practice-problem-2083",
+      "date": "2026-09-07",
+      "at": 1788831601,
+      "lang": "cpp",
+      "submissionId": "1400004153",
+      "attempts": 1,
+      "elapsedSec": 3759
+    },
+    {
+      "slug": "practice-problem-2147",
+      "date": "2026-09-07",
+      "at": 1788833816,
+      "lang": "cpp",
+      "submissionId": "1400004207",
+      "attempts": 1,
+      "elapsedSec": 2518
+    },
+    {
+      "slug": "practice-problem-2066",
+      "date": "2026-09-07",
+      "at": 1788834823,
+      "lang": "python3",
+      "submissionId": "1400004223",
+      "attempts": 1,
+      "elapsedSec": 314
+    },
+    {
+      "slug": "two-sum",
+      "date": "2026-09-09",
+      "at": 1788938158,
+      "lang": "cpp",
+      "submissionId": "1400004264",
+      "attempts": 1,
+      "elapsedSec": 4637
+    },
+    {
+      "slug": "practice-problem-2054",
+      "date": "2026-09-10",
+      "at": 1789091208,
+      "lang": "python3",
+      "submissionId": "1400004354",
+      "attempts": 1,
+      "elapsedSec": 2660
+    },
+    {
+      "slug": "practice-problem-2095",
+      "date": "2026-09-10",
+      "at": 1789104274,
+      "lang": "cpp",
+      "submissionId": "1400004307",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 4226
+    },
+    {
+      "slug": "practice-problem-2056",
+      "date": "2026-09-14",
+      "at": 1789454042,
+      "lang": "java",
+      "submissionId": "1400004419",
+      "attempts": 4,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Wrong Answer",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 3296
+    },
+    {
+      "slug": "product-of-array-except-self",
+      "date": "2026-09-15",
+      "at": 1789458061,
+      "lang": "cpp",
+      "submissionId": "1400004385",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 1977
+    },
+    {
+      "slug": "valid-palindrome",
+      "date": "2026-09-15",
+      "at": 1789525391,
+      "lang": "cpp",
+      "submissionId": "1400004458",
+      "attempts": 1,
+      "elapsedSec": 3745
+    },
+    {
+      "slug": "reverse-linked-list",
+      "date": "2026-09-15",
+      "at": 1789536995,
+      "lang": "java",
+      "submissionId": "1400004491",
+      "attempts": 1,
+      "elapsedSec": 1728
+    },
+    {
+      "slug": "kth-largest-element-in-an-array",
+      "date": "2026-09-17",
+      "at": 1789701614,
+      "lang": "python3",
+      "submissionId": "1400004530",
+      "attempts": 1,
+      "elapsedSec": 974
+    },
+    {
+      "slug": "practice-problem-2127",
+      "date": "2026-09-18",
+      "at": 1789780612,
+      "lang": "python3",
+      "submissionId": "1400004597",
+      "attempts": 1,
+      "elapsedSec": 3177
+    },
+    {
+      "slug": "practice-problem-2094",
+      "date": "2026-09-18",
+      "at": 1789786541,
+      "lang": "python3",
+      "submissionId": "1400004566",
+      "attempts": 1,
+      "elapsedSec": 4517
+    },
+    {
+      "slug": "minimum-window-substring",
+      "date": "2026-09-19",
+      "at": 1789882110,
+      "lang": "python3",
+      "submissionId": "1400004645",
+      "attempts": 1,
+      "elapsedSec": 4280
+    },
+    {
+      "slug": "practice-problem-2057",
+      "date": "2026-09-19",
+      "at": 1789885448,
+      "lang": "python3",
+      "submissionId": "1400004667",
+      "attempts": 1,
+      "elapsedSec": 772
+    },
+    {
+      "slug": "practice-problem-2044",
+      "date": "2026-09-20",
+      "at": 1789958875,
+      "lang": "cpp",
+      "submissionId": "1400004713",
+      "attempts": 1,
+      "elapsedSec": 1170
+    },
+    {
+      "slug": "practice-problem-2129",
+      "date": "2026-09-22",
+      "at": 1790140982,
+      "lang": "python3",
+      "submissionId": "1400004764",
+      "attempts": 1,
+      "elapsedSec": 3168
+    },
+    {
+      "slug": "practice-problem-2061",
+      "date": "2026-09-24",
+      "at": 1790311560,
+      "lang": "python3",
+      "submissionId": "1400004773",
+      "attempts": 3,
+      "failedStatuses": [
+        "Runtime Error",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 2246
+    },
+    {
+      "slug": "practice-problem-2052",
+      "date": "2026-09-24",
+      "at": 1790318919,
+      "lang": "java",
+      "submissionId": "1400004860",
+      "attempts": 3,
+      "failedStatuses": [
+        "Compile Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 2943
+    },
+    {
+      "slug": "valid-parentheses",
+      "date": "2026-09-25",
+      "at": 1790320354,
+      "lang": "java",
+      "submissionId": "1400004825",
+      "attempts": 3,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 1417
+    },
+    {
+      "slug": "practice-problem-2107",
+      "date": "2026-09-26",
+      "at": 1790407771,
+      "lang": "python3",
+      "submissionId": "1400004895",
+      "attempts": 1,
+      "elapsedSec": 652
+    },
+    {
+      "slug": "practice-problem-2101",
+      "date": "2026-09-28",
+      "at": 1790647288,
+      "lang": "python3",
+      "submissionId": "1400004950",
+      "attempts": 1,
+      "elapsedSec": 4001
+    },
+    {
+      "slug": "top-k-frequent-elements",
+      "date": "2026-09-29",
+      "at": 1790733214,
+      "lang": "java",
+      "submissionId": "1400005000",
+      "attempts": 1,
+      "elapsedSec": 4782
+    },
+    {
+      "slug": "practice-problem-2097",
+      "date": "2026-09-29",
+      "at": 1790737185,
+      "lang": "python3",
+      "submissionId": "1400004963",
+      "attempts": 1,
+      "elapsedSec": 2058
+    },
+    {
+      "slug": "practice-problem-2093",
+      "date": "2026-09-29",
+      "at": 1790739250,
+      "lang": "python3",
+      "submissionId": "1400005036",
+      "attempts": 1,
+      "elapsedSec": 1321
+    },
+    {
+      "slug": "practice-problem-2040",
+      "date": "2026-10-04",
+      "at": 1791162938,
+      "lang": "python3",
+      "submissionId": "1400005099",
+      "attempts": 1,
+      "elapsedSec": 635
+    },
+    {
+      "slug": "practice-problem-2117",
+      "date": "2026-10-04",
+      "at": 1791178859,
+      "lang": "cpp",
+      "submissionId": "1400005109",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Runtime Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 3157
+    },
+    {
+      "slug": "maximum-subarray",
+      "date": "2026-10-07",
+      "at": 1791430359,
+      "lang": "python3",
+      "submissionId": "1400005195",
+      "attempts": 1,
+      "elapsedSec": 2307
+    },
+    {
+      "slug": "practice-problem-2109",
+      "date": "2026-10-07",
+      "at": 1791442787,
+      "lang": "python3",
+      "submissionId": "1400005164",
+      "attempts": 3,
+      "failedStatuses": [
+        "Runtime Error",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 2838
+    },
+    {
+      "slug": "guess-numbers",
+      "date": "2026-10-08",
+      "at": 1791507738,
+      "lang": "python3",
+      "submissionId": "1400005222",
+      "attempts": 1,
+      "elapsedSec": 2877
+    },
+    {
+      "slug": "practice-problem-2070",
+      "date": "2026-10-09",
+      "at": 1791597212,
+      "lang": "python3",
+      "submissionId": "1400005281",
+      "attempts": 1,
+      "elapsedSec": 360
+    },
+    {
+      "slug": "practice-problem-2138",
+      "date": "2026-10-10",
+      "at": 1791683615,
+      "lang": "java",
+      "submissionId": "1400005392",
+      "attempts": 2,
+      "failedStatuses": [
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 1769
+    },
+    {
+      "slug": "practice-problem-2141",
+      "date": "2026-10-10",
+      "at": 1791686577,
+      "lang": "cpp",
+      "submissionId": "1400005296",
+      "attempts": 1,
+      "elapsedSec": 775
+    },
+    {
+      "slug": "climbing-stairs",
+      "date": "2026-10-10",
+      "at": 1791691184,
+      "lang": "cpp",
+      "submissionId": "1400005336",
+      "attempts": 1,
+      "elapsedSec": 3903
+    },
+    {
+      "slug": "practice-problem-2123",
+      "date": "2026-10-11",
+      "at": 1791768921,
+      "lang": "python3",
+      "submissionId": "1400005402",
+      "attempts": 1,
+      "elapsedSec": 1366
+    },
+    {
+      "slug": "practice-problem-2055",
+      "date": "2026-10-11",
+      "at": 1791769262,
+      "lang": "python3",
+      "submissionId": "1400005461",
+      "attempts": 1,
+      "elapsedSec": 519
+    },
+    {
+      "slug": "merge-two-sorted-lists",
+      "date": "2026-10-12",
+      "at": 1791864805,
+      "lang": "python3",
+      "submissionId": "1400005476",
+      "attempts": 3,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Compile Error"
+      ],
+      "elapsedSec": 3112
+    },
+    {
+      "slug": "practice-problem-2063",
+      "date": "2026-10-12",
+      "at": 1791868003,
+      "lang": "python3",
+      "submissionId": "1400005554",
+      "attempts": 1,
+      "elapsedSec": 4691
+    },
+    {
+      "slug": "group-anagrams",
+      "date": "2026-10-12",
+      "at": 1791868556,
+      "lang": "python3",
+      "submissionId": "1400005524",
+      "attempts": 3,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 658
+    },
+    {
+      "slug": "practice-problem-2125",
+      "date": "2026-10-13",
+      "at": 1791958674,
+      "lang": "cpp",
+      "submissionId": "1400005599",
+      "attempts": 3,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 4720
+    },
+    {
+      "slug": "practice-problem-2143",
+      "date": "2026-10-15",
+      "at": 1792114432,
+      "lang": "java",
+      "submissionId": "1400005627",
+      "attempts": 1,
+      "elapsedSec": 1116
+    },
+    {
+      "slug": "practice-problem-2112",
+      "date": "2026-10-15",
+      "at": 1792131255,
+      "lang": "cpp",
+      "submissionId": "1400005714",
+      "attempts": 1,
+      "elapsedSec": 2711
+    },
+    {
+      "slug": "practice-problem-2060",
+      "date": "2026-10-15",
+      "at": 1792133152,
+      "lang": "cpp",
+      "submissionId": "1400005665",
+      "attempts": 1,
+      "elapsedSec": 4429
+    },
+    {
+      "slug": "largest-rectangle-in-histogram",
+      "date": "2026-10-16",
+      "at": 1792219430,
+      "lang": "cpp",
+      "submissionId": "1400005756",
+      "attempts": 1,
+      "elapsedSec": 771
+    },
+    {
+      "slug": "practice-problem-2111",
+      "date": "2026-10-17",
+      "at": 1792298232,
+      "lang": "python3",
+      "submissionId": "1400005787",
+      "attempts": 1,
+      "elapsedSec": 593
+    },
+    {
+      "slug": "practice-problem-2148",
+      "date": "2026-10-19",
+      "at": 1792472643,
+      "lang": "python3",
+      "submissionId": "1400005829",
+      "attempts": 1,
+      "elapsedSec": 4751
+    },
+    {
+      "slug": "practice-problem-2098",
+      "date": "2026-10-19",
+      "at": 1792475337,
+      "lang": "python3",
+      "submissionId": "1400005854",
+      "attempts": 3,
+      "failedStatuses": [
+        "Compile Error",
+        "Compile Error"
+      ],
+      "elapsedSec": 1767
+    },
+    {
+      "slug": "practice-problem-2088",
+      "date": "2026-10-20",
+      "at": 1792555342,
+      "lang": "python3",
+      "submissionId": "1400005934",
+      "attempts": 4,
+      "failedStatuses": [
+        "Runtime Error",
+        "Time Limit Exceeded",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 1221
+    },
+    {
+      "slug": "practice-problem-2085",
+      "date": "2026-10-21",
+      "at": 1792567799,
+      "lang": "python3",
+      "submissionId": "1400005892",
+      "attempts": 3,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Compile Error"
+      ],
+      "elapsedSec": 509
+    },
+    {
+      "slug": "practice-problem-2145",
+      "date": "2026-10-21",
+      "at": 1792635375,
+      "lang": "python3",
+      "submissionId": "1400005995",
+      "attempts": 1,
+      "elapsedSec": 3223
+    },
+    {
+      "slug": "practice-problem-2053",
+      "date": "2026-10-22",
+      "at": 1792655562,
+      "lang": "python3",
+      "submissionId": "1400005962",
+      "attempts": 1,
+      "elapsedSec": 479
+    },
+    {
+      "slug": "practice-problem-2092",
+      "date": "2026-10-22",
+      "at": 1792717463,
+      "lang": "python3",
+      "submissionId": "1400006036",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 3469
+    },
+    {
+      "slug": "practice-problem-2113",
+      "date": "2026-10-22",
+      "at": 1792719876,
+      "lang": "python3",
+      "submissionId": "1400006111",
+      "attempts": 1,
+      "elapsedSec": 1038
+    },
+    {
+      "slug": "practice-problem-2149",
+      "date": "2026-10-22",
+      "at": 1792735356,
+      "lang": "python3",
+      "submissionId": "1400006091",
+      "attempts": 1,
+      "elapsedSec": 4373
+    },
+    {
+      "slug": "practice-problem-2137",
+      "date": "2026-10-24",
+      "at": 1792900449,
+      "lang": "python3",
+      "submissionId": "1400006158",
+      "attempts": 1,
+      "elapsedSec": 3202
+    },
+    {
+      "slug": "practice-problem-2114",
+      "date": "2026-10-25",
+      "at": 1792992465,
+      "lang": "python3",
+      "submissionId": "1400006197",
+      "attempts": 3,
+      "failedStatuses": [
+        "Compile Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 3554
+    },
+    {
+      "slug": "practice-problem-2105",
+      "date": "2026-10-26",
+      "at": 1793063776,
+      "lang": "python3",
+      "submissionId": "1400006222",
+      "attempts": 1,
+      "elapsedSec": 3394
+    },
+    {
+      "slug": "practice-problem-2077",
+      "date": "2026-10-26",
+      "at": 1793076979,
+      "lang": "python3",
+      "submissionId": "1400006283",
+      "attempts": 1,
+      "elapsedSec": 3643
+    },
+    {
+      "slug": "practice-problem-2073",
+      "date": "2026-10-27",
+      "at": 1793086619,
+      "lang": "python3",
+      "submissionId": "1400006302",
+      "attempts": 1,
+      "elapsedSec": 3710
+    },
+    {
+      "slug": "practice-problem-2049",
+      "date": "2026-10-27",
+      "at": 1793153345,
+      "lang": "python3",
+      "submissionId": "1400006334",
+      "attempts": 2,
+      "failedStatuses": [
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 3307
+    },
+    {
+      "slug": "practice-problem-2140",
+      "date": "2026-10-28",
+      "at": 1793171031,
+      "lang": "python3",
+      "submissionId": "1400006383",
+      "attempts": 3,
+      "failedStatuses": [
+        "Runtime Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 678
+    },
+    {
+      "slug": "add-two-numbers",
+      "date": "2026-10-28",
+      "at": 1793244492,
+      "lang": "java",
+      "submissionId": "1400006415",
+      "attempts": 1,
+      "elapsedSec": 1110
+    },
+    {
+      "slug": "practice-problem-2094",
+      "date": "2026-10-29",
+      "at": 1793322169,
+      "lang": "python3",
+      "submissionId": "1400006491",
+      "attempts": 1,
+      "elapsedSec": 1205
+    },
+    {
+      "slug": "add-two-numbers",
+      "date": "2026-10-29",
+      "at": 1793339591,
+      "lang": "cpp",
+      "submissionId": "1400006447",
+      "attempts": 1,
+      "elapsedSec": 3188
+    },
+    {
+      "slug": "practice-problem-2049",
+      "date": "2026-10-29",
+      "at": 1793342122,
+      "lang": "python3",
+      "submissionId": "1400006542",
+      "attempts": 1,
+      "elapsedSec": 3051
+    },
+    {
+      "slug": "practice-problem-2077",
+      "date": "2026-10-31",
+      "at": 1793430668,
+      "lang": "python3",
+      "submissionId": "1400006553",
+      "attempts": 1,
+      "elapsedSec": 1533
+    },
+    {
+      "slug": "practice-problem-2106",
+      "date": "2026-11-02",
+      "at": 1793681123,
+      "lang": "python3",
+      "submissionId": "1400006611",
+      "attempts": 3,
+      "failedStatuses": [
+        "Compile Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 327
+    },
+    {
+      "slug": "practice-problem-2050",
+      "date": "2026-11-02",
+      "at": 1793683204,
+      "lang": "java",
+      "submissionId": "1400006646",
+      "attempts": 1,
+      "elapsedSec": 1444
+    },
+    {
+      "slug": "practice-problem-2075",
+      "date": "2026-11-05",
+      "at": 1793930011,
+      "lang": "java",
+      "submissionId": "1400006687",
+      "attempts": 1,
+      "elapsedSec": 3385
+    },
+    {
+      "slug": "practice-problem-2125",
+      "date": "2026-11-06",
+      "at": 1794034597,
+      "lang": "java",
+      "submissionId": "1400006741",
+      "attempts": 1,
+      "elapsedSec": 3117
+    },
+    {
+      "slug": "practice-problem-2093",
+      "date": "2026-11-06",
+      "at": 1794035538,
+      "lang": "python3",
+      "submissionId": "1400006727",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 3071
+    },
+    {
+      "slug": "practice-problem-2109",
+      "date": "2026-11-07",
+      "at": 1794117927,
+      "lang": "cpp",
+      "submissionId": "1400006793",
+      "attempts": 4,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Runtime Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 399
+    },
+    {
+      "slug": "practice-problem-2044",
+      "date": "2026-11-08",
+      "at": 1794206969,
+      "lang": "python3",
+      "submissionId": "1400006824",
+      "attempts": 1,
+      "elapsedSec": 2899
+    },
+    {
+      "slug": "practice-problem-2064",
+      "date": "2026-11-08",
+      "at": 1794208992,
+      "lang": "python3",
+      "submissionId": "1400006860",
+      "attempts": 1,
+      "elapsedSec": 1672
+    },
+    {
+      "slug": "practice-problem-2053",
+      "date": "2026-11-09",
+      "at": 1794283219,
+      "lang": "cpp",
+      "submissionId": "1400006905",
+      "attempts": 4,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Time Limit Exceeded",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 2250
+    },
+    {
+      "slug": "reverse-linked-list",
+      "date": "2026-11-09",
+      "at": 1794288250,
+      "lang": "cpp",
+      "submissionId": "1400006949",
+      "attempts": 1,
+      "elapsedSec": 4714
+    },
+    {
+      "slug": "practice-problem-2082",
+      "date": "2026-11-11",
+      "at": 1794446212,
+      "lang": "java",
+      "submissionId": "1400007002",
+      "attempts": 1,
+      "elapsedSec": 3786
+    },
+    {
+      "slug": "course-schedule",
+      "date": "2026-11-11",
+      "at": 1794456676,
+      "lang": "python3",
+      "submissionId": "1400006957",
+      "attempts": 3,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Compile Error"
+      ],
+      "elapsedSec": 2151
+    },
+    {
+      "slug": "practice-problem-2043",
+      "date": "2026-11-13",
+      "at": 1794624723,
+      "lang": "python3",
+      "submissionId": "1400007031",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 2335
+    },
+    {
+      "slug": "practice-problem-2069",
+      "date": "2026-11-13",
+      "at": 1794636770,
+      "lang": "cpp",
+      "submissionId": "1400007083",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Runtime Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 1453
+    },
+    {
+      "slug": "practice-problem-2067",
+      "date": "2026-11-14",
+      "at": 1794724193,
+      "lang": "python3",
+      "submissionId": "1400007133",
+      "attempts": 2,
+      "failedStatuses": [
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 3054
+    },
+    {
+      "slug": "group-anagrams",
+      "date": "2026-11-15",
+      "at": 1794800275,
+      "lang": "cpp",
+      "submissionId": "1400007167",
+      "attempts": 1,
+      "elapsedSec": 590
+    },
+    {
+      "slug": "practice-problem-2119",
+      "date": "2026-11-16",
+      "at": 1794890555,
+      "lang": "python3",
+      "submissionId": "1400007185",
+      "attempts": 1,
+      "elapsedSec": 1462
+    },
+    {
+      "slug": "network-delay-time",
+      "date": "2026-11-16",
+      "at": 1794896742,
+      "lang": "python3",
+      "submissionId": "1400007229",
+      "attempts": 1,
+      "elapsedSec": 4590
+    },
+    {
+      "slug": "practice-problem-2042",
+      "date": "2026-11-17",
+      "at": 1794971529,
+      "lang": "cpp",
+      "submissionId": "1400007257",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Runtime Error",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 2011
+    },
+    {
+      "slug": "practice-problem-2086",
+      "date": "2026-11-17",
+      "at": 1794977624,
+      "lang": "java",
+      "submissionId": "1400007310",
+      "attempts": 1,
+      "elapsedSec": 1671
+    },
+    {
+      "slug": "practice-problem-2067",
+      "date": "2026-11-17",
+      "at": 1794985570,
+      "lang": "java",
+      "submissionId": "1400007339",
+      "attempts": 1,
+      "elapsedSec": 3050
+    },
+    {
+      "slug": "practice-problem-2114",
+      "date": "2026-11-18",
+      "at": 1795064448,
+      "lang": "cpp",
+      "submissionId": "1400007424",
+      "attempts": 1,
+      "elapsedSec": 1239
+    },
+    {
+      "slug": "practice-problem-2124",
+      "date": "2026-11-18",
+      "at": 1795072229,
+      "lang": "python3",
+      "submissionId": "1400007457",
+      "attempts": 4,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Runtime Error",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 3757
+    },
+    {
+      "slug": "practice-problem-2139",
+      "date": "2026-11-18",
+      "at": 1795073770,
+      "lang": "cpp",
+      "submissionId": "1400007375",
+      "attempts": 1,
+      "elapsedSec": 978
+    },
+    {
+      "slug": "practice-problem-2105",
+      "date": "2026-11-19",
+      "at": 1795156032,
+      "lang": "cpp",
+      "submissionId": "1400007494",
+      "attempts": 1,
+      "elapsedSec": 1360
+    },
+    {
+      "slug": "practice-problem-2126",
+      "date": "2026-11-20",
+      "at": 1795224830,
+      "lang": "cpp",
+      "submissionId": "1400007561",
+      "attempts": 3,
+      "failedStatuses": [
+        "Runtime Error",
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 1689
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "date": "2026-11-20",
+      "at": 1795228437,
+      "lang": "python3",
+      "submissionId": "1400007514",
+      "attempts": 1,
+      "elapsedSec": 1851
+    },
+    {
+      "slug": "practice-problem-2146",
+      "date": "2026-11-20",
+      "at": 1795229280,
+      "lang": "java",
+      "submissionId": "1400007586",
+      "attempts": 1,
+      "elapsedSec": 878
+    },
+    {
+      "slug": "practice-problem-2104",
+      "date": "2026-11-21",
+      "at": 1795309824,
+      "lang": "cpp",
+      "submissionId": "1400007634",
+      "attempts": 1,
+      "elapsedSec": 4617
+    },
+    {
+      "slug": "practice-problem-2122",
+      "date": "2026-11-21",
+      "at": 1795315235,
+      "lang": "java",
+      "submissionId": "1400007683",
+      "attempts": 4,
+      "failedStatuses": [
+        "Compile Error",
+        "Runtime Error",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 2825
+    },
+    {
+      "slug": "linked-list-cycle",
+      "date": "2026-11-21",
+      "at": 1795333358,
+      "lang": "python3",
+      "submissionId": "1400007721",
+      "attempts": 1,
+      "elapsedSec": 2265
+    },
+    {
+      "slug": "practice-problem-2107",
+      "date": "2026-11-22",
+      "at": 1795400300,
+      "lang": "java",
+      "submissionId": "1400007826",
+      "attempts": 1,
+      "elapsedSec": 1383
+    },
+    {
+      "slug": "practice-problem-2112",
+      "date": "2026-11-22",
+      "at": 1795401407,
+      "lang": "cpp",
+      "submissionId": "1400007784",
+      "attempts": 1,
+      "elapsedSec": 2487
+    },
+    {
+      "slug": "practice-problem-2124",
+      "date": "2026-11-22",
+      "at": 1795415560,
+      "lang": "cpp",
+      "submissionId": "1400007738",
+      "attempts": 3,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Runtime Error"
+      ],
+      "elapsedSec": 2257
+    },
+    {
+      "slug": "practice-problem-2141",
+      "date": "2026-11-25",
+      "at": 1795666923,
+      "lang": "cpp",
+      "submissionId": "1400007906",
+      "attempts": 1,
+      "elapsedSec": 4018
+    },
+    {
+      "slug": "practice-problem-2076",
+      "date": "2026-11-25",
+      "at": 1795670039,
+      "lang": "python3",
+      "submissionId": "1400007866",
+      "attempts": 1,
+      "elapsedSec": 1815
+    },
+    {
+      "slug": "practice-problem-2144",
+      "date": "2026-11-26",
+      "at": 1795760748,
+      "lang": "java",
+      "submissionId": "1400007927",
+      "attempts": 1,
+      "elapsedSec": 1590
+    },
+    {
+      "slug": "practice-problem-2076",
+      "date": "2026-11-29",
+      "at": 1796009937,
+      "lang": "java",
+      "submissionId": "1400007964",
+      "attempts": 1,
+      "elapsedSec": 3422
+    },
+    {
+      "slug": "practice-problem-2090",
+      "date": "2026-11-29",
+      "at": 1796012691,
+      "lang": "java",
+      "submissionId": "1400007998",
+      "attempts": 1,
+      "elapsedSec": 1569
+    },
+    {
+      "slug": "3sum",
+      "date": "2026-11-30",
+      "at": 1796111485,
+      "lang": "cpp",
+      "submissionId": "1400008073",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ],
+      "elapsedSec": 4112
+    },
+    {
+      "slug": "sliding-window-maximum",
+      "date": "2026-11-30",
+      "at": 1796111838,
+      "lang": "cpp",
+      "submissionId": "1400008036",
+      "attempts": 1,
+      "elapsedSec": 2326
+    },
+    {
+      "slug": "search-in-rotated-sorted-array",
+      "date": "2026-12-03",
+      "at": 1796347277,
+      "lang": "cpp",
+      "submissionId": "1400008111",
+      "attempts": 1,
+      "elapsedSec": 2147
+    },
+    {
+      "slug": "reverse-linked-list",
+      "date": "2026-12-03",
+      "at": 1796358330,
+      "lang": "java",
+      "submissionId": "1400008198",
+      "attempts": 3,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Runtime Error"
+      ],
+      "elapsedSec": 750
+    },
+    {
+      "slug": "practice-problem-2117",
+      "date": "2026-12-03",
+      "at": 1796370688,
+      "lang": "python3",
+      "submissionId": "1400008165",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Runtime Error",
+        "Runtime Error"
+      ],
+      "elapsedSec": 2508
+    },
+    {
+      "slug": "practice-problem-2052",
+      "date": "2026-12-04",
+      "at": 1796433581,
+      "lang": "cpp",
+      "submissionId": "1400008237",
+      "attempts": 1,
+      "elapsedSec": 1772
+    },
+    {
+      "slug": "practice-problem-2127",
+      "date": "2026-12-05",
+      "at": 1796537558,
+      "lang": "java",
+      "submissionId": "1400008261",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Time Limit Exceeded",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 4627
+    },
+    {
+      "slug": "practice-problem-2046",
+      "date": "2026-12-07",
+      "at": 1796703295,
+      "lang": "python3",
+      "submissionId": "1400008336",
+      "attempts": 1,
+      "elapsedSec": 736
+    },
+    {
+      "slug": "practice-problem-2117",
+      "date": "2026-12-07",
+      "at": 1796711758,
+      "lang": "java",
+      "submissionId": "1400008310",
+      "attempts": 1,
+      "elapsedSec": 1387
+    },
+    {
+      "slug": "practice-problem-2068",
+      "date": "2026-12-10",
+      "at": 1796955644,
+      "lang": "java",
+      "submissionId": "1400008382",
+      "attempts": 1,
+      "elapsedSec": 3347
+    },
+    {
+      "slug": "practice-problem-2122",
+      "date": "2026-12-10",
+      "at": 1796957530,
+      "lang": "python3",
+      "submissionId": "1400008463",
+      "attempts": 3,
+      "failedStatuses": [
+        "Memory Limit Exceeded",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 1060
+    },
+    {
+      "slug": "practice-problem-2107",
+      "date": "2026-12-10",
+      "at": 1796970652,
+      "lang": "cpp",
+      "submissionId": "1400008399",
+      "attempts": 1,
+      "elapsedSec": 1411
+    },
+    {
+      "slug": "practice-problem-2045",
+      "date": "2026-12-11",
+      "at": 1797058625,
+      "lang": "java",
+      "submissionId": "1400008512",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Memory Limit Exceeded",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 4020
+    },
+    {
+      "slug": "two-sum",
+      "date": "2026-12-11",
+      "at": 1797062050,
+      "lang": "python3",
+      "submissionId": "1400008501",
+      "attempts": 1,
+      "elapsedSec": 1068
+    },
+    {
+      "slug": "guess-numbers",
+      "date": "2026-12-12",
+      "at": 1797125483,
+      "lang": "java",
+      "submissionId": "1400008601",
+      "attempts": 4,
+      "failedStatuses": [
+        "Wrong Answer",
+        "Runtime Error",
+        "Compile Error"
+      ],
+      "elapsedSec": 3712
+    },
+    {
+      "slug": "subarray-sum-equals-k",
+      "date": "2026-12-12",
+      "at": 1797131262,
+      "lang": "java",
+      "submissionId": "1400008576",
+      "attempts": 2,
+      "failedStatuses": [
+        "Compile Error"
+      ],
+      "elapsedSec": 576
+    },
+    {
+      "slug": "practice-problem-2086",
+      "date": "2026-12-13",
+      "at": 1797227350,
+      "lang": "cpp",
+      "submissionId": "1400008637",
+      "attempts": 1,
+      "elapsedSec": 3909
+    },
+    {
+      "slug": "binary-tree-inorder-traversal",
+      "date": "2026-12-14",
+      "at": 1797296943,
+      "lang": "java",
+      "submissionId": "1400008659",
+      "attempts": 2,
+      "failedStatuses": [
+        "Memory Limit Exceeded"
+      ],
+      "elapsedSec": 749
+    },
+    {
+      "slug": "practice-problem-2137",
+      "date": "2026-12-14",
+      "at": 1797309072,
+      "lang": "python3",
+      "submissionId": "1400008732",
+      "attempts": 2,
+      "failedStatuses": [
+        "Compile Error"
+      ],
+      "elapsedSec": 3425
+    },
+    {
+      "slug": "practice-problem-2142",
+      "date": "2026-12-14",
+      "at": 1797314163,
+      "lang": "python3",
+      "submissionId": "1400008697",
+      "attempts": 3,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Runtime Error"
+      ],
+      "elapsedSec": 3517
+    }
+  ]
+}
