@@ -3,8 +3,11 @@
 (() => {
   const TAG = "[spike:bridge]";
   const CHANNEL = "leetresume-spike";
+  // LeetCode status codes we expect to be terminal (10 = Accepted).
+  const TERMINAL = new Set([10, 11, 12, 13, 14, 15, 16, 20]);
 
   const csrf = () => (document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/) || [])[1] || "";
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   async function gql(operationName, query, variables) {
     const res = await fetch("https://leetcode.com/graphql", {
@@ -42,33 +45,43 @@
       }
     }`;
 
-  async function onVerdict(v) {
-    console.group(TAG, "verdict", v.statusMsg, "submission", v.submissionId);
-    console.log("check payload keys:", v.checkKeys);
-    console.log("check summary:", v);
-    if (!v.accepted) {
-      console.groupEnd();
-      return;
-    }
-    const sub = await gql("submissionDetails", SUBMISSION_QUERY, {
-      submissionId: Number(v.submissionId),
-    });
-    const details = sub.json && sub.json.data && sub.json.data.submissionDetails;
-    console.log("submissionDetails HTTP", sub.httpStatus, "errors:", sub.json && sub.json.errors);
-    if (details) {
-      console.log("  lang:", details.lang, "timestamp:", details.timestamp, "(unit: check magnitude)");
-      console.log("  runtime/memory:", details.runtimeDisplay, details.memoryDisplay);
-      console.log("  code length:", (details.code || "").length);
-      console.log("  question stub:", details.question);
-    }
-    const slug =
-      (details && details.question && details.question.titleSlug) ||
-      (location.pathname.match(/\/problems\/([^/]+)/) || [])[1];
+  async function report(details, slugFromPage) {
+    console.log("  lang:", details.lang, "| timestamp:", details.timestamp, "(check unit: seconds vs ms)");
+    console.log("  runtime/memory:", details.runtimeDisplay, details.memoryDisplay);
+    console.log("  code length:", (details.code || "").length);
+    console.log("  question stub:", details.question);
+    const slug = (details.question && details.question.titleSlug) || slugFromPage;
     if (slug) {
       const q = await gql("questionData", QUESTION_QUERY, { titleSlug: slug });
-      console.log("question HTTP", q.httpStatus, "errors:", q.json && q.json.errors);
+      console.log("  question HTTP", q.httpStatus, "errors:", q.json && q.json.errors);
       console.log("  question:", q.json && q.json.data && q.json.data.question);
     }
+  }
+
+  // Our own polling: independent of how LeetCode delivers the verdict to the page.
+  async function poll(submissionId, slug) {
+    console.group(TAG, "polling submissionDetails for", submissionId);
+    const t0 = performance.now();
+    let lastSummary = "";
+    for (let i = 0; i < 40; i++) {
+      const r = await gql("submissionDetails", SUBMISSION_QUERY, { submissionId: Number(submissionId) });
+      const d = r.json && r.json.data && r.json.data.submissionDetails;
+      const errors = r.json && r.json.errors && r.json.errors.map((e) => e.message);
+      const summary = JSON.stringify({ http: r.httpStatus, hasDetails: !!d, statusCode: d && d.statusCode, errors });
+      if (summary !== lastSummary) {
+        console.log(`+${Math.round(performance.now() - t0)}ms`, summary);
+        lastSummary = summary;
+      }
+      if (d && TERMINAL.has(d.statusCode)) {
+        console.log("TERMINAL statusCode", d.statusCode, d.statusCode === 10 ? "(Accepted)" : "(not accepted)");
+        if (d.statusCode === 10) await report(d, slug);
+        console.groupEnd();
+        return;
+      }
+      if (errors && errors.length) break; // schema problem: retrying will not help
+      await sleep(1000);
+    }
+    console.log("gave up without a terminal status");
     console.groupEnd();
   }
 
@@ -76,8 +89,12 @@
     // Same-window only: ignore frames and other origins.
     if (event.source !== window || event.origin !== location.origin) return;
     const d = event.data;
-    if (!d || d.channel !== CHANNEL || d.type !== "verdict") return;
-    onVerdict(d.payload).catch((err) => console.error(TAG, err));
+    if (!d || d.channel !== CHANNEL) return;
+    if (d.type === "submitted") {
+      poll(d.payload.submissionId, d.payload.slug).catch((err) => console.error(TAG, err));
+    } else if (d.type === "verdict") {
+      console.log(TAG, "verdict seen via check endpoint:", d.payload.statusMsg, d.payload.submissionId);
+    }
   });
 
   console.log(TAG, "ready");

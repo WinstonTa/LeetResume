@@ -6,6 +6,20 @@
   const CHECK_RE = /\/submissions\/detail\/(\d+)\/check\/?/;
   const SUBMIT_RE = /\/problems\/([^/]+)\/submit\/?/;
   const seenTerminal = new Set();
+  const seenPaths = new Set();
+  const seenOps = new Set();
+
+  // Probe other channels a verdict could arrive on (workers, sockets, SSE).
+  for (const name of ["Worker", "SharedWorker", "WebSocket", "EventSource"]) {
+    const Orig = window[name];
+    if (!Orig) continue;
+    window[name] = new Proxy(Orig, {
+      construct(target, args, newTarget) {
+        console.log(TAG, name, "created:", String(args[0]).slice(0, 200));
+        return Reflect.construct(target, args, newTarget);
+      },
+    });
+  }
 
   const urlOf = (input) => {
     try {
@@ -53,12 +67,30 @@
           .then((res) => res.clone().json())
           .then((body) => {
             if (check) handleCheck(check[1], body);
-            else console.log(TAG, "submit response", url, body);
+            else {
+              console.log(TAG, "submit response", url, body);
+              if (body && body.submission_id) {
+                post("submitted", { submissionId: String(body.submission_id), slug: submit[1] });
+              }
+            }
           })
           .catch(() => {});
       }
-      if (/\/graphql/.test(url)) {
-        console.log(TAG, "graphql via fetch");
+      // Traffic probe: which same-origin paths and GraphQL operations does the page use?
+      const path = url.split("?")[0];
+      if ((url.startsWith("/") || url.startsWith(location.origin)) && !seenPaths.has(path)) {
+        seenPaths.add(path);
+        console.log(TAG, "fetch path", path);
+      }
+      if (/\/graphql/.test(url) && args[1] && typeof args[1].body === "string") {
+        try {
+          const op = JSON.parse(args[1].body);
+          const name = Array.isArray(op) ? op.map((o) => o.operationName).join(",") : op.operationName;
+          if (!seenOps.has(name)) {
+            seenOps.add(name);
+            console.log(TAG, "graphql op", name);
+          }
+        } catch {}
       }
     } catch (err) {
       console.warn(TAG, "wrapper error (swallowed)", err);
