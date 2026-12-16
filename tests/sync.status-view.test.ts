@@ -59,6 +59,17 @@ describe('describeStatus', () => {
     expect(v.detail).toContain('Retrying shortly.');
   });
 
+  it('names rejected solves and why', () => {
+    const rejected = [{ submissionId: '1', slug: 'two-sum', reason: 'out of order' }];
+    const v = describeStatus(status({ state: 'error', pending: 1, rejected, error: { message: 'Some solves were rejected.', transient: false } }), NOW);
+    expect(v.detail).toContain('two-sum: out of order');
+  });
+
+  it('tells a new user to reload tabs that were already open', () => {
+    expect(describeStatus(status({}), NOW).detail).toContain('Reload any LeetCode tab');
+    expect(describeStatus(status({ state: 'not-configured' }), NOW).detail).toContain('Reload any LeetCode tab');
+  });
+
   it('shows syncing and idle', () => {
     expect(describeStatus(status({ state: 'syncing', pending: 2 }), NOW)).toMatchObject({ tone: 'info', headline: 'Syncing…', detail: '2 solves waiting' });
     expect(describeStatus(status({}), NOW).headline).toBe('Ready');

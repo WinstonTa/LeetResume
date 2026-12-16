@@ -122,7 +122,7 @@ export class SyncRunner {
         lastSyncAt: committed ? deps.now() : prev.lastSyncAt,
         lastCommit: commit ?? prev.lastCommit,
         failures: remaining > 0 ? prev.failures + 1 : 0,
-        error: remaining > 0 ? { message: 'Some solves were rejected and stay queued; see below.', transient: false } : undefined,
+        error: remaining > 0 ? { message: 'Some solves were rejected and stay queued.', transient: false } : undefined,
         warnings,
         rejected: outcome.rejected,
       });
