@@ -96,7 +96,8 @@ Only solutions accepted after you install are saved; there is no import of past 
 ```
 README.md                          a table of everything solved, between markers
 leetcode-index.json                every problem, solve and note
-problems/0001-two-sum/solution.py  one file per problem and language
+problems/0001-two-sum/solution.py  the latest code, one file per problem and language
+problems/0001-two-sum/attempts/    the code of every accepted attempt, never overwritten
 ```
 
 An abridged `leetcode-index.json`:
@@ -115,7 +116,11 @@ An abridged `leetcode-index.json`:
       "notes": { "pattern": "hash-map", "takeaway": "One pass, look up the complement." }
     }
   },
-  "activity": [{ "slug": "two-sum", "date": "2026-06-09", "lang": "python3", "attempts": 2 }]
+  "activity": [{
+    "slug": "two-sum", "date": "2026-06-09", "lang": "python3", "attempts": 2,
+    "path": "problems/0001-two-sum/attempts/1400000001.py",
+    "notes": { "takeaway": "One pass, look up the complement." }
+  }]
 }
 ```
 

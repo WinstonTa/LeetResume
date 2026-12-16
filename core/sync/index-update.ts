@@ -1,5 +1,5 @@
 import { isValidTimeZone, localDate } from '../contract/dates';
-import { solutionPath } from '../contract/paths';
+import { attemptPath, solutionPath } from '../contract/paths';
 import { mergeNotes } from '../notes';
 import type { ActivityEntry, LeetcodeIndex, Notes, Problem, Solution } from '../contract/types';
 import { validateIndex } from '../contract/validate';
@@ -28,6 +28,8 @@ export interface ApplyResult {
   index: LeetcodeIndex;
   /** Solves whose code file must be written (a newer solve of the same language wins, so not always all). */
   written: CapturedSolve[];
+  /** Solves new to the index; each keeps its own copy of the code. */
+  recorded: CapturedSolve[];
   /** Submission ids already recorded in the index; applying them again changes nothing. */
   duplicates: string[];
 }
@@ -41,6 +43,7 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
   const index: LeetcodeIndex = structuredClone(base);
   const known = new Set(index.activity.map((a) => a.submissionId));
   const written: CapturedSolve[] = [];
+  const recorded: CapturedSolve[] = [];
   const duplicates: string[] = [];
 
   for (const solve of [...solves].sort((a, b) => a.submittedAt - b.submittedAt)) {
@@ -81,7 +84,13 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
       attempts: solve.attempts,
       ...(solve.failedStatuses.length ? { failedStatuses: solve.failedStatuses } : {}),
       ...(solve.elapsedSec !== undefined ? { elapsedSec: solve.elapsedSec } : {}),
+      path: attemptPath(solve.frontendId, solve.slug, solve.lang, solve.submissionId),
+      ...(solve.runtime !== undefined ? { runtime: solve.runtime } : {}),
+      ...(solve.memory !== undefined ? { memory: solve.memory } : {}),
+      // Only what was written this time, not what earlier attempts left on the problem.
+      ...(solve.notes ? { notes: mergeNotes(undefined, solve.notes, nowMs) } : {}),
     };
+    recorded.push(solve);
     index.activity.push(entry);
   }
 
@@ -90,7 +99,7 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
 
   const check = validateIndex(index);
   if (!check.ok) throw new InvalidIndexError(check.errors);
-  return { index, written, duplicates };
+  return { index, written, recorded, duplicates };
 }
 
 export interface NoteEditResult {
@@ -130,6 +139,12 @@ export function applyNoteEdits(base: LeetcodeIndex, edits: NoteEdit[], nowMs: nu
     if (withoutStamp(before) !== withoutStamp(next)) {
       if (next) problem.notes = { ...next, updatedAt: new Date(nowMs).toISOString() };
       else delete problem.notes;
+      // The popup edits the write-up as it stands, which belongs to the latest attempt.
+      const latest = index.activity.findLast((a) => a.slug === edit.slug);
+      if (latest) {
+        if (problem.notes) latest.notes = structuredClone(problem.notes);
+        else delete latest.notes;
+      }
       changed.push(edit.slug);
     }
     applied.push(edit);

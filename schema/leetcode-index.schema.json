@@ -62,7 +62,7 @@
         "solutions": {
           "type": "object",
           "minProperties": 1,
-          "description": "One entry per language, keyed by LeetCode's language slug (python3, cpp, java, ...). Re-solving in the same language replaces that entry.",
+          "description": "One entry per language, keyed by LeetCode's language slug (python3, cpp, java, ...). Re-solving in the same language replaces that entry; each attempt stays in `activity`.",
           "propertyNames": { "pattern": "^[a-z0-9_+#]+$" },
           "additionalProperties": { "$ref": "#/$defs/solution" }
         },
@@ -176,6 +176,17 @@
           "type": "integer",
           "minimum": 0,
           "description": "Seconds from first opening the problem to this accept (best effort)."
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^problems/[^/]+/attempts/[^/]+$",
+          "description": "Repo-relative path of the code exactly as submitted this time. Never overwritten. Absent on entries written before attempts were kept."
+        },
+        "runtime": { "type": "string" },
+        "memory": { "type": "string" },
+        "notes": {
+          "$ref": "#/$defs/notes",
+          "description": "What the author wrote about this attempt. `problems[slug].notes` stays the current write-up of the problem."
         }
       }
     }

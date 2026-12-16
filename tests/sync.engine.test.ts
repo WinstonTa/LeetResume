@@ -28,7 +28,7 @@ describe('syncSolves: the happy path', () => {
     const result = await run();
     expect(result.status).toBe('committed');
     expect(fake.commitCount()).toBe(before + 1);
-    expect(fake.paths()).toEqual(['README.md', 'leetcode-index.json', 'problems/0001-two-sum/solution.py']);
+    expect(fake.paths()).toEqual(['README.md', 'leetcode-index.json', 'problems/0001-two-sum/attempts/1000.py', 'problems/0001-two-sum/solution.py']);
     expect(fake.file('problems/0001-two-sum/solution.py')).toBe('class Solution:\n    pass\n');
     expect(validateIndex(indexOf()).ok).toBe(true);
     expect(fake.message(fake.head()!)).toBe('solve: 1. Two Sum (Easy, python3)');
@@ -51,6 +51,21 @@ describe('syncSolves: the happy path', () => {
     fake.seed({ [INDEX_PATH]: JSON.stringify(emptyIndex('Europe/Paris', NOW)) });
     await run();
     expect(indexOf().timezone).toBe('Europe/Paris');
+  });
+
+  it('keeps the code of every attempt when a problem is solved again', async () => {
+    await run([makeSolve({ code: 'first' })]);
+    await run([makeSolve({ submissionId: '2', code: 'second', submittedAt: 1797343340, percentilesAt: 1797343343 })]);
+    expect(fake.file('problems/0001-two-sum/solution.py')).toBe('second\n');
+    expect(fake.file('problems/0001-two-sum/attempts/1000.py')).toBe('first\n');
+    expect(fake.file('problems/0001-two-sum/attempts/2.py')).toBe('second\n');
+  });
+
+  it('keeps the code of an older attempt that syncs late without replacing the newer solution', async () => {
+    await run([makeSolve({ submissionId: '2', code: 'newer', submittedAt: 1797343340, percentilesAt: 1797343343 })]);
+    await run([makeSolve({ code: 'older' })]);
+    expect(fake.file('problems/0001-two-sum/solution.py')).toBe('newer\n');
+    expect(fake.file('problems/0001-two-sum/attempts/1000.py')).toBe('older\n');
   });
 
   it('batches several solves into one commit', async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validateIndex } from '../core/contract/validate';
-import { InvalidIndexError, applySolves, emptyIndex } from '../core/sync/index-update';
+import { InvalidIndexError, applyNoteEdits, applySolves, emptyIndex } from '../core/sync/index-update';
 import { makeSolve } from './helpers';
 
 const NOW = Date.UTC(2026, 11, 16, 3, 0, 0);
@@ -133,5 +133,32 @@ describe('applySolves', () => {
     // an out-of-range percentile reaching here must be rejected, not written.
     const bad = makeSolve({ runtimePercentile: 250 });
     expect(() => applySolves(emptyIndex(LA, NOW), [bad], NOW)).toThrow(InvalidIndexError);
+  });
+});
+
+describe('what each attempt keeps', () => {
+  const NOW = Date.UTC(2026, 11, 16);
+  const later = { submissionId: '2', submittedAt: 1797343340, percentilesAt: 1797343343 };
+  const both = () =>
+    applySolves(emptyIndex('UTC', NOW), [makeSolve({ notes: { takeaway: 'first', pattern: 'Hash map' } }), makeSolve({ ...later, runtime: '0 ms', notes: { takeaway: 'second' } })], NOW).index;
+
+  it('records its own code path, runtime and notes', () => {
+    const [first, second] = both().activity;
+    expect(first).toMatchObject({ path: 'problems/0001-two-sum/attempts/1000.py', runtime: '1 ms', notes: { takeaway: 'first', pattern: 'Hash map' } });
+    expect(second).toMatchObject({ path: 'problems/0001-two-sum/attempts/2.py', runtime: '0 ms', notes: { takeaway: 'second' } });
+    expect(second!.notes).not.toHaveProperty('pattern');
+    expect(both().problems['two-sum']!.notes).toMatchObject({ takeaway: 'second', pattern: 'Hash map' });
+  });
+
+  it('applies a later note edit to the latest attempt only', () => {
+    const edited = applyNoteEdits(both(), [{ slug: 'two-sum', notes: { takeaway: 'revised' }, queuedAt: 1 }], NOW).index;
+    expect(edited.activity.map((a) => a.notes?.takeaway)).toEqual(['first', 'revised']);
+    const cleared = applyNoteEdits(edited, [{ slug: 'two-sum', notes: null, queuedAt: 2 }], NOW).index;
+    expect(cleared.activity.map((a) => a.notes?.takeaway)).toEqual(['first', undefined]);
+  });
+
+  it('gives no notes to an attempt that had none written', () => {
+    const index = applySolves(emptyIndex('UTC', NOW), [makeSolve()], NOW).index;
+    expect(index.activity[0]).not.toHaveProperty('notes');
   });
 });

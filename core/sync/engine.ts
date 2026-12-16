@@ -60,7 +60,7 @@ export async function readIndex(client: GitHubClient, head: string, config: Sync
 }
 
 /**
- * Lands `solves` in the repository as ONE commit: solution files, the index and the README
+ * Lands `solves` in the repository as ONE commit: solution and attempt files, the index and the README
  * together or not at all. Safe to call again with the same solves (idempotent by submission id),
  * and safe against concurrent pushes (re-reads and retries when the branch moved).
  */
@@ -95,11 +95,19 @@ export async function syncSolves(
     // One entry per path; if a language was solved twice in a batch the later code wins.
     const files = new Map<string, string>();
     for (const s of applied.written) files.set(applied.index.problems[s.slug]!.solutions[s.lang]!.path, withNewline(s.code));
+    // Every attempt also keeps its own copy, which no later solve replaces.
+    const attemptPaths = new Map(applied.index.activity.map((a) => [a.submissionId, a.path]));
+    for (const s of applied.recorded) files.set(attemptPaths.get(s.submissionId)!, withNewline(s.code));
     files.set(INDEX_PATH, `${JSON.stringify(applied.index, null, 2)}\n`);
     if (readme.ok) files.set(README_PATH, readme.text);
 
     const entries: TreeEntry[] = [];
-    for (const [path, content] of files) entries.push({ path, sha: await client.createBlob(content) });
+    const blobs = new Map<string, string>(); // the latest solution and its attempt copy share one
+    for (const [path, content] of files) {
+      const sha = blobs.get(content) ?? (await client.createBlob(content));
+      blobs.set(content, sha);
+      entries.push({ path, sha });
+    }
 
     const tree = await client.createTree(await client.getCommitTree(head), entries);
     const commit = await client.createCommit(commitMessage(solves), tree, head);

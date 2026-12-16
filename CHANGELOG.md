@@ -9,6 +9,8 @@ First public release.
 - A notes panel after each accepted solve.
 - Sign in with GitHub (GitHub App, device flow), or paste a fine-grained token.
 - Edit notes for solved problems from the toolbar popup.
+- Solving a problem again keeps every attempt's own code and notes; the README table lists the
+  latest solves first.
 - Offline and failed uploads stay queued and retry.
 - Light and dark popup themes.
 - Developer mode: a scratchpad and a "Copy LeetResume log" button on problem pages.

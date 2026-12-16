@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localDate } from '../core/contract/dates';
-import { solutionPath } from '../core/contract/paths';
+import { attemptPath, solutionPath } from '../core/contract/paths';
 import type { ActivityEntry, Difficulty, LeetcodeIndex, Notes, Problem } from '../core/contract/types';
 
 const TZ = 'America/Los_Angeles';
@@ -219,6 +219,10 @@ function solve(entry: Entry, at: number, lang: string) {
     attempts,
     ...(attempts > 1 ? { failedStatuses: Array.from({ length: attempts - 1 }, () => pick(FAIL_POOL)) } : {}),
     elapsedSec: int(300, 4800),
+    path: attemptPath(entry.frontendId, entry.slug, lang, submissionId),
+    runtime: solutionEntry.runtime,
+    memory: solutionEntry.memory,
+    ...(!existing && problems[entry.slug]!.notes ? { notes: problems[entry.slug]!.notes } : {}),
   });
 }
 

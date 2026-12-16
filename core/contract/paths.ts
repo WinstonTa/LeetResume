@@ -52,3 +52,9 @@ export function problemDir(frontendId: string, slug: string): string {
 export function solutionPath(frontendId: string, slug: string, lang: string): string {
   return `${problemDir(frontendId, slug)}/solution.${extensionFor(lang)}`;
 }
+
+/** One attempt's own copy of its code, so a later solve of the same problem cannot overwrite it. */
+export function attemptPath(frontendId: string, slug: string, lang: string, submissionId: string): string {
+  const name = submissionId.replace(/[^A-Za-z0-9_-]+/g, '-');
+  return `${problemDir(frontendId, slug)}/attempts/${name}.${extensionFor(lang)}`;
+}

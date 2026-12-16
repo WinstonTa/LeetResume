@@ -59,6 +59,12 @@ export interface ActivityEntry {
   attempts?: number;
   failedStatuses?: string[];
   elapsedSec?: number;
+  /** The code as submitted this time. Absent on entries written before attempts were kept. */
+  path?: string;
+  runtime?: string;
+  memory?: string;
+  /** What was written about this attempt; `Problem.notes` is the current write-up. */
+  notes?: Notes;
 }
 
 export interface LeetcodeIndex {
