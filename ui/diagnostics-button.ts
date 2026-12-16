@@ -1,5 +1,5 @@
-// Floating "Copy LeetResume log" button. Mounted only in non-production builds
-// (see the bridge), inside a shadow root so LeetCode's CSS cannot affect it.
+// Floating "Copy LeetResume log" button, shown while Developer mode is on. It lives
+// inside a shadow root so LeetCode's CSS cannot affect it.
 
 const STYLE = `
   button { font: 12px/1 system-ui, sans-serif; padding: 9px 12px; color: #fff; background: #1f6feb;
@@ -8,7 +8,8 @@ const STYLE = `
   textarea { display: block; width: 460px; height: 260px; margin-bottom: 8px; font: 11px/1.3 ui-monospace, monospace; }
 `;
 
-export function mountDiagnosticsButton(buildReport: () => Promise<string>): void {
+/** Returns a function that removes the button again. */
+export function mountDiagnosticsButton(buildReport: () => Promise<string>): () => void {
   const host = document.createElement('div');
   host.style.cssText = 'all: initial; position: fixed; right: 12px; bottom: 12px; z-index: 2147483647;';
   const root = host.attachShadow({ mode: 'open' });
@@ -49,4 +50,5 @@ export function mountDiagnosticsButton(buildReport: () => Promise<string>): void
   });
 
   document.documentElement.appendChild(host);
+  return () => host.remove();
 }

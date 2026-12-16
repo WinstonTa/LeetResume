@@ -14,6 +14,7 @@ import { HintBoard } from '../core/leetcode/hints';
 import { slugFromPath } from '../core/leetcode/matchers';
 import type { QuestionInfo } from '../core/leetcode/types';
 import { parsePageMessage, type BackgroundReply, type RuntimeMessage } from '../core/messages';
+import { DEVELOPER_MODE_KEY, followDeveloperMode } from '../core/developer-mode';
 import { DraftStore } from '../core/drafts';
 import { tabStorage } from '../core/tab-storage';
 import { mountDiagnosticsButton } from '../ui/diagnostics-button';
@@ -158,21 +159,23 @@ export default defineContentScript({
       }
     });
 
-    // Debug builds only (`pnpm build:debug`): a one-click way to copy the log for a bug report.
-    if (import.meta.env.MODE !== 'production') {
-      mountDiagnosticsButton(async () =>
-        buildReport(
-          {
-            version: connected() ? browser.runtime.getManifest().version : 'disconnected (reload the tab)',
-            mode: import.meta.env.MODE,
-            path: location.pathname,
-            now: Date.now(),
-            userAgent: navigator.userAgent,
-          },
-          buffer,
-          connected() ? (await browser.storage.local.get('pendingSolves'))['pendingSolves'] : undefined,
-        ),
+    // The log button, for bug reports, while Developer mode is switched on in the popup.
+    const report = async () =>
+      buildReport(
+        {
+          version: connected() ? browser.runtime.getManifest().version : 'disconnected (reload the tab)',
+          mode: import.meta.env.MODE,
+          path: location.pathname,
+          now: Date.now(),
+          userAgent: navigator.userAgent,
+        },
+        buffer,
+        connected() ? (await browser.storage.local.get('pendingSolves'))['pendingSolves'] : undefined,
       );
-    }
+    void followDeveloperMode({
+      read: async () => (await browser.storage.local.get(DEVELOPER_MODE_KEY))[DEVELOPER_MODE_KEY],
+      onChanged: (listener) => browser.storage.local.onChanged.addListener(listener),
+      show: () => mountDiagnosticsButton(report),
+    });
   },
 });
