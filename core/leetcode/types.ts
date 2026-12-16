@@ -1,4 +1,4 @@
-import type { Difficulty } from '../contract/types';
+import type { Difficulty, Notes } from '../contract/types';
 
 export interface QuestionInfo {
   questionId: string;
@@ -50,4 +50,6 @@ export interface CapturedSolve {
   failedStatuses: string[];
   /** Best effort: seconds from opening the problem page to this accept. */
   elapsedSec?: number;
+  /** The author's write-up, attached from the notes panel before the solve is synced. */
+  notes?: Notes;
 }

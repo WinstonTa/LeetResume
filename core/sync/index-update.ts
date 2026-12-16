@@ -1,5 +1,6 @@
 import { isValidTimeZone, localDate } from '../contract/dates';
 import { solutionPath } from '../contract/paths';
+import { mergeNotes } from '../notes';
 import type { ActivityEntry, LeetcodeIndex, Problem, Solution } from '../contract/types';
 import { validateIndex } from '../contract/validate';
 import type { CapturedSolve } from '../leetcode/types';
@@ -67,6 +68,7 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
       problem.solutions[solve.lang] = toSolution(solve);
       written.push(solve);
     }
+    if (solve.notes) problem.notes = mergeNotes(problem.notes, solve.notes, nowMs);
     index.problems[solve.slug] = problem;
 
     const entry: ActivityEntry = {

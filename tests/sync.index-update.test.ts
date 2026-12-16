@@ -77,6 +77,27 @@ describe('applySolves', () => {
     expect(next.activity).toHaveLength(2);
   });
 
+  it('stores notes attached to a solve, stamped with the sync time', () => {
+    const { index } = applySolves(emptyIndex(LA, NOW), [makeSolve({ notes: { pattern: 'Hash map', thoughtProcess: 'Look up the complement.' } })], NOW);
+    expect(index.problems['two-sum']!.notes).toEqual({
+      pattern: 'Hash map',
+      thoughtProcess: 'Look up the complement.',
+      updatedAt: new Date(NOW).toISOString(),
+    });
+  });
+
+  it('a re-solve with new notes updates only the fields it fills in', () => {
+    const first = applySolves(emptyIndex(LA, NOW), [makeSolve({ notes: { pattern: 'Hash map', takeaway: 'Keep this.' } })], NOW).index;
+    const next = applySolves(first, [makeSolve({ submissionId: '2000', submittedAt: 1797343240 + 100, percentilesAt: 1797343240 + 103, notes: { pattern: 'Two pointers' } })], NOW).index;
+    expect(next.problems['two-sum']!.notes).toMatchObject({ pattern: 'Two pointers', takeaway: 'Keep this.' });
+  });
+
+  it('a solve without notes leaves existing notes alone', () => {
+    const first = applySolves(emptyIndex(LA, NOW), [makeSolve({ notes: { pattern: 'Hash map' } })], NOW).index;
+    const next = applySolves(first, [makeSolve({ submissionId: '2000', submittedAt: 1797343240 + 100, percentilesAt: 1797343240 + 103 })], NOW).index;
+    expect(next.problems['two-sum']!.notes?.pattern).toBe('Hash map');
+  });
+
   it('a newer solve of the same language replaces the file; history stays', () => {
     const first = applySolves(emptyIndex(LA, NOW), [makeSolve()], NOW).index;
     const later = makeSolve({ submissionId: '2000', code: 'new', submittedAt: 1797343240 + 100, percentilesAt: 1797343240 + 103 });

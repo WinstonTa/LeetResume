@@ -1,5 +1,7 @@
 import { toPercentile, type FinalVerdict } from './leetcode/verdict';
 import type { CapturedSolve } from './leetcode/types';
+import { sanitizeNotes } from './notes';
+import type { Notes } from './contract/types';
 
 /** window.postMessage channel between the MAIN-world sniffer and the isolated bridge. */
 export const PAGE_CHANNEL = 'leetresume/page';
@@ -9,10 +11,17 @@ export type PageMessage =
   | { channel: typeof PAGE_CHANNEL; type: 'verdict'; verdict: FinalVerdict };
 
 /** Sent from the bridge to the background service worker. */
-export type RuntimeMessage = { type: 'solve-captured'; solve: CapturedSolve } | { type: 'sync-now' };
+export type RuntimeMessage =
+  | { type: 'solve-captured'; solve: CapturedSolve }
+  /** The notes panel finished: `notes` absent means the author skipped or dismissed it. */
+  | { type: 'notes-submit'; submissionId: string; notes?: Notes }
+  | { type: 'sync-now' };
 
 /** The background worker's answer to a runtime message. `added` is set for solve-captured. */
-export type BackgroundReply = { ok: true; added?: boolean } | { ok: false; error: string };
+export type BackgroundReply =
+  /** `releaseAt` (ms) is when a captured solve stops waiting for notes; `found` is false if a submit came too late. */
+  | { ok: true; added?: boolean; releaseAt?: number; found?: boolean }
+  | { ok: false; error: string };
 
 const MAX_CODE_LENGTH = 1_000_000;
 const LANG_RE = /^[a-z0-9_+#]{1,50}$/;
@@ -60,6 +69,7 @@ export function parseCapturedSolve(data: unknown): CapturedSolve | null {
   const elapsedSec =
     typeof d.elapsedSec === 'number' && Number.isInteger(d.elapsedSec) && d.elapsedSec >= 0 ? d.elapsedSec : undefined;
 
+  const notes = sanitizeNotes(d.notes);
   const runtime = optionalString(d.runtime, 40);
   const memory = optionalString(d.memory, 40);
   return {
@@ -82,6 +92,7 @@ export function parseCapturedSolve(data: unknown): CapturedSolve | null {
     attempts: d.attempts,
     failedStatuses: d.failedStatuses as string[],
     ...(elapsedSec !== undefined ? { elapsedSec } : {}),
+    ...(notes ? { notes } : {}),
   };
 }
 
@@ -89,6 +100,11 @@ export function parseCapturedSolve(data: unknown): CapturedSolve | null {
 export function parseRuntimeMessage(data: unknown): RuntimeMessage | null {
   if (!isRecord(data)) return null;
   if (data.type === 'sync-now') return { type: 'sync-now' };
+  if (data.type === 'notes-submit') {
+    if (typeof data.submissionId !== 'string' || !ID_RE.test(data.submissionId)) return null;
+    const notes = sanitizeNotes(data.notes);
+    return { type: 'notes-submit', submissionId: data.submissionId, ...(notes ? { notes } : {}) };
+  }
   if (data.type !== 'solve-captured') return null;
   const solve = parseCapturedSolve(data.solve);
   return solve ? { type: 'solve-captured', solve } : null;

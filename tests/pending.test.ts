@@ -100,4 +100,50 @@ describe('PendingStore', () => {
     expect(await store.add(make('2', 20))).toBe(true);
     expect((await store.list()).map((s) => s.submissionId)).toEqual(['2']);
   });
+
+  describe('notes hold', () => {
+    it('keeps a held solve out of listReady until its time, but still lists it', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      await store.add(make('1', 10), 5_000);
+      expect(await store.listReady(4_999)).toEqual([]);
+      expect(await store.list()).toEqual([make('1', 10)]);
+      expect(await store.listReady(5_000)).toEqual([make('1', 10)]);
+    });
+
+    it('treats a solve added without a hold as ready, as stored data from older versions is', async () => {
+      const store = new PendingStore(slowStorage({ pendingSolves: { '1': make('1', 10) } }).storage);
+      expect(await store.listReady(0)).toEqual([make('1', 10)]);
+    });
+
+    it('reports the soonest unexpired release', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      expect(await store.nextRelease(0)).toBeNull();
+      await store.add(make('1', 10), 9_000);
+      await store.add(make('2', 11), 3_000);
+      expect(await store.nextRelease(0)).toBe(3_000);
+      expect(await store.nextRelease(3_000)).toBe(9_000);
+      expect(await store.nextRelease(9_000)).toBeNull();
+    });
+
+    it('release() ends the hold and attaches sanitized notes', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      await store.add(make('1', 10), 99_000);
+      expect(await store.release('1', { pattern: ' Hash map ', junk: 1 }, 1_000)).toBe(true);
+      const [ready] = await store.listReady(0);
+      expect(ready?.notes).toEqual({ pattern: 'Hash map', updatedAt: new Date(1_000).toISOString() });
+    });
+
+    it('release() without notes just ends the hold', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      await store.add(make('1', 10), 99_000);
+      await store.release('1');
+      expect(await store.listReady(0)).toEqual([make('1', 10)]);
+    });
+
+    it('release() on an unknown submission reports false and changes nothing', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      expect(await store.release('404', { pattern: 'x' })).toBe(false);
+      expect(await store.list()).toEqual([]);
+    });
+  });
 });

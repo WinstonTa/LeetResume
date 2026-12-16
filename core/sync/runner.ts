@@ -24,7 +24,12 @@ export const STATUS_KEY = 'syncStatus';
 export const initialStatus =(): SyncStatus => ({ state: 'idle', pending: 0, failures: 0, warnings: [], rejected: [] });
 
 export interface RunnerDeps {
-  queue: { list(): Promise<CapturedSolve[]>; removeMany(ids: string[]): Promise<void> };
+  queue: {
+    list(): Promise<CapturedSolve[]>;
+    /** Solves not held back for the notes panel. */
+    listReady(nowMs: number): Promise<CapturedSolve[]>;
+    removeMany(ids: string[]): Promise<void>;
+  };
   loadSettings(): Promise<Settings | null>;
   loadStatus(): Promise<SyncStatus>;
   saveStatus(status: SyncStatus): Promise<void>;
@@ -76,7 +81,7 @@ export class SyncRunner {
     const { deps } = this;
     const prev = await deps.loadStatus();
     const settings = await deps.loadSettings();
-    const queued = await deps.queue.list();
+    const queued = await deps.queue.listReady(deps.now());
 
     if (!settings) return this.save({ ...prev, state: 'not-configured', pending: queued.length, error: undefined });
     if (queued.length === 0) return this.save({ ...prev, state: prev.lastSyncAt ? 'ok' : 'idle', pending: 0, error: undefined, rejected: [] });

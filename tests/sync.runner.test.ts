@@ -59,6 +59,26 @@ describe('SyncRunner', () => {
     expect(await queue.list()).toEqual([]);
   });
 
+  it('does not sync a solve that is held for notes, then commits it with the notes once released', async () => {
+    await queue.add(makeSolve(), NOW + 60_000);
+    const before = fake.commitCount();
+    await runner.run();
+    expect(fake.commitCount()).toBe(before);
+    expect(await queue.list()).toHaveLength(1);
+
+    await queue.release('1000', { pattern: 'Hash map', thoughtProcess: 'Complement lookup.' }, NOW);
+    await runner.run();
+    expect(fake.commitCount()).toBe(before + 1);
+    const index = JSON.parse(fake.file('leetcode-index.json')!);
+    expect(index.problems['two-sum'].notes).toMatchObject({ pattern: 'Hash map', thoughtProcess: 'Complement lookup.' });
+  });
+
+  it('syncs a held solve on its own once the hold has run out', async () => {
+    await queue.add(makeSolve(), NOW - 1);
+    await runner.run();
+    expect(await queue.list()).toEqual([]);
+  });
+
   it('reports a syncing state while it works', async () => {
     await queue.add(makeSolve());
     await runner.run();

@@ -1,5 +1,5 @@
 import { parseRuntimeMessage, type BackgroundReply } from '../core/messages';
-import { PendingStore, type KeyValueStorage } from '../core/pending';
+import { NOTES_GRACE_MS, PendingStore, type KeyValueStorage } from '../core/pending';
 import { STATUS_KEY, SyncRunner, initialStatus, type SyncStatus } from '../core/sync/runner';
 import { SettingsStore } from '../core/sync/settings';
 
@@ -12,6 +12,7 @@ const settings = new SettingsStore(storage);
 
 const RETRY_ALARM = 'leetresume-retry';
 const DRAIN_ALARM = 'leetresume-drain';
+const RELEASE_ALARM = 'leetresume-release';
 
 const runner = new SyncRunner({
   queue: store,
@@ -21,10 +22,17 @@ const runner = new SyncRunner({
   now: () => Date.now(),
 });
 
+/** Wakes the worker when the next held solve's notes window ends, even if its tab is closed by then. */
+async function scheduleRelease(): Promise<void> {
+  const next = await store.nextRelease(Date.now());
+  if (next !== null) await browser.alarms.create(RELEASE_ALARM, { when: next });
+}
+
 /** Runs a sync and arranges the next retry when GitHub said "try later". Never throws. */
 async function sync(reason: string): Promise<void> {
   try {
     const status = await runner.run();
+    await scheduleRelease();
     console.log(`LeetResume sync (${reason}): ${status.state}, ${status.pending} pending`);
     if (status.state === 'error' && status.error?.transient && status.error.retryAt) {
       await browser.alarms.create(RETRY_ALARM, { when: Math.max(status.error.retryAt, Date.now() + 30_000) });
@@ -39,7 +47,7 @@ export default defineBackground(() => {
   browser.runtime.onInstalled.addListener(() => void browser.alarms.create(DRAIN_ALARM, { periodInMinutes: 15 }));
   browser.runtime.onStartup.addListener(() => void sync('startup'));
   browser.alarms.onAlarm.addListener((alarm) => {
-    if (alarm.name === RETRY_ALARM || alarm.name === DRAIN_ALARM) void sync(alarm.name);
+    if (alarm.name === RETRY_ALARM || alarm.name === DRAIN_ALARM || alarm.name === RELEASE_ALARM) void sync(alarm.name);
   });
 
   browser.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
@@ -57,13 +65,26 @@ export default defineBackground(() => {
       return;
     }
 
-    // Queued durably first, then synced; a failed sync never loses the solve.
+    if (message.type === 'notes-submit') {
+      store
+        .release(message.submissionId, message.notes)
+        .then((found) => {
+          sendResponse({ ok: true, found } satisfies BackgroundReply);
+          void sync('notes');
+        })
+        .catch((error: unknown) => sendResponse({ ok: false, error: String(error) } satisfies BackgroundReply));
+      return true;
+    }
+
+    // Queued durably first, held for the notes panel, and released by notes-submit or the alarm.
+    // A failed sync never loses the solve.
+    const releaseAt = Date.now() + NOTES_GRACE_MS;
     store
-      .add(message.solve)
-      .then((added) => {
-        console.log('LeetResume queued', message.solve.slug, added ? '(new)' : '(duplicate)');
-        sendResponse({ ok: true, added } satisfies BackgroundReply);
-        void sync('captured');
+      .add(message.solve, releaseAt)
+      .then(async (added) => {
+        console.log('LeetResume queued', message.solve.slug, added ? '(new, held for notes)' : '(duplicate)');
+        sendResponse({ ok: true, added, ...(added ? { releaseAt } : {}) } satisfies BackgroundReply);
+        await scheduleRelease();
       })
       .catch((error: unknown) => sendResponse({ ok: false, error: String(error) } satisfies BackgroundReply));
     return true; // keep the channel open for the async reply

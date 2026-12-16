@@ -1,4 +1,6 @@
 import type { CapturedSolve } from './leetcode/types';
+import { mergeNotes, sanitizeNotes } from './notes';
+import type { Notes } from './contract/types';
 
 /** The slice of chrome.storage.local the queue needs; faked in tests. */
 export interface KeyValueStorage {
@@ -7,6 +9,14 @@ export interface KeyValueStorage {
 }
 
 const KEY = 'pendingSolves';
+
+/** How long a fresh solve waits for the author's notes before it is synced without them. */
+export const NOTES_GRACE_MS = 90_000;
+
+/** A queued solve; `releaseAt` (ms) is set while it is held for the notes panel, absent once ready. */
+type Stored = CapturedSolve & { releaseAt?: number };
+
+const strip = ({ releaseAt: _releaseAt, ...solve }: Stored): CapturedSolve => solve;
 
 /**
  * Durable queue of captured solves waiting to be synced to GitHub. Captured
@@ -19,20 +29,64 @@ export class PendingStore {
 
   constructor(private readonly storage: KeyValueStorage) {}
 
-  /** Resolves true if added, false if this submission was already queued. */
-  add(solve: CapturedSolve): Promise<boolean> {
+  /**
+   * Resolves true if added, false if this submission was already queued. With `releaseAt`
+   * the solve is held back from syncing until then, or until release() is called.
+   */
+  add(solve: CapturedSolve, releaseAt?: number): Promise<boolean> {
     return this.serialize(async () => {
       const all = await this.read();
       if (all[solve.submissionId]) return false;
-      all[solve.submissionId] = solve;
+      all[solve.submissionId] = releaseAt === undefined ? solve : { ...solve, releaseAt };
       await this.storage.set(KEY, all);
       return true;
     });
   }
 
-  /** Queued solves, oldest submission first. */
+  /** Every queued solve, held or not, oldest submission first. */
   list(): Promise<CapturedSolve[]> {
-    return this.serialize(async () => Object.values(await this.read()).sort((a, b) => a.submittedAt - b.submittedAt));
+    return this.serialize(async () => this.sorted(await this.read()).map(strip));
+  }
+
+  /** Solves that may be synced now: not held, or whose hold has run out. */
+  listReady(nowMs: number): Promise<CapturedSolve[]> {
+    return this.serialize(async () =>
+      this.sorted(await this.read())
+        .filter((s) => s.releaseAt === undefined || s.releaseAt <= nowMs)
+        .map(strip),
+    );
+  }
+
+  /** The soonest hold that has not expired yet, so the caller can schedule a wake-up. */
+  nextRelease(nowMs: number): Promise<number | null> {
+    return this.serialize(async () => {
+      const times = Object.values(await this.read())
+        .map((s) => s.releaseAt)
+        .filter((t): t is number => t !== undefined && t > nowMs);
+      return times.length ? Math.min(...times) : null;
+    });
+  }
+
+  /**
+   * Ends a solve's hold, optionally attaching the author's notes (sanitized, merged over
+   * any already attached). Resolves false if the solve is not queued, e.g. already synced.
+   */
+  release(submissionId: string, notes?: unknown, nowMs: number = Date.now()): Promise<boolean> {
+    return this.serialize(async () => {
+      const all = await this.read();
+      const entry = all[submissionId];
+      if (!entry) return false;
+      const clean = sanitizeNotes(notes);
+      const { releaseAt: _releaseAt, ...rest } = entry;
+      const next: Notes | undefined = clean ? mergeNotes(rest.notes, clean, nowMs) : rest.notes;
+      all[submissionId] = { ...rest, ...(next ? { notes: next } : {}) };
+      await this.storage.set(KEY, all);
+      return true;
+    });
+  }
+
+  private sorted(all: Record<string, Stored>): Stored[] {
+    return Object.values(all).sort((a, b) => a.submittedAt - b.submittedAt);
   }
 
   remove(submissionId: string): Promise<void> {
@@ -58,9 +112,9 @@ export class PendingStore {
     });
   }
 
-  private async read(): Promise<Record<string, CapturedSolve>> {
+  private async read(): Promise<Record<string, Stored>> {
     const raw = await this.storage.get(KEY);
-    return typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? { ...(raw as Record<string, CapturedSolve>) } : {};
+    return typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? { ...(raw as Record<string, Stored>) } : {};
   }
 
   private serialize<T>(task: () => Promise<T>): Promise<T> {

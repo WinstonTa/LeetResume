@@ -89,3 +89,28 @@ describe('parseRuntimeMessage', () => {
     },
   );
 });
+
+describe('notes in messages', () => {
+  it('keeps sanitized notes on a captured solve', () => {
+    const parsed = parseCapturedSolve({ ...solve, notes: { pattern: ' DP ', evil: 1 } });
+    expect(parsed?.notes).toEqual({ pattern: 'DP' });
+  });
+
+  it('drops notes that contain nothing', () => {
+    expect(parseCapturedSolve({ ...solve, notes: { pattern: '  ' } })).toEqual(solve);
+  });
+
+  it('parses notes-submit with and without notes', () => {
+    expect(parseRuntimeMessage({ type: 'notes-submit', submissionId: '12', notes: { takeaway: 'Short.' } })).toEqual({
+      type: 'notes-submit',
+      submissionId: '12',
+      notes: { takeaway: 'Short.' },
+    });
+    expect(parseRuntimeMessage({ type: 'notes-submit', submissionId: '12' })).toEqual({ type: 'notes-submit', submissionId: '12' });
+  });
+
+  it('rejects notes-submit with a bad id', () => {
+    expect(parseRuntimeMessage({ type: 'notes-submit', submissionId: 'abc' })).toBeNull();
+    expect(parseRuntimeMessage({ type: 'notes-submit' })).toBeNull();
+  });
+});
