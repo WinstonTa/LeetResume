@@ -7,7 +7,10 @@ export default defineConfig({
     description: 'Captures your accepted LeetCode solutions and your thought process, and syncs them to GitHub.',
     // MAIN-world content scripts need Chrome 111+.
     minimum_chrome_version: '111',
-    // Least privilege for now: GitHub access is added with the sync increment.
-    permissions: ['storage'],
+    // storage: queue, settings, status. alarms: retry and drain timers for the GitHub sync.
+    // No host permissions: the GitHub API is called with CORS, and LeetCode access happens
+    // through content scripts that are matched to leetcode.com only.
+    permissions: ['storage', 'alarms'],
+    action: { default_title: 'LeetResume' },
   },
 });

@@ -1,14 +1,49 @@
 import { parseRuntimeMessage, type BackgroundReply } from '../core/messages';
-import { PendingStore } from '../core/pending';
+import { PendingStore, type KeyValueStorage } from '../core/pending';
+import { STATUS_KEY, SyncRunner, initialStatus, type SyncStatus } from '../core/sync/runner';
+import { SettingsStore } from '../core/sync/settings';
 
-const store = new PendingStore({
+const storage: KeyValueStorage = {
   get: async (key) => (await browser.storage.local.get(key))[key],
   set: (key, value) => browser.storage.local.set({ [key]: value }),
+};
+const store = new PendingStore(storage);
+const settings = new SettingsStore(storage);
+
+const RETRY_ALARM = 'leetresume-retry';
+const DRAIN_ALARM = 'leetresume-drain';
+
+const runner = new SyncRunner({
+  queue: store,
+  loadSettings: () => settings.load(),
+  loadStatus: async () => ({ ...initialStatus(), ...((await storage.get(STATUS_KEY)) as Partial<SyncStatus> | undefined) }),
+  saveStatus: (status) => storage.set(STATUS_KEY, status),
+  now: () => Date.now(),
 });
 
+/** Runs a sync and arranges the next retry when GitHub said "try later". Never throws. */
+async function sync(reason: string): Promise<void> {
+  try {
+    const status = await runner.run();
+    console.log(`LeetResume sync (${reason}): ${status.state}, ${status.pending} pending`);
+    if (status.state === 'error' && status.error?.transient && status.error.retryAt) {
+      await browser.alarms.create(RETRY_ALARM, { when: Math.max(status.error.retryAt, Date.now() + 30_000) });
+    }
+  } catch (error) {
+    console.warn('LeetResume sync crashed', error);
+  }
+}
+
 export default defineBackground(() => {
+  // A slow safety net: drains anything left over after a browser restart or a missed retry.
+  browser.runtime.onInstalled.addListener(() => void browser.alarms.create(DRAIN_ALARM, { periodInMinutes: 15 }));
+  browser.runtime.onStartup.addListener(() => void sync('startup'));
+  browser.alarms.onAlarm.addListener((alarm) => {
+    if (alarm.name === RETRY_ALARM || alarm.name === DRAIN_ALARM) void sync(alarm.name);
+  });
+
   browser.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
-    // Only this extension's own content scripts may queue solves.
+    // Only this extension's own content scripts and pages may talk to the worker.
     if (sender.id !== browser.runtime.id) return;
     const message = parseRuntimeMessage(raw);
     if (!message) {
@@ -16,12 +51,19 @@ export default defineBackground(() => {
       return;
     }
 
-    // Queued durably first; the GitHub sync (next increment) drains this queue.
+    if (message.type === 'sync-now') {
+      void sync('manual');
+      sendResponse({ ok: true } satisfies BackgroundReply);
+      return;
+    }
+
+    // Queued durably first, then synced; a failed sync never loses the solve.
     store
       .add(message.solve)
       .then((added) => {
         console.log('LeetResume queued', message.solve.slug, added ? '(new)' : '(duplicate)');
         sendResponse({ ok: true, added } satisfies BackgroundReply);
+        void sync('captured');
       })
       .catch((error: unknown) => sendResponse({ ok: false, error: String(error) } satisfies BackgroundReply));
     return true; // keep the channel open for the async reply
