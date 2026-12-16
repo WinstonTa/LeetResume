@@ -14,7 +14,9 @@ import { HintBoard } from '../core/leetcode/hints';
 import { slugFromPath } from '../core/leetcode/matchers';
 import type { QuestionInfo } from '../core/leetcode/types';
 import { parsePageMessage, type BackgroundReply, type RuntimeMessage } from '../core/messages';
+import { DraftStore } from '../core/drafts';
 import { mountDiagnosticsButton } from '../ui/diagnostics-button';
+import { mountNotesPanel, type NotesPanel } from '../ui/notes-panel';
 
 const TAG = '[LeetResume]';
 
@@ -70,10 +72,39 @@ export default defineContentScript({
       },
     };
 
+    // The notes panel mounts once the document exists (this script runs at document_start).
+    const drafts = new DraftStore({
+      get: async (key) => (await browser.storage.local.get(key))[key],
+      set: (key, value) => browser.storage.local.set({ [key]: value }),
+    });
+    const send = (message: RuntimeMessage) => browser.runtime.sendMessage(message) as Promise<BackgroundReply | undefined>;
+    let panel: NotesPanel | null = null;
+    let currentSlug: string | null = null;
+    const mountPanel = () => {
+      panel = mountNotesPanel({
+        loadDraft: (slug) => drafts.get(slug),
+        saveDraft: (slug, text) => drafts.set(slug, text),
+        clearDraft: (slug) => drafts.clear(slug),
+        submit: async (submissionId, notes) => {
+          const reply = await send({ type: 'notes-submit', submissionId, ...(notes ? { notes } : {}) });
+          return reply?.ok === true && reply.found === true;
+        },
+        hold: async (submissionId) => {
+          const reply = await send({ type: 'notes-hold', submissionId });
+          return reply?.ok && reply.found && reply.releaseAt !== undefined ? reply.releaseAt : null;
+        },
+      });
+      panel.setProblem(currentSlug);
+    };
+    if (document.documentElement) mountPanel();
+    else document.addEventListener('DOMContentLoaded', mountPanel, { once: true });
+
     // Start the elapsed-time clock when a problem page is opened, including SPA navigations.
     const openCurrent = () => {
       const slug = slugFromPath(location.pathname);
       if (slug) attempts.open(slug);
+      currentSlug = slug;
+      panel?.setProblem(slug);
     };
     openCurrent();
     log.info('ready on', location.pathname);
@@ -87,8 +118,16 @@ export default defineContentScript({
         const outcome = await captureSubmission(deps, { slug, submissionId });
         if (outcome.status === 'accepted') {
           const message: RuntimeMessage = { type: 'solve-captured', solve: outcome.solve };
-          const reply = (await browser.runtime.sendMessage(message)) as BackgroundReply | undefined;
+          const reply = await send(message);
           if (reply?.ok) {
+            if (reply.added && reply.releaseAt !== undefined) {
+              panel?.showSolved({
+                submissionId: outcome.solve.submissionId,
+                slug: outcome.solve.slug,
+                title: outcome.solve.title,
+                releaseAt: reply.releaseAt,
+              });
+            }
             log.info(`captured ${outcome.solve.slug} (attempt ${outcome.solve.attempts}); background ${reply.added ? 'queued it' : 'already had it'}`);
           } else {
             log.warn(`captured ${outcome.solve.slug} but the background worker did not confirm`, reply ?? 'no reply');
