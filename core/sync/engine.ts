@@ -1,8 +1,9 @@
-import type { LeetcodeIndex } from '../contract/types';
+import type { LeetcodeIndex, Notes } from '../contract/types';
 import { validateIndex } from '../contract/validate';
 import type { CapturedSolve } from '../leetcode/types';
 import { GitHubError, type GitHubClient, type TreeEntry } from './github';
-import { applySolves, emptyIndex } from './index-update';
+import type { NoteEdit } from '../note-edits';
+import { applyNoteEdits, applySolves, emptyIndex } from './index-update';
 import { mergeReadme, renderReadmeBlock } from './readme';
 
 export const INDEX_PATH = 'leetcode-index.json';
@@ -44,7 +45,7 @@ export function commitMessage(solves: CapturedSolve[]): string {
   return `${subject}\n\n${solves.map((s) => `- ${describe(s)}`).join('\n')}`;
 }
 
-async function readIndex(client: GitHubClient, head: string, config: SyncConfig, now: number): Promise<LeetcodeIndex> {
+export async function readIndex(client: GitHubClient, head: string, config: SyncConfig, now: number): Promise<LeetcodeIndex> {
   const text = await client.getFileText(INDEX_PATH, head);
   if (text === null) return emptyIndex(config.timezone, now);
   let data: unknown;
@@ -128,4 +129,89 @@ async function resolveHead(client: GitHubClient, branch: string): Promise<string
   }
   if (head === null) throw new GitHubError('not-found', 404, `branch "${branch}" does not exist in the repository`);
   return head;
+}
+
+export type NoteSyncResult =
+  | { status: 'committed'; commit: string; applied: NoteEdit[]; missing: string[] }
+  | { status: 'noop'; applied: NoteEdit[]; missing: string[] };
+
+/** Subject line for a notes-only commit, naming the problems whose write-ups changed. */
+export function notesCommitMessage(titles: string[]): string {
+  let subject = `notes: ${titles.join(', ')}`;
+  if (subject.length > SUBJECT_MAX) subject = `notes: ${titles.slice(0, 2).join(', ')} and ${titles.length - 2} more`;
+  return subject;
+}
+
+/**
+ * Lands note edits in the repository as one commit that touches only the index. Edits for
+ * problems the repository does not have are reported in `missing`, never silently dropped.
+ */
+export async function syncNoteEdits(
+  client: GitHubClient,
+  config: SyncConfig,
+  edits: NoteEdit[],
+  now: () => number = Date.now,
+  maxAttempts = 3,
+): Promise<NoteSyncResult> {
+  if (edits.length === 0) return { status: 'noop', applied: [], missing: [] };
+
+  const repo = await client.getRepo();
+  if (!repo.canPush) throw new GitHubError('forbidden', 403, 'the token cannot push to this repository');
+  const branch = config.branch?.trim() || repo.defaultBranch;
+
+  let lastConflict: GitHubError | undefined;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const head = await resolveHead(client, branch);
+    const index = await readIndex(client, head, config, now());
+    const result = applyNoteEdits(index, edits, now());
+    if (result.changed.length === 0) return { status: 'noop', applied: result.applied, missing: result.missing };
+
+    const blob = await client.createBlob(`${JSON.stringify(result.index, null, 2)}\n`);
+    const tree = await client.createTree(await client.getCommitTree(head), [{ path: INDEX_PATH, sha: blob }]);
+    const titles = result.changed.map((slug) => result.index.problems[slug]!.title);
+    const commit = await client.createCommit(notesCommitMessage(titles), tree, head);
+    try {
+      await client.fastForward(branch, commit);
+    } catch (error) {
+      if (error instanceof GitHubError && error.kind === 'conflict') {
+        lastConflict = error;
+        continue;
+      }
+      throw error;
+    }
+    return { status: 'committed', commit, applied: result.applied, missing: result.missing };
+  }
+  throw lastConflict ?? new GitHubError('conflict', 422, 'the branch kept moving; try again');
+}
+
+/** What the popup needs to list and edit synced problems. */
+export interface ProblemSummary {
+  slug: string;
+  frontendId: string;
+  title: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  notes?: Notes;
+  /** Unix seconds of the latest activity on this problem; used to sort. */
+  lastAt: number;
+}
+
+/** Reads the repository's current index and summarizes its problems, most recently solved first. */
+export async function listProblems(client: GitHubClient, config: SyncConfig, now: () => number = Date.now): Promise<ProblemSummary[]> {
+  const repo = await client.getRepo();
+  const branch = config.branch?.trim() || repo.defaultBranch;
+  const head = await client.getBranchHead(branch);
+  if (head === null) return [];
+  const index = await readIndex(client, head, config, now());
+  const lastAt = new Map<string, number>();
+  for (const a of index.activity) lastAt.set(a.slug, Math.max(lastAt.get(a.slug) ?? 0, a.at));
+  return Object.entries(index.problems)
+    .map(([slug, p]) => ({
+      slug,
+      frontendId: p.frontendId,
+      title: p.title,
+      difficulty: p.difficulty,
+      ...(p.notes ? { notes: p.notes } : {}),
+      lastAt: lastAt.get(slug) ?? 0,
+    }))
+    .sort((a, b) => b.lastAt - a.lastAt);
 }
