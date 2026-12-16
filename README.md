@@ -2,7 +2,7 @@
 
 A Chrome extension (Manifest V3) that captures your accepted LeetCode submissions **and your thought process**, and syncs them to a GitHub repository in a single atomic commit. A companion site, [LeetWinston](https://github.com/WinstonTa/LeetWinston), renders that repository as a recruiter-friendly portfolio.
 
-> **Status:** early development. The data contract and the capture pipeline are built and tested; captured solves land in a local queue but are not synced to GitHub yet. See [Roadmap](#roadmap).
+> **Status:** early development. The data contract, capture pipeline and GitHub sync are built and unit-tested; capture is verified in a real browser, sync is not yet verified against real GitHub. See [Roadmap](#roadmap).
 
 ## How capture works
 
@@ -50,6 +50,27 @@ Design decisions, and why:
 
 Beyond JSON Schema, [`core/contract/validate.ts`](core/contract/validate.ts) enforces cross-field rules a schema cannot express: activity references known problems and languages, is chronological, has unique submission ids, and each `date` matches its timestamp in the index timezone.
 
+## How sync works
+
+Captured solves wait in a durable queue and are pushed to your GitHub repository by the background worker. All of the logic is in [`core/sync/`](core/sync) and runs against an in-memory fake of the GitHub API in tests.
+
+- **One atomic commit.** A sync reads the branch head, then writes the solution files, `leetcode-index.json` and the README as one commit through the Git Data API (blobs, tree, commit, fast-forward ref update). Either everything lands or nothing does.
+- **Safe to repeat.** Solves are applied by submission id, so a retry after a lost response, a crash between commit and dequeue, or a double click never duplicates anything. A second sync of the same solve is a no-op that writes nothing.
+- **Safe against your own pushes.** The ref update is not forced. If you pushed from another machine in the meantime, the sync rebuilds on top of your commit and tries again (up to 3 times) instead of overwriting it.
+- **README is merged, not replaced.** Only the text between `<!-- LEETRESUME:START -->` and `<!-- LEETRESUME:END -->` is generated. Everything else you wrote stays. A README with broken markers is left untouched and the solve is still committed, with a warning.
+- **A corrupt `leetcode-index.json` is never overwritten.** The sync stops and tells you instead.
+- **Failures.** Rate limits, 5xx and network errors retry automatically with back-off (an alarm, plus a 15-minute safety-net drain). A bad token, missing repository or read-only token stops and says what to fix. Solves stay queued either way. A single solve the index rejects is shown in the popup and does not block the others.
+- **Empty repositories** get an initial commit first, because the Git Data API cannot write to a repository with no commits.
+- **Dates** use the timezone already in the repository's index, or your browser's timezone for a new one.
+
+### Connecting GitHub
+
+1. Create a repository (an empty one is fine).
+2. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) limited to that repository with **Contents: Read and write**.
+3. Open the extension popup, enter `owner/repo` and the token, press **Test connection**, then **Save**.
+
+The token is kept in `chrome.storage.local` (this device only, never synced) and is sent only to `api.github.com`. This is the interim sign-in; the Chrome Web Store release will use GitHub's OAuth device flow instead.
+
 ## Notes flow ("grace window")
 
 1. On an accepted submission the pending solve is saved to `chrome.storage.local` immediately, so nothing is lost if the tab closes or the service worker is killed.
@@ -80,8 +101,9 @@ Layout:
 ```
 core/contract/   pure, chrome-free logic: types, validation, paths, dates
 core/leetcode/   URL matchers, verdict and GraphQL parsers, polling, attempt tracking, capture flow
+core/sync/       index update, README merge, GitHub client, sync engine, runner, settings
 core/            message validation, durable pending queue
-entrypoints/     WXT entrypoints (background, content scripts)
+entrypoints/     WXT entrypoints (background, popup, content scripts)
 schema/          JSON Schema, source of truth for the contract
 fixtures/        valid and invalid example indexes (shared with LeetWinston) and recorded LeetCode payloads
 spike/           throwaway script verifying interception on live LeetCode
@@ -94,8 +116,8 @@ Engineering conventions (commit format, test expectations) are in [GITHUB_BEST_P
 
 - [x] Data contract v1, JSON Schema, validator, fixtures
 - [x] Verify interception on live LeetCode ([`spike/`](spike/README.md))
-- [x] Capture pipeline (page-world sniffer, isolated-world lookup, durable queue). Unit-tested against recorded payloads; not yet tested end to end in a browser.
-- [ ] GitHub sync: serialized queue, atomic Git Data API commit, README marker merge
+- [x] Capture pipeline (page-world sniffer, isolated-world lookup, durable queue). Unit-tested against recorded payloads and verified end to end in Chrome on a wrong-then-accepted Two Sum (Python3).
+- [x] GitHub sync with a personal access token: atomic commit, README merge, retries. Unit-tested against a fake GitHub; not yet tried against real GitHub.
 - [ ] Notes panel with scratchpad and grace window
 - [ ] Backfill of past submissions
 - [ ] OAuth device flow for the Chrome Web Store release
