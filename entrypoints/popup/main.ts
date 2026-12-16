@@ -1,9 +1,11 @@
 import type { BackgroundReply, RuntimeMessage } from '../../core/messages';
 import type { KeyValueStorage } from '../../core/pending';
+import { NoteEditStore } from '../../core/note-edits';
 import { PendingStore } from '../../core/pending';
 import { STATUS_KEY, initialStatus, type SyncStatus } from '../../core/sync/runner';
 import { SettingsStore, parseSettings, testConnection, type Settings } from '../../core/sync/settings';
 import { commitUrl, describeStatus } from '../../core/sync/status-view';
+import { initNotesEditor } from './notes-editor';
 
 const storage: KeyValueStorage = {
   get: async (key) => (await browser.storage.local.get(key))[key],
@@ -11,6 +13,7 @@ const storage: KeyValueStorage = {
 };
 const settingsStore = new SettingsStore(storage);
 const queue = new PendingStore(storage);
+const noteEdits = new NoteEditStore(storage);
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -29,7 +32,7 @@ function say(text: string, kind: 'good' | 'bad' | '' = '') {
 
 async function renderStatus() {
   const stored = (await storage.get(STATUS_KEY)) as Partial<SyncStatus> | undefined;
-  const status: SyncStatus = { ...initialStatus(), ...stored, pending: (await queue.list()).length };
+  const status: SyncStatus = { ...initialStatus(), ...stored, pending: (await queue.list()).length + (await noteEdits.list()).length };
   if (!saved && status.state !== 'syncing') status.state = 'not-configured';
   const view = describeStatus(status, Date.now());
 
@@ -95,6 +98,22 @@ async function send(msg: RuntimeMessage) {
     say(`Could not reach the background worker: ${error instanceof Error ? error.message : String(error)}`, 'bad');
   }
 }
+
+initNotesEditor({
+  listProblems: async () => {
+    const reply = (await browser.runtime.sendMessage({ type: 'list-problems' } satisfies RuntimeMessage)) as BackgroundReply | undefined;
+    if (!reply) throw new Error('The background worker did not answer.');
+    if (!reply.ok) throw new Error(reply.error);
+    return reply.problems ?? [];
+  },
+  pendingEdits: () => noteEdits.list(),
+  saveEdit: async (slug, notes) => {
+    const reply = (await browser.runtime.sendMessage({ type: 'note-edit', slug, ...(notes ? { notes } : {}) } satisfies RuntimeMessage)) as
+      | BackgroundReply
+      | undefined;
+    if (!reply?.ok) throw new Error(reply && !reply.ok ? reply.error : 'The background worker did not answer.');
+  },
+});
 
 // Live updates while the popup is open: the worker writes status/queue to storage.
 browser.storage.onChanged.addListener(() => void renderStatus());

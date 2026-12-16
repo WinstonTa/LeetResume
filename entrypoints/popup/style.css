@@ -20,3 +20,12 @@ button { font: inherit; padding: 6px 12px; cursor: pointer; }
 #message { min-height: 1.4em; }
 #message.bad { color: var(--err); }
 #message.good { color: var(--ok); }
+textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 3px; padding: 6px 8px; font: inherit; font-weight: 400; resize: vertical; }
+#notes-section { margin-top: 12px; }
+#notes-list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 220px; overflow-y: auto; }
+#notes-list button { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); background: transparent; color: inherit; padding: 6px 2px; }
+#notes-list button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+#notes-list .tag { opacity: 0.65; font-size: 11px; white-space: nowrap; }
+#notes-form h3 { font-size: 13px; margin: 8px 0 0; }
+.two { display: flex; gap: 8px; }
+.two > div { flex: 1; }

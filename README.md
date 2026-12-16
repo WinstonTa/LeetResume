@@ -2,7 +2,7 @@
 
 A Chrome extension (Manifest V3) that captures your accepted LeetCode submissions **and your thought process**, and syncs them to a GitHub repository in a single atomic commit. A companion site, [LeetWinston](https://github.com/WinstonTa/LeetWinston), renders that repository as a recruiter-friendly portfolio.
 
-> **Status:** early development. The data contract, capture pipeline and GitHub sync are built and unit-tested; capture is verified in a real browser, sync is not yet verified against real GitHub. See [Roadmap](#roadmap).
+> **Status:** early development. The data contract, capture pipeline, GitHub sync and notes are built and unit-tested; capture, sync and the notes panel are verified in a real browser. See [Roadmap](#roadmap).
 
 ## How capture works
 
@@ -75,8 +75,8 @@ The token is kept in `chrome.storage.local` (this device only, never synced) and
 
 1. On an accepted submission the pending solve is saved to `chrome.storage.local` immediately, so nothing is lost if the tab closes or the service worker is killed.
 2. A non-blocking panel opens, pre-filled with any scratchpad draft written while solving.
-3. Saving notes commits solution + notes together. Skip, dismiss, or ~90 seconds of idle commits the solution alone.
-4. Notes can be added later from the popup, as a second small commit.
+3. Saving notes commits solution + notes together. Skip, or ~90 seconds without typing, commits the solution alone. The timer waits while you type (up to 15 minutes after the submission).
+4. Notes for any solved problem can be added or edited later from the popup (**Notes for solved problems**). Each edit is queued and lands as a small commit that touches only `leetcode-index.json`, e.g. `notes: Two Sum`. Saving replaces the form's fields (a blank field removes it); `approaches` written by hand in the repository are preserved.
 
 ## Development
 
@@ -118,6 +118,6 @@ Engineering conventions (commit format, test expectations) are in [GITHUB_BEST_P
 - [x] Verify interception on live LeetCode ([`spike/`](spike/README.md))
 - [x] Capture pipeline (page-world sniffer, isolated-world lookup, durable queue). Unit-tested against recorded payloads and verified end to end in Chrome on a wrong-then-accepted Two Sum (Python3).
 - [x] GitHub sync with a personal access token: atomic commit, README merge, retries. Unit-tested against a fake GitHub; not yet tried against real GitHub.
-- [ ] Notes panel with scratchpad and grace window
+- [x] Notes panel with scratchpad and grace window, and note editing from the popup. Verified in Chrome for the panel; popup editing is unit-tested but not yet tried in a browser.
 - [ ] Backfill of past submissions
 - [ ] OAuth device flow for the Chrome Web Store release

@@ -17,6 +17,33 @@
         <button id="sync" type="button">Sync now</button>
       </section>
 
+      <details id="notes-section">
+        <summary>Notes for solved problems</summary>
+        <div id="notes-list-view">
+          <input id="notes-filter" type="search" placeholder="Filter by title or number" spellcheck="false" />
+          <p id="notes-message" role="status"></p>
+          <ul id="notes-list"></ul>
+        </div>
+        <form id="notes-form" hidden>
+          <h3 id="notes-title"></h3>
+          <label for="n-thought">Thought process</label>
+          <textarea id="n-thought" rows="7"></textarea>
+          <label for="n-pattern">Pattern</label>
+          <input id="n-pattern" list="n-patterns" />
+          <datalist id="n-patterns"></datalist>
+          <div class="two">
+            <div><label for="n-time">Time</label><input id="n-time" placeholder="O(n)" /></div>
+            <div><label for="n-space">Space</label><input id="n-space" placeholder="O(1)" /></div>
+          </div>
+          <label for="n-takeaway">Takeaway</label>
+          <textarea id="n-takeaway" rows="3"></textarea>
+          <div class="row">
+            <button id="notes-back" type="button">Back</button>
+            <button id="notes-save" type="submit">Save notes</button>
+          </div>
+        </form>
+      </details>
+
       <form id="settings" autocomplete="off">
         <h2>GitHub</h2>
         <label>Repository
