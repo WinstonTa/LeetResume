@@ -24,6 +24,8 @@ export interface SolvedInfo {
 export interface NotesPanel {
   /** The problem currently open, or null off a problem page. Switches the scratchpad. */
   setProblem(slug: string | null): void;
+  /** Whether the "Notes" button that opens the scratchpad is offered. Off until told otherwise. */
+  setScratchpadButton(enabled: boolean): void;
   /** A solve was accepted: open the form with a sync countdown. */
   showSolved(info: SolvedInfo): void;
   /** An accepted or unjudged submission could not be captured; say so instead of failing silently. */
@@ -125,6 +127,7 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
   let lastHold = 0;
   let released = false;
+  let scratchpadButton = false;
 
   const updateCount = () => (count.textContent = `${thought.value.length} / ${NOTE_LIMITS.thoughtProcess}`);
 
@@ -134,7 +137,7 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
     if (left <= 0) {
       released = true;
       sub.className = 'sub warn';
-      sub.textContent = 'Synced without notes. Your text is kept in the scratchpad for this problem.';
+      sub.textContent = 'Synced without notes. Add them from the LeetResume popup, under Notes for solved problems.';
       solvedOnly.hidden = true;
       clearInterval(ticker);
       return;
@@ -156,7 +159,11 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
 
   function collapse() {
     card.hidden = true;
-    launcher.hidden = slug === null;
+    renderLauncher();
+  }
+
+  function renderLauncher() {
+    launcher.hidden = !scratchpadButton || slug === null || !card.hidden;
   }
 
   async function flushDraft() {
@@ -215,7 +222,7 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
     if (found && withNotes) await deps.clearDraft(info.slug);
     sub.className = found ? 'sub' : 'sub warn';
     sub.textContent = !found
-      ? 'This solve had already synced, so these notes could not be attached. Your text is kept in the scratchpad.'
+      ? 'This solve had already synced, so these notes could not be attached. Copy your text, then add it from the popup.'
       : withNotes
         ? 'Saved. Syncing to GitHub now.'
         : 'Skipped. Syncing to GitHub now.';
@@ -235,6 +242,10 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
   document.documentElement.append(host);
 
   return {
+    setScratchpadButton(enabled) {
+      scratchpadButton = enabled;
+      renderLauncher();
+    },
     setProblem(next) {
       if (solved && !released) return; // finish the solved form before switching
       void flushDraft();

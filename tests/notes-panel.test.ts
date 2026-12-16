@@ -42,6 +42,7 @@ beforeEach(() => {
     hold: vi.fn(async () => NOW + 200_000),
   };
   panel = mountNotesPanel(deps);
+  panel.setScratchpadButton(true);
 });
 
 afterEach(() => {
@@ -50,6 +51,17 @@ afterEach(() => {
 });
 
 describe('scratchpad', () => {
+  it('offers no Notes button while Developer mode is off, on any page change', () => {
+    panel.setScratchpadButton(false);
+    panel.setProblem('two-sum');
+    expect(q<HTMLElement>('.launcher').hidden).toBe(true);
+    panel.setScratchpadButton(true);
+    expect(q<HTMLElement>('.launcher').hidden).toBe(false);
+    q<HTMLButtonElement>('.launcher').click();
+    panel.setScratchpadButton(true);
+    expect(q<HTMLElement>('.launcher').hidden).toBe(true); // not over the open scratchpad
+  });
+
   it('shows a launcher on a problem page and none elsewhere', async () => {
     expect(q<HTMLElement>('.launcher').hidden).toBe(true);
     panel.setProblem('two-sum');

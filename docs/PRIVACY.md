@@ -49,7 +49,7 @@ Revoke either on GitHub if you lose the device.
 
 ## Developer mode
 
-Off unless you switch it on in the popup. It adds a button that copies a troubleshooting log
+Off unless you switch it on in the popup. It shows the scratchpad button and a button that copies a troubleshooting log
 to your clipboard: extension and browser version, the problem page's path, submission ids,
 verdicts, attempts, timings and error messages. It leaves out your code and tokens. Nothing
 is sent anywhere; you decide whether to paste it into a bug report.

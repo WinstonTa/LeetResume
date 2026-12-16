@@ -81,6 +81,7 @@ export default defineContentScript({
     const send = (message: RuntimeMessage) => browser.runtime.sendMessage(message) as Promise<BackgroundReply | undefined>;
     let panel: NotesPanel | null = null;
     let currentSlug: string | null = null;
+    let developer = false; // Developer mode: offers the Notes and log buttons
     const mountPanel = () => {
       panel = mountNotesPanel({
         loadDraft: (slug) => drafts.get(slug),
@@ -96,6 +97,7 @@ export default defineContentScript({
         },
       });
       panel.setProblem(currentSlug);
+      panel.setScratchpadButton(developer);
     };
     if (document.documentElement) mountPanel();
     else document.addEventListener('DOMContentLoaded', mountPanel, { once: true });
@@ -159,7 +161,7 @@ export default defineContentScript({
       }
     });
 
-    // The log button, for bug reports, while Developer mode is switched on in the popup.
+    // The Notes and log buttons are offered only while Developer mode is on in the popup.
     const report = async () =>
       buildReport(
         {
@@ -175,7 +177,16 @@ export default defineContentScript({
     void followDeveloperMode({
       read: async () => (await browser.storage.local.get(DEVELOPER_MODE_KEY))[DEVELOPER_MODE_KEY],
       onChanged: (listener) => browser.storage.local.onChanged.addListener(listener),
-      show: () => mountDiagnosticsButton(report),
+      show: () => {
+        developer = true;
+        panel?.setScratchpadButton(true);
+        const removeLogButton = mountDiagnosticsButton(report);
+        return () => {
+          developer = false;
+          panel?.setScratchpadButton(false);
+          removeLogButton();
+        };
+      },
     });
   },
 });

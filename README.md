@@ -24,7 +24,7 @@ from your browser to GitHub.
 ## Features
 
 - **One commit per solve**, with a README table and a machine-readable index.
-- **A scratchpad on every problem page**, so you can think out loud while solving.
+- **A scratchpad while solving** (turn on Developer mode), so you can think out loud.
 - **Notes you can edit later**: pattern, time and space complexity, takeaway.
 - **Sign in with GitHub**, limited to the repositories you choose.
 - **Nothing gets lost.** Solves wait on your device while you are offline and retry.
@@ -81,8 +81,8 @@ Public means anyone can read your solutions and notes. Then click the LeetResume
 
 ## Use
 
-- **While solving**, open **Notes** at the bottom right of a problem page and think out loud.
-  The scratchpad saves as you type.
+- **While solving**, switch on **Developer mode** in the popup, then open **Notes** at the
+  bottom right of a problem page and think out loud. The scratchpad saves as you type.
 - **Submit** as usual. Once accepted, the panel shows your scratchpad as the thought process
   and asks for pattern, time and space complexity, and a takeaway.
 - **Save & sync**, or **Skip**. Left alone, the solve uploads by itself after about 90
@@ -138,7 +138,7 @@ storage and sent only to GitHub, so give access to just the one repository. Deta
 
 | What you see | What to do |
 | --- | --- |
-| No **Notes** button, or nothing happens on submit | Reload the LeetCode tab. Tabs opened before installing or updating the extension are not connected. |
+| Nothing happens on submit, or no **Notes** button with Developer mode on | Reload the LeetCode tab. Tabs opened before installing or updating the extension are not connected. |
 | "Solve not saved" | Reload the tab and submit again. If it repeats, LeetCode may have changed: see [maintenance notes](docs/MAINTENANCE.md). |
 | "GitHub rejected the token" | Sign out and sign in again, or create a new token and save it. |
 | "does not have permission" | Signed in: add the repository under **Choose which repositories**. Token: give it **Contents: Read and write**. |
