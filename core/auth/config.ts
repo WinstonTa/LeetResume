@@ -1,12 +1,11 @@
 /**
- * The registered GitHub App. Both values are public. While `clientId` is empty the
- * popup hides "Sign in with GitHub" and only the access-token option is offered.
- * See docs/GITHUB_APP.md for how to register the app.
+ * The registered GitHub App. Both values are public. A fork should register its own
+ * (docs/GITHUB_APP.md); with an empty `clientId` only the access-token option is offered.
  */
 export const GITHUB_APP = {
-  clientId: '',
+  clientId: 'Iv23lis8Z3sTsof1XxlB',
   /** The app's URL name: https://github.com/apps/<slug> */
-  slug: '',
+  slug: 'leetresume',
 };
 
 /** Requested when the user signs in; GitHub's sign-in endpoints do not allow CORS. */

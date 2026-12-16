@@ -193,7 +193,7 @@ try {
   }
 
   // First run, nothing configured.
-  await frame('3-setup.png', await popupShot('0'), 'Your repository, your data', 'Connect one GitHub repository with a token limited to it. There is no LeetResume server.');
+  await frame('3-setup.png', await popupShot('0'), 'Your repository, your data', 'Sign in with GitHub and choose one repository. There is no LeetResume server.');
 
   // The notes panel after an accepted submission.
   const problem = await openPage('https://leetcode.com/problems/two-sum/', 1280, 800);

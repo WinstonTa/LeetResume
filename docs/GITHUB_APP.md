@@ -1,7 +1,7 @@
 # Registering the GitHub App
 
-Needed once, by whoever publishes the extension. Until then the popup offers only the
-access-token option.
+The published extension uses the [LeetResume app](https://github.com/apps/leetresume). Register
+your own only if you fork the project.
 
 1. Open [New GitHub App](https://github.com/settings/apps/new).
 2. Fill in:

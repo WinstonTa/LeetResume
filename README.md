@@ -67,7 +67,7 @@ select the `.output/chrome-mv3` folder. Reload any LeetCode tab you already had 
 [Create a repository](https://github.com/new) for your solutions. An empty one is fine.
 Public means anyone can read your solutions and notes. Then click the LeetResume toolbar icon.
 
-**Sign in with GitHub** (shown when the build has a [GitHub App](docs/GITHUB_APP.md) configured):
+**Sign in with GitHub:**
 
 1. Click **Sign in with GitHub** and allow the permission it asks for.
 2. Copy the code, open GitHub and enter it. Only enter a code LeetResume has just shown you.
