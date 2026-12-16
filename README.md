@@ -11,15 +11,26 @@ goes from your browser to your repository.
 
 ## Why I built this
 
-LeetCode keeps your solutions but not your reasoning. A repository of bare solution files
-does not help much either: it shows that a problem was solved, not how the person thinks.
-LeetResume captures the thinking at the moment it is freshest and keeps it next to the code,
-where a companion site, [LeetWinston](https://github.com/WinstonTa/LeetWinston), can present
-it as a portfolio.
+I originally just wanted a way to track all my LeetCode submissions in an organized, traceable
+manner that I could easily find later. I've come to love GitHub because of its robust version
+control system, which I've come to appreciate the more I mature as a software developer.
 
-<!-- USER: In one or two sentences, what made you want this? For example, what you did with your notes before, or what went wrong without them. -->
+This project also speaks to me personally because it is a tool that I genuinely want to use
+myself, not something I made as a generic product in some kind of hackathon that I would forget
+about. I have a genuine incentive to keep developing it, as I and many friends I know continue
+on the difficult job hunt that is characteristic of the tech industry, and LeetCode happens to
+be one of the biggest qualifiers for those applying to Big Tech internships and full-time roles.
 
-<!-- USER: What do you want a recruiter to take away? Say it in your own words, e.g. how you decided what to build and what to leave out. -->
+**To recruiters:** I built this as a product that I could proudly publish to the world, using my
+experience with AI-assisted agentic development to iterate rapidly and solve a problem that I
+actually had in my day-to-day life. I hope publishing it on the Chrome Web Store will help
+others solve the same problem. It is one of my first experimental forays into developing
+software not just for myself, but for others who share my use cases.
+
+LeetCode keeps your solutions but not your reasoning, and a repository of bare solution files
+shows that a problem was solved, not how the person thinks. So LeetResume captures the thinking
+while it is fresh and keeps it next to the code, where a companion site,
+[LeetWinston](https://github.com/WinstonTa/LeetWinston), can present it as a portfolio.
 
 Some decisions behind it:
 
