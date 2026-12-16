@@ -179,6 +179,11 @@ describe('listProblems', () => {
     expect(list[0]).toMatchObject({ frontendId: '2', title: 'Add Two Numbers', difficulty: 'Medium' });
   });
 
+  it('returns an empty list for a repository with no commits yet', async () => {
+    const fake = new FakeGitHub();
+    expect(await listProblems(new GitHubClient(fake.token, 'me', 'leetcode', fake.fetch), { timezone: 'UTC' })).toEqual([]);
+  });
+
   it('returns an empty list when the repository has no index', async () => {
     const fake = new FakeGitHub();
     fake.seed({ 'README.md': '# x\n' });

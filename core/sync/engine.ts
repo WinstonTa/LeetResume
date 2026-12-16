@@ -199,7 +199,13 @@ export interface ProblemSummary {
 export async function listProblems(client: GitHubClient, config: SyncConfig, now: () => number = Date.now): Promise<ProblemSummary[]> {
   const repo = await client.getRepo();
   const branch = config.branch?.trim() || repo.defaultBranch;
-  const head = await client.getBranchHead(branch);
+  let head: string | null;
+  try {
+    head = await client.getBranchHead(branch);
+  } catch (error) {
+    if (error instanceof GitHubError && error.kind === 'empty-repo') return [];
+    throw error;
+  }
   if (head === null) return [];
   const index = await readIndex(client, head, config, now());
   const lastAt = new Map<string, number>();
