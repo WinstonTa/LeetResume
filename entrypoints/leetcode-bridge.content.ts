@@ -2,6 +2,7 @@
 // lookups itself, and hands captured solves to the background worker.
 import { AttemptTracker } from '../core/leetcode/attempts';
 import { captureSubmission, type CaptureDeps } from '../core/leetcode/capture';
+import { LogBuffer, buildReport } from '../core/diagnostics';
 import {
   QUESTION_QUERY,
   SUBMISSION_DETAILS_QUERY,
@@ -12,7 +13,8 @@ import {
 import { HintBoard } from '../core/leetcode/hints';
 import { slugFromPath } from '../core/leetcode/matchers';
 import type { QuestionInfo } from '../core/leetcode/types';
-import { parsePageMessage, type RuntimeMessage } from '../core/messages';
+import { parsePageMessage, type BackgroundReply, type RuntimeMessage } from '../core/messages';
+import { mountDiagnosticsButton } from '../ui/diagnostics-button';
 
 const TAG = '[LeetResume]';
 
@@ -39,6 +41,19 @@ export default defineContentScript({
     const handled = new Set<string>();
     const questions = new Map<string, QuestionInfo>();
 
+    // Every line goes to the console and to a buffer the debug button can copy.
+    const buffer = new LogBuffer();
+    const log = {
+      info: (...args: unknown[]) => {
+        console.info(TAG, ...args);
+        buffer.add('info', args);
+      },
+      warn: (...args: unknown[]) => {
+        console.warn(TAG, ...args);
+        buffer.add('warn', args);
+      },
+    };
+
     const deps: CaptureDeps = {
       hints,
       attempts,
@@ -61,26 +76,30 @@ export default defineContentScript({
       if (slug) attempts.open(slug);
     };
     openCurrent();
-    console.info(TAG, 'ready on', location.pathname);
+    log.info('ready on', location.pathname);
     (window as unknown as { navigation?: EventTarget }).navigation?.addEventListener('navigatesuccess', openCurrent);
 
     async function onSubmitted(slug: string, submissionId: string) {
       if (handled.has(submissionId)) return;
       handled.add(submissionId);
-      console.info(TAG, `submission ${submissionId} detected on ${slug}, waiting for the verdict`);
+      log.info(`submission ${submissionId} detected on ${slug}, waiting for the verdict`);
       try {
         const outcome = await captureSubmission(deps, { slug, submissionId });
         if (outcome.status === 'accepted') {
           const message: RuntimeMessage = { type: 'solve-captured', solve: outcome.solve };
-          await browser.runtime.sendMessage(message);
-          console.info(TAG, `captured ${outcome.solve.slug} (attempt ${outcome.solve.attempts}) and queued it`);
+          const reply = (await browser.runtime.sendMessage(message)) as BackgroundReply | undefined;
+          if (reply?.ok) {
+            log.info(`captured ${outcome.solve.slug} (attempt ${outcome.solve.attempts}); background ${reply.added ? 'queued it' : 'already had it'}`);
+          } else {
+            log.warn(`captured ${outcome.solve.slug} but the background worker did not confirm`, reply ?? 'no reply');
+          }
         } else if (outcome.status === 'not-accepted') {
-          console.info(TAG, `submission ${submissionId}: ${outcome.label}, recorded as a failed attempt`);
-        } else if (outcome.status === 'failed' || outcome.status === 'timeout') {
-          console.warn(TAG, `could not capture submission ${submissionId}:`, outcome);
+          log.info(`submission ${submissionId}: ${outcome.label}, recorded as a failed attempt`);
+        } else {
+          log.warn(`could not capture submission ${submissionId}:`, outcome);
         }
       } catch (error) {
-        console.warn(TAG, `capture error for submission ${submissionId}`, error);
+        log.warn(`capture error for submission ${submissionId}`, error);
       }
     }
 
@@ -89,8 +108,29 @@ export default defineContentScript({
       if (event.source !== window || event.origin !== location.origin) return;
       const message = parsePageMessage(event.data);
       if (!message) return;
-      if (message.type === 'verdict') hints.post(message.verdict);
-      else void onSubmitted(message.slug, message.submissionId);
+      if (message.type === 'verdict') {
+        log.info(`page reported verdict for ${message.verdict.submissionId}: ${message.verdict.statusMsg}`);
+        hints.post(message.verdict);
+      } else {
+        void onSubmitted(message.slug, message.submissionId);
+      }
     });
+
+    // Debug builds only (`pnpm build:debug`): a one-click way to copy the log for a bug report.
+    if (import.meta.env.MODE !== 'production') {
+      mountDiagnosticsButton(async () =>
+        buildReport(
+          {
+            version: browser.runtime.getManifest().version,
+            mode: import.meta.env.MODE,
+            path: location.pathname,
+            now: Date.now(),
+            userAgent: navigator.userAgent,
+          },
+          buffer,
+          (await browser.storage.local.get('pendingSolves'))['pendingSolves'],
+        ),
+      );
+    }
   },
 });
