@@ -1,123 +1,173 @@
 # LeetResume
 
-A Chrome extension (Manifest V3) that captures your accepted LeetCode submissions **and your thought process**, and syncs them to a GitHub repository in a single atomic commit. A companion site, [LeetWinston](https://github.com/WinstonTa/LeetWinston), renders that repository as a recruiter-friendly portfolio.
+[![CI](https://github.com/WinstonTa/LeetResume/actions/workflows/ci.yml/badge.svg)](https://github.com/WinstonTa/LeetResume/actions/workflows/ci.yml)
 
-> **Status:** early development. The data contract, capture pipeline, GitHub sync and notes are built and unit-tested; capture, sync and the notes panel are verified in a real browser. See [Roadmap](#roadmap).
+A Chrome extension that saves your accepted LeetCode solutions, **and the reasoning behind
+them**, to a GitHub repository you own. When a submission is accepted, a small panel asks how
+you got there; your code and your notes then land in one commit. There is no server: the data
+goes from your browser to your repository.
 
-## How capture works
+![The notes panel after an accepted submission, on a placeholder page](docs/store-assets/1-notes-panel.png)
 
-Verified against live LeetCode on 2026-12-15 (see [`spike/README.md`](spike/README.md)).
+## Why I built this
 
+LeetCode keeps your solutions but not your reasoning. A repository of bare solution files
+does not help much either: it shows that a problem was solved, not how the person thinks.
+LeetResume captures the thinking at the moment it is freshest and keeps it next to the code,
+where a companion site, [LeetWinston](https://github.com/WinstonTa/LeetWinston), can present
+it as a portfolio.
+
+<!-- USER: In one or two sentences, what made you want this? For example, what you did with your notes before, or what went wrong without them. -->
+
+<!-- USER: What do you want a recruiter to take away? Say it in your own words, e.g. how you decided what to build and what to leave out. -->
+
+Some decisions behind it:
+
+- **Your repository is the database.** No accounts, no hosting, nothing to trust but GitHub.
+- **Record facts, derive the rest.** Totals and streaks are computed by readers, so they never go stale.
+- **Never lose a solve.** It is written to a durable queue before anything else happens.
+
+## Install
+
+LeetResume is not on the Chrome Web Store yet. To build it, you need Chrome 111 or later,
+[Node](https://nodejs.org) 22 or later and [pnpm](https://pnpm.io).
+
+```powershell
+git clone https://github.com/WinstonTa/LeetResume.git
 ```
-page world                          isolated world (bridge)                 background worker
-leetcode-interceptor                leetcode-bridge                         background
-  wraps window.fetch                  validates page messages                 validates, then queues
-  sees POST .../submit/  ── id ──►    waits up to 10 s for the page's  ─────► solves in chrome.storage.local
-  sees .../v2/check/    ─ verdict ─►  own verdict (a free hint), else         (PendingStore)
-                                      polls submissionDetails itself
-                                      fetches code + question via GraphQL
+
+```powershell
+cd LeetResume
 ```
-
-- **Hints, not truth.** Any script on the page can post messages, so what the page sends only starts a lookup. Everything stored (code, language, timestamp, and the accepted/not decision) comes from LeetCode's own `submissionDetails`, fetched with the user's session.
-- **Fragile by design, so tolerant.** LeetCode already moved the check endpoint (`/check/` to `/v2/check/`). URL matching accepts any `/vN/`, and the polling fallback works even if the hint never arrives.
-- **Failed attempts count.** A wrong answer is recorded as a failed attempt and reported with the next accept (`attempts`, `failedStatuses`). The failing test case and failed code are never stored.
-- **Percentiles are snapshots.** Runtime and memory percentiles come from the judge's response and are stored with the time they were measured.
-- **Nothing is lost.** Captured solves are written to a durable, serialized queue first.
-
-## How the two repos fit together
-
-```
-LeetCode.com ──► LeetResume (this repo, extension) ──► your submissions repo ──► LeetWinston (portfolio site)
-                 captures + commits                    leetcode-index.json       reads the index at build time
-                                                       problems/<id>-<slug>/...
-```
-
-The only coupling between the repos is the JSON contract in [`schema/leetcode-index.schema.json`](schema/leetcode-index.schema.json). **This repo owns the schema and the fixtures**; LeetWinston vendors them and validates against them in CI.
-
-## The data contract (v1)
-
-Design decisions, and why:
-
-| Decision | Why |
-| --- | --- |
-| Raw facts only: no stored `stats` or `streakDays` | Totals and streaks are derived by the reader. A stored streak is stale the next day. |
-| Problems keyed by `slug` | Stable, URL-safe, and works for non-numeric ids such as `LCP 01`. |
-| Append-only `activity` log | Re-solving a problem must not erase earlier days, or heatmaps and streaks are wrong. |
-| `timezone` + local `date` per entry | A 6pm solve in Los Angeles is the next day in UTC; streaks follow the user's calendar. |
-| One solution file per language | A C++ re-solve must not overwrite the Python solution. |
-| `notes.thoughtProcess` (Markdown) + `approaches[]` | The reasoning, not just the code, is what a technical recruiter wants to read. |
-| Index is the source of truth | One file to validate; notes are edited through the extension. |
-
-Beyond JSON Schema, [`core/contract/validate.ts`](core/contract/validate.ts) enforces cross-field rules a schema cannot express: activity references known problems and languages, is chronological, has unique submission ids, and each `date` matches its timestamp in the index timezone.
-
-## How sync works
-
-Captured solves wait in a durable queue and are pushed to your GitHub repository by the background worker. All of the logic is in [`core/sync/`](core/sync) and runs against an in-memory fake of the GitHub API in tests.
-
-- **One atomic commit.** A sync reads the branch head, then writes the solution files, `leetcode-index.json` and the README as one commit through the Git Data API (blobs, tree, commit, fast-forward ref update). Either everything lands or nothing does.
-- **Safe to repeat.** Solves are applied by submission id, so a retry after a lost response, a crash between commit and dequeue, or a double click never duplicates anything. A second sync of the same solve is a no-op that writes nothing.
-- **Safe against your own pushes.** The ref update is not forced. If you pushed from another machine in the meantime, the sync rebuilds on top of your commit and tries again (up to 3 times) instead of overwriting it.
-- **README is merged, not replaced.** Only the text between `<!-- LEETRESUME:START -->` and `<!-- LEETRESUME:END -->` is generated. Everything else you wrote stays. A README with broken markers is left untouched and the solve is still committed, with a warning.
-- **A corrupt `leetcode-index.json` is never overwritten.** The sync stops and tells you instead.
-- **Failures.** Rate limits, 5xx and network errors retry automatically with back-off (an alarm, plus a 15-minute safety-net drain). A bad token, missing repository or read-only token stops and says what to fix. Solves stay queued either way. A single solve the index rejects is shown in the popup and does not block the others.
-- **Empty repositories** get an initial commit first, because the Git Data API cannot write to a repository with no commits.
-- **Dates** use the timezone already in the repository's index, or your browser's timezone for a new one.
-
-### Connecting GitHub
-
-1. Create a repository (an empty one is fine).
-2. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) limited to that repository with **Contents: Read and write**.
-3. Open the extension popup, enter `owner/repo` and the token, press **Test connection**, then **Save**.
-
-The token is kept in `chrome.storage.local` (this device only, never synced) and is sent only to `api.github.com`. This is the interim sign-in; the Chrome Web Store release will use GitHub's OAuth device flow instead.
-
-## Notes flow ("grace window")
-
-1. On an accepted submission the pending solve is saved to `chrome.storage.local` immediately, so nothing is lost if the tab closes or the service worker is killed.
-2. A non-blocking panel opens, pre-filled with any scratchpad draft written while solving.
-3. Saving notes commits solution + notes together. Skip, or ~90 seconds without typing, commits the solution alone. The timer waits while you type (up to 15 minutes after the submission).
-4. Notes for any solved problem can be added or edited later from the popup (**Notes for solved problems**). Each edit is queued and lands as a small commit that touches only `leetcode-index.json`, e.g. `notes: Two Sum`. Saving replaces the form's fields (a blank field removes it); `approaches` written by hand in the repository are preserved.
-
-## Development
-
-Requires Node 22+ and pnpm.
 
 ```powershell
 pnpm install
-pnpm test        # unit tests (Vitest)
-pnpm compile     # type-check
-pnpm fixtures    # regenerate fixtures/ (deterministic)
-pnpm dev         # WXT dev build with a launched browser
-pnpm build       # production build into .output/chrome-mv3 (what ships)
-pnpm build:debug # debug build into .output/chrome-mv3-dev, with a diagnostics button
 ```
 
-### Debug builds
-
-`pnpm build:debug` adds a floating **Copy LeetResume log** button to LeetCode problem pages. One click copies a report for bug reports: version, page, the extension's recent log lines, and a summary of the queued solves (slug, language, attempts, percentiles, timestamps). It never includes your code. The button exists only in the debug build; the production build contains none of it (checked by searching the built bundle).
-
-Layout:
-
-```
-core/contract/   pure, chrome-free logic: types, validation, paths, dates
-core/leetcode/   URL matchers, verdict and GraphQL parsers, polling, attempt tracking, capture flow
-core/sync/       index update, README merge, GitHub client, sync engine, runner, settings
-core/            message validation, durable pending queue
-entrypoints/     WXT entrypoints (background, popup, content scripts)
-schema/          JSON Schema, source of truth for the contract
-fixtures/        valid and invalid example indexes (shared with LeetWinston) and recorded LeetCode payloads
-spike/           throwaway script verifying interception on live LeetCode
-tests/
+```powershell
+pnpm build
 ```
 
-Engineering conventions (commit format, test expectations) are in [GITHUB_BEST_PRACTICES.md](GITHUB_BEST_PRACTICES.md).
+Then open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and
+select the `.output/chrome-mv3` folder. Reload any LeetCode tab you already had open.
+
+## First-time setup
+
+1. [Create a repository](https://github.com/new) for your solutions. An empty one is fine.
+   Public means anyone can read your solutions and notes.
+2. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new):
+   - **Repository access:** *Only select repositories*, and pick that one repository.
+   - **Permissions:** under repository permissions, set **Contents** to **Read and write**.
+     Nothing else is needed.
+3. Click the LeetResume toolbar icon, enter `owner/repo` and the token, press
+   **Test connection**, then **Save**.
+
+![The popup before GitHub is connected](docs/store-assets/3-setup.png)
+
+## Day to day
+
+- **While solving**, open **Notes** at the bottom right of a problem page and think out loud.
+  The scratchpad saves as you type.
+- **Submit** as usual. Once accepted, the panel shows your scratchpad as the thought process
+  and asks for pattern, time and space complexity, and a takeaway.
+- **Save & sync**, or **Skip**. Left alone, the solve uploads by itself after about 90
+  seconds. Typing extends the wait, up to 15 minutes after the submission.
+- **Edit later** from the popup, under **Notes for solved problems**.
+
+![Editing notes from the popup, with sample data](docs/store-assets/2-popup.png)
+
+Only solutions accepted after you install are saved; there is no import of past submissions.
+
+## What gets written to your repository
+
+```
+README.md                          a table of everything solved, between markers
+leetcode-index.json                every problem, solve and note
+problems/0001-two-sum/solution.py  one file per problem and language
+```
+
+An abridged `leetcode-index.json`:
+
+```json
+{
+  "version": 1,
+  "timezone": "America/Los_Angeles",
+  "problems": {
+    "two-sum": {
+      "frontendId": "1",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "tags": ["Array", "Hash Table"],
+      "solutions": { "python3": { "path": "problems/0001-two-sum/solution.py" } },
+      "notes": { "pattern": "hash-map", "takeaway": "One pass, look up the complement." }
+    }
+  },
+  "activity": [{ "slug": "two-sum", "date": "2026-06-09", "lang": "python3", "attempts": 2 }]
+}
+```
+
+Only the part of `README.md` between the `LEETRESUME` markers is rewritten; the rest of your
+text is left alone. Each sync is one commit, such as `solve: 1. Two Sum (Easy, python3)`, and
+it never force-pushes.
+
+The full format is defined by [`schema/leetcode-index.schema.json`](schema/leetcode-index.schema.json).
+`version` changes only for breaking changes, and readers must reject versions they do not
+know. The schema also rejects unknown fields, so readers need the matching schema when a field
+is added.
+
+## Privacy
+
+No server, no analytics. Your token is stored unencrypted in the extension's local storage
+and sent only to GitHub, so limit it to one repository as above. Details:
+[privacy policy](docs/PRIVACY.md).
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| No **Notes** button, or nothing happens on submit | Reload the LeetCode tab. Tabs opened before installing or updating the extension are not connected. |
+| "Solve not saved" | Reload the tab and submit again. If it repeats, LeetCode may have changed: see [maintenance notes](docs/MAINTENANCE.md). |
+| "GitHub rejected the token" | The token is wrong or expired. Create a new one and save it. |
+| "does not have permission" | Give the token **Contents: Read and write** on the repository. |
+| "Repository or branch not found" | Check `owner/repo`, the branch, and that the token includes that repository. |
+| "leetcode-index.json ... is not valid" | It was edited into an invalid state and left untouched. Fix it or delete it, then **Sync now**. |
+| Offline, rate limit or GitHub errors | Nothing to do. Solves stay queued and retry. |
+
+## Development
+
+```powershell
+pnpm dev
+```
+
+```powershell
+pnpm test
+```
+
+```powershell
+pnpm compile
+```
+
+```powershell
+pnpm build
+```
+
+`pnpm build:debug` adds a **Copy LeetResume log** button to problem pages for bug reports; it
+never includes your code. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Architecture
+
+```
+page script          content script                 background worker        GitHub
+sees submit and ──►  asks LeetCode for the     ──►  queues, holds for  ──►  one atomic commit
+verdict requests     accepted submission            notes, syncs            (Git Data API)
+```
+
+- **The page is not trusted.** Its messages only trigger a lookup; what is stored comes from LeetCode's own API.
+- **Safe to repeat.** Solves are applied by submission id, so retries never duplicate.
+- **Testable.** Capture and sync logic in [`core/`](core) has no browser dependencies and runs against a fake GitHub.
 
 ## Roadmap
 
-- [x] Data contract v1, JSON Schema, validator, fixtures
-- [x] Verify interception on live LeetCode ([`spike/`](spike/README.md))
-- [x] Capture pipeline (page-world sniffer, isolated-world lookup, durable queue). Unit-tested against recorded payloads and verified end to end in Chrome on a wrong-then-accepted Two Sum (Python3).
-- [x] GitHub sync with a personal access token: atomic commit, README merge, retries. Unit-tested against a fake GitHub; not yet tried against real GitHub.
-- [x] Notes panel with scratchpad and grace window, and note editing from the popup. Verified in Chrome for the panel; popup editing is unit-tested but not yet tried in a browser.
-- [ ] Backfill of past submissions
-- [ ] OAuth device flow for the Chrome Web Store release
+- Chrome Web Store release
+- Sign in with GitHub instead of pasting a token
+- Importing past submissions, if users ask for it
