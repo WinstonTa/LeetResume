@@ -7,6 +7,8 @@ import { SettingsStore, parseSettings, testConnection, type ConnectionResult, ty
 import { commitUrl, describeStatus } from '../../core/sync/status-view';
 import { initNotesEditor } from './notes-editor';
 import { initSignIn } from './sign-in';
+import { initThemeToggle } from './theme-toggle';
+import { DEVELOPER_MODE_KEY } from '../../core/developer-mode';
 import { GITHUB_APP, LOGIN_ORIGIN, VERIFICATION_URL } from '../../core/auth/config';
 import { AUTH_KEY, readAuthState } from '../../core/auth/session';
 
@@ -25,6 +27,11 @@ const token = $<HTMLInputElement>('token');
 const branch = $<HTMLInputElement>('branch');
 const timezone = $<HTMLInputElement>('timezone');
 const message = $('message');
+const developerMode = $<HTMLInputElement>('developer-mode');
+
+initThemeToggle($('theme'));
+void storage.get(DEVELOPER_MODE_KEY).then((on) => (developerMode.checked = on === true));
+developerMode.addEventListener('change', () => void storage.set(DEVELOPER_MODE_KEY, developerMode.checked));
 
 let saved: Settings | null = null;
 
@@ -39,7 +46,7 @@ async function renderStatus() {
   if (!saved && status.state !== 'syncing') status.state = 'not-configured';
   const view = describeStatus(status, Date.now());
 
-  $('status').className = `card ${view.tone}`;
+  $('status').className = `status ${view.tone}`;
   $('headline').textContent = view.headline;
   $('detail').textContent = view.detail ?? '';
   $('detail').hidden = !view.detail;
@@ -55,6 +62,9 @@ async function renderStatus() {
     a.textContent = 'View latest commit';
     commit.append(a);
   }
+  $('connected-repo').textContent = saved ? `${saved.owner}/${saved.repo}` : 'not connected';
+  // Open the section when it needs attention; never close it under the user.
+  if (!saved || view.tone === 'error') $<HTMLDetailsElement>('github-section').open = true;
   ($('sync') as HTMLButtonElement).disabled = !saved || status.state === 'syncing';
 }
 

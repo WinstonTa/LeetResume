@@ -8,16 +8,24 @@
   </head>
   <body>
     <main>
-      <h1>LeetResume</h1>
+      <header>
+        <img src="/icon/48.png" alt="" width="28" height="28" />
+        <h1>LeetResume</h1>
+        <button id="theme" class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+          <span class="knob"></span>
+        </button>
+      </header>
 
-      <section id="status" class="card info" aria-live="polite">
+      <section id="status" class="status info" aria-live="polite">
         <strong id="headline">Loading…</strong>
         <p id="detail"></p>
         <p id="commit" hidden></p>
         <button id="sync" type="button">Sync now</button>
       </section>
 
-      <details id="notes-section">
+      <details id="notes-section" class="panel">
         <summary>Notes for solved problems</summary>
         <div id="notes-list-view">
           <input id="notes-filter" type="search" placeholder="Filter by title or number" spellcheck="false" />
@@ -44,8 +52,9 @@
         </form>
       </details>
 
+      <details id="github-section" class="panel">
+        <summary>GitHub <span id="connected-repo" class="summary-note"></span></summary>
       <form id="settings" autocomplete="off">
-        <h2>GitHub</h2>
         <div id="signin" hidden>
           <div id="signed-out">
             <button id="sign-in" type="button">Sign in with GitHub</button>
@@ -96,6 +105,17 @@
         </div>
         <p id="message" role="status"></p>
       </form>
+      </details>
+
+      <footer>
+        <label class="toggle">
+          <span>
+            <strong>Developer mode</strong>
+            <span class="hint">Adds a “Copy LeetResume log” button to problem pages, for bug reports.</span>
+          </span>
+          <input id="developer-mode" type="checkbox" role="switch" />
+        </label>
+      </footer>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>
