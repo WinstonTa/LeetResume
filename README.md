@@ -171,3 +171,7 @@ verdict requests     accepted submission            notes, syncs            (Git
 - Chrome Web Store release
 - Sign in with GitHub instead of pasting a token
 - Importing past submissions, if users ask for it
+
+## License
+
+[MIT](LICENSE)
