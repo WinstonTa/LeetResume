@@ -67,7 +67,13 @@ pnpm test        # unit tests (Vitest)
 pnpm compile     # type-check
 pnpm fixtures    # regenerate fixtures/ (deterministic)
 pnpm dev         # WXT dev build with a launched browser
+pnpm build       # production build into .output/chrome-mv3 (what ships)
+pnpm build:debug # debug build into .output/chrome-mv3-dev, with a diagnostics button
 ```
+
+### Debug builds
+
+`pnpm build:debug` adds a floating **Copy LeetResume log** button to LeetCode problem pages. One click copies a report for bug reports: version, page, the extension's recent log lines, and a summary of the queued solves (slug, language, attempts, percentiles, timestamps). It never includes your code. The button exists only in the debug build; the production build contains none of it (checked by searching the built bundle).
 
 Layout:
 
