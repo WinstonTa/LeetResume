@@ -78,6 +78,10 @@ describe('parseRuntimeMessage', () => {
     expect(parseRuntimeMessage({ type: 'solve-captured', solve })).toEqual({ type: 'solve-captured', solve });
   });
 
+  it('accepts sync-now and ignores extra fields', () => {
+    expect(parseRuntimeMessage({ type: 'sync-now', solve: 'junk' })).toEqual({ type: 'sync-now' });
+  });
+
   it.each([null, {}, { type: 'other', solve }, { type: 'solve-captured' }, { type: 'solve-captured', solve: {} }])(
     'rejects %j',
     (data) => {

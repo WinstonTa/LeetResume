@@ -18,7 +18,10 @@ export interface SyncStatus {
   rejected: Array<{ submissionId: string; slug: string; reason: string }>;
 }
 
-export const initialStatus = (): SyncStatus => ({ state: 'idle', pending: 0, failures: 0, warnings: [], rejected: [] });
+/** chrome.storage.local key the background worker writes the status to and the popup reads. */
+export const STATUS_KEY = 'syncStatus';
+
+export const initialStatus =(): SyncStatus => ({ state: 'idle', pending: 0, failures: 0, warnings: [], rejected: [] });
 
 export interface RunnerDeps {
   queue: { list(): Promise<CapturedSolve[]>; removeMany(ids: string[]): Promise<void> };
