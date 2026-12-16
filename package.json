@@ -1,6 +1,6 @@
 {
   "name": "leetresume",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Syncs accepted LeetCode submissions, with your thought process, to GitHub.",
   "type": "module",
