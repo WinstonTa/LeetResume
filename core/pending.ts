@@ -44,6 +44,20 @@ export class PendingStore {
     });
   }
 
+  /** Removes several solves in one write, so a crash cannot leave half of a synced batch queued. */
+  removeMany(submissionIds: string[]): Promise<void> {
+    return this.serialize(async () => {
+      const all = await this.read();
+      let changed = false;
+      for (const id of submissionIds) {
+        if (!(id in all)) continue;
+        delete all[id];
+        changed = true;
+      }
+      if (changed) await this.storage.set(KEY, all);
+    });
+  }
+
   private async read(): Promise<Record<string, CapturedSolve>> {
     const raw = await this.storage.get(KEY);
     return typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? { ...(raw as Record<string, CapturedSolve>) } : {};
