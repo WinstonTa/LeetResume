@@ -212,3 +212,14 @@ describe('capture failures', () => {
     expect(q('.title').textContent).toBe('Solved: Two Sum');
   });
 });
+
+describe('a disconnected tab', () => {
+  it('asks for a reload without discarding what was typed', () => {
+    panel.setProblem('two-sum');
+    q<HTMLButtonElement>('.launcher').click();
+    type('#thought', 'use a map');
+    panel.showDisconnected();
+    expect(q('.sub').textContent).toContain('reload this tab');
+    expect(q<HTMLTextAreaElement>('#thought').value).toBe('use a map');
+  });
+});

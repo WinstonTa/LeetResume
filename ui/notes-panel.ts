@@ -28,6 +28,8 @@ export interface NotesPanel {
   showSolved(info: SolvedInfo): void;
   /** An accepted or unjudged submission could not be captured; say so instead of failing silently. */
   showNotSaved(): void;
+  /** The extension was reloaded or updated under this tab, so nothing here can be saved. */
+  showDisconnected(): void;
 }
 
 /** "1:23" for 83 s; never negative. */
@@ -246,6 +248,10 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
           updateCount();
         }
       });
+    },
+    showDisconnected() {
+      sub.className = 'sub warn';
+      sub.textContent = 'LeetResume was reloaded or updated. Copy anything you typed, then reload this tab.';
     },
     showNotSaved() {
       if (solved && !released) return; // never replace a form the author is filling in

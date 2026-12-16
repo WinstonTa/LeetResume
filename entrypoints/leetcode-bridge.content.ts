@@ -15,6 +15,7 @@ import { slugFromPath } from '../core/leetcode/matchers';
 import type { QuestionInfo } from '../core/leetcode/types';
 import { parsePageMessage, type BackgroundReply, type RuntimeMessage } from '../core/messages';
 import { DraftStore } from '../core/drafts';
+import { tabStorage } from '../core/tab-storage';
 import { mountDiagnosticsButton } from '../ui/diagnostics-button';
 import { mountNotesPanel, type NotesPanel } from '../ui/notes-panel';
 
@@ -73,10 +74,9 @@ export default defineContentScript({
     };
 
     // The notes panel mounts once the document exists (this script runs at document_start).
-    const drafts = new DraftStore({
-      get: async (key) => (await browser.storage.local.get(key))[key],
-      set: (key, value) => browser.storage.local.set({ [key]: value }),
-    });
+    // False once the extension has been reloaded or updated under this tab.
+    const connected = () => !!browser.runtime?.id;
+    const drafts = new DraftStore(tabStorage(() => (connected() ? browser.storage.local : undefined), () => panel?.showDisconnected()));
     const send = (message: RuntimeMessage) => browser.runtime.sendMessage(message) as Promise<BackgroundReply | undefined>;
     let panel: NotesPanel | null = null;
     let currentSlug: string | null = null;
@@ -163,14 +163,14 @@ export default defineContentScript({
       mountDiagnosticsButton(async () =>
         buildReport(
           {
-            version: browser.runtime.getManifest().version,
+            version: connected() ? browser.runtime.getManifest().version : 'disconnected (reload the tab)',
             mode: import.meta.env.MODE,
             path: location.pathname,
             now: Date.now(),
             userAgent: navigator.userAgent,
           },
           buffer,
-          (await browser.storage.local.get('pendingSolves'))['pendingSolves'],
+          connected() ? (await browser.storage.local.get('pendingSolves'))['pendingSolves'] : undefined,
         ),
       );
     }
