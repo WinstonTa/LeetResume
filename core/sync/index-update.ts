@@ -1,0 +1,104 @@
+import { isValidTimeZone, localDate } from '../contract/dates';
+import { solutionPath } from '../contract/paths';
+import type { ActivityEntry, LeetcodeIndex, Problem, Solution } from '../contract/types';
+import { validateIndex } from '../contract/validate';
+import type { CapturedSolve } from '../leetcode/types';
+
+/** Thrown when applying solves would produce an index that breaks the contract. */
+export class InvalidIndexError extends Error {
+  constructor(readonly errors: string[]) {
+    super(`index would be invalid: ${errors.join('; ')}`);
+    this.name = 'InvalidIndexError';
+  }
+}
+
+export function emptyIndex(timezone: string, nowMs: number): LeetcodeIndex {
+  return {
+    version: 1,
+    timezone: isValidTimeZone(timezone) ? timezone : 'UTC',
+    updatedAt: new Date(nowMs).toISOString(),
+    problems: {},
+    activity: [],
+  };
+}
+
+export interface ApplyResult {
+  index: LeetcodeIndex;
+  /** Solves whose code file must be written (a newer solve of the same language wins, so not always all). */
+  written: CapturedSolve[];
+  /** Submission ids already recorded in the index; applying them again changes nothing. */
+  duplicates: string[];
+}
+
+/**
+ * Pure: returns a new index with `solves` applied. Idempotent by submission id, and a
+ * re-solve appends to the activity log instead of rewriting history. Throws
+ * InvalidIndexError rather than ever returning an index that breaks the contract.
+ */
+export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs: number): ApplyResult {
+  const index: LeetcodeIndex = structuredClone(base);
+  const known = new Set(index.activity.map((a) => a.submissionId));
+  const written: CapturedSolve[] = [];
+  const duplicates: string[] = [];
+
+  for (const solve of [...solves].sort((a, b) => a.submittedAt - b.submittedAt)) {
+    if (known.has(solve.submissionId)) {
+      duplicates.push(solve.submissionId);
+      continue;
+    }
+    known.add(solve.submissionId);
+
+    const existing = index.problems[solve.slug];
+    const previous = existing?.solutions[solve.lang];
+    const problem: Problem = existing
+      ? { ...existing, frontendId: solve.frontendId, questionId: solve.questionId, title: solve.title, difficulty: solve.difficulty, tags: solve.tags }
+      : {
+          frontendId: solve.frontendId,
+          questionId: solve.questionId,
+          title: solve.title,
+          difficulty: solve.difficulty,
+          tags: solve.tags,
+          featured: false,
+          solutions: {},
+        };
+
+    // An older submission arriving late must not replace a newer solution file.
+    if (!previous || solve.submittedAt >= previous.submittedAt) {
+      problem.solutions[solve.lang] = toSolution(solve);
+      written.push(solve);
+    }
+    index.problems[solve.slug] = problem;
+
+    const entry: ActivityEntry = {
+      slug: solve.slug,
+      date: localDate(solve.submittedAt, index.timezone),
+      at: solve.submittedAt,
+      lang: solve.lang,
+      submissionId: solve.submissionId,
+      attempts: solve.attempts,
+      ...(solve.failedStatuses.length ? { failedStatuses: solve.failedStatuses } : {}),
+      ...(solve.elapsedSec !== undefined ? { elapsedSec: solve.elapsedSec } : {}),
+    };
+    index.activity.push(entry);
+  }
+
+  index.activity.sort((a, b) => a.at - b.at); // stable, so equal timestamps keep arrival order
+  index.updatedAt = new Date(nowMs).toISOString();
+
+  const check = validateIndex(index);
+  if (!check.ok) throw new InvalidIndexError(check.errors);
+  return { index, written, duplicates };
+}
+
+function toSolution(solve: CapturedSolve): Solution {
+  return {
+    path: solutionPath(solve.frontendId, solve.slug, solve.lang),
+    submittedAt: solve.submittedAt,
+    submissionId: solve.submissionId,
+    ...(solve.runtime !== undefined ? { runtime: solve.runtime } : {}),
+    ...(solve.memory !== undefined ? { memory: solve.memory } : {}),
+    ...(solve.runtimePercentile !== undefined ? { runtimePercentile: solve.runtimePercentile } : {}),
+    ...(solve.memoryPercentile !== undefined ? { memoryPercentile: solve.memoryPercentile } : {}),
+    ...(solve.percentilesAt !== undefined ? { percentilesAt: solve.percentilesAt } : {}),
+  };
+}
