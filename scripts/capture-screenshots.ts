@@ -183,8 +183,10 @@ try {
   const id = new URL(worker.url).host;
   const popupUrl = `chrome-extension://${id}/popup.html`;
 
-  async function popupShot(prepare: string): Promise<Buffer> {
-    const page = await openPage(popupUrl, 380, 800);
+  async function popupShot(theme: 'light' | 'dark', prepare: string): Promise<Buffer> {
+    const page = await openPage(popupUrl, 360, 800);
+    await evaluate(page, `localStorage.setItem('leetresume-theme', '${theme}'); location.reload()`);
+    await sleep(1500);
     await evaluate(page, prepare);
     await sleep(1500);
     const height = await evaluate(page, 'Math.ceil(document.body.getBoundingClientRect().height)');
@@ -193,7 +195,7 @@ try {
   }
 
   // First run, nothing configured.
-  await frame('3-setup.png', await popupShot('0'), 'Your repository, your data', 'Sign in with GitHub and choose one repository. There is no LeetResume server.');
+  await frame('3-setup.png', await popupShot('light', '0'), 'Your repository, your data', 'Sign in with GitHub and choose one repository. There is no LeetResume server.');
 
   // The notes panel after an accepted submission.
   const problem = await openPage('https://leetcode.com/problems/two-sum/', 1280, 800);
@@ -219,7 +221,7 @@ try {
   }))`);
   await frame(
     '2-popup.png',
-    await popupShot(`{ const s = document.getElementById('notes-section'); s.open = true; document.getElementById('settings').hidden = true; }`),
+    await popupShot('dark', `{ document.getElementById('notes-section').open = true; }`),
     'Edit your notes any time',
     'Every solved problem stays editable from the toolbar. Each change lands as its own commit.',
   );
