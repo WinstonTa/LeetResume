@@ -63,7 +63,7 @@ describe('summarizeQueue', () => {
   it('describes a solve without ever including its code', () => {
     const lines = summarizeQueue({ '2217703741': solve });
     expect(lines).toHaveLength(1);
-    expect(lines[0]).toContain('two-sum | python3 | submission 2217703741 | attempts 2 | failed: Wrong Answer');
+    expect(lines[0]).toContain('two-sum | python3 | submission 2217703741 | attempts 2 | elapsed 59s | failed: Wrong Answer');
     expect(lines[0]).toContain('elapsed 59s');
     expect(lines[0]).toContain('runtime 69.1%');
     expect(lines[0]).toContain('percentiles at 2026-12-15T14:00:43.000Z'); // 1797343243
