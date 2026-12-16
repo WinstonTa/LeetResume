@@ -12,6 +12,7 @@
     "compile": "tsc --noEmit",
     "validator:build": "tsx scripts/build-validator.ts",
     "fixtures": "tsx scripts/generate-fixtures.ts",
+    "icons": "tsx scripts/generate-icons.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "wxt prepare"
