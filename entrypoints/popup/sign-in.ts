@@ -62,7 +62,7 @@ export function initSignIn(deps: SignInDeps, doc: Document = document): { render
   $<HTMLAnchorElement>('install-link').href = deps.installUrl;
   $('sign-in').addEventListener('click', async () => {
     // The permission request has to come first, while this still counts as a click.
-    if (!(await deps.requestPermission())) return say('LeetResume needs that permission to sign in with GitHub.', true);
+    if (!(await deps.requestPermission().catch(() => false))) return say('LeetResume needs that permission to sign in with GitHub.', true);
     say('Asking GitHub for a code…');
     const reply = await deps.send({ type: 'sign-in' });
     if (!reply.ok) return say(reply.error, true);

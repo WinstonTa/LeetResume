@@ -65,6 +65,17 @@ describe('sign-in controls', () => {
     expect(el('signin-message').textContent).toContain('permission');
   });
 
+  it('says so when the permission prompt cannot be shown', async () => {
+    deps.requestPermission = async () => {
+      throw new Error('This function must be called during a user gesture');
+    };
+    await initSignIn(deps).render();
+    el('sign-in').click();
+    await flush();
+    expect(el('signin-message').textContent).toContain('permission');
+    expect(sent).toEqual([]);
+  });
+
   it('fills in the only repository once signed in', async () => {
     state = { tokens: { accessToken: 'fake' } };
     repos = ['me/leetcode'];
