@@ -13,6 +13,7 @@
     "validator:build": "tsx scripts/build-validator.ts",
     "fixtures": "tsx scripts/generate-fixtures.ts",
     "icons": "tsx scripts/generate-icons.ts",
+    "screenshots": "tsx scripts/capture-screenshots.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "wxt prepare"
