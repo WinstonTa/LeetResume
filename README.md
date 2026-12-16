@@ -1,42 +1,41 @@
+<div align="center">
+
+<img src="public/icon/128.png" alt="" width="96" height="96">
+
 # LeetResume
 
-[![CI](https://github.com/WinstonTa/LeetResume/actions/workflows/ci.yml/badge.svg)](https://github.com/WinstonTa/LeetResume/actions/workflows/ci.yml)
+**Your LeetCode solutions, and the thinking behind them, committed to your own GitHub.**
 
-A Chrome extension that saves your accepted LeetCode solutions, **and the reasoning behind
-them**, to a GitHub repository you own. When a submission is accepted, a small panel asks how
-you got there; your code and your notes then land in one commit. There is no server: the data
-goes from your browser to your repository.
+[![CI](https://github.com/WinstonTa/LeetResume/actions/workflows/ci.yml/badge.svg)](https://github.com/WinstonTa/LeetResume/actions/workflows/ci.yml)
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+[Install](#install) · [Set up](#set-up) · [Use](#use) · [Your data](#your-data) · [How it works](#how-it-works) · [Contributing](CONTRIBUTING.md)
+
+</div>
+
+When a submission is accepted, a small panel asks how you got there. Your code and your notes
+then land in one commit in a repository you own. There is no LeetResume server: the data goes
+from your browser to GitHub.
 
 ![The notes panel after an accepted submission, on a placeholder page](docs/store-assets/1-notes-panel.png)
 
-## Why I built this
+## Features
 
-I originally just wanted a way to track all my LeetCode submissions in an organized, traceable
-manner that I could easily find later. I've come to love GitHub because of its robust version
-control system, which I've come to appreciate the more I mature as a software developer.
+- **One commit per solve**, with a README table and a machine-readable index.
+- **A scratchpad on every problem page**, so you can think out loud while solving.
+- **Notes you can edit later**: pattern, time and space complexity, takeaway.
+- **Sign in with GitHub**, limited to the repositories you choose.
+- **Nothing gets lost.** Solves wait on your device while you are offline and retry.
+- **Light and dark themes**, and an opt-in Developer mode for bug reports.
 
-This project also speaks to me personally because it is a tool that I genuinely want to use
-myself, not something I made as a generic product in some kind of hackathon that I would forget
-about. I have a genuine incentive to keep developing it, as I and many friends I know continue
-on the difficult job hunt that is characteristic of the tech industry, and LeetCode happens to
-be one of the biggest qualifiers for those applying to Big Tech internships and full-time roles.
-
-**To recruiters:** I built this as a product that I could proudly publish to the world, using my
-experience with AI-assisted agentic development to iterate rapidly and solve a problem that I
-actually had in my day-to-day life. I hope publishing it on the Chrome Web Store will help
-others solve the same problem. It is one of my first experimental forays into developing
-software not just for myself, but for others who share my use cases.
-
-LeetCode keeps your solutions but not your reasoning, and a repository of bare solution files
-shows that a problem was solved, not how the person thinks. So LeetResume captures the thinking
-while it is fresh and keeps it next to the code, where a companion site,
-[LeetWinston](https://github.com/WinstonTa/LeetWinston), can present it as a portfolio.
-
-Some decisions behind it:
-
-- **Your repository is the database.** No accounts, no hosting, nothing to trust but GitHub.
-- **Record facts, derive the rest.** Totals and streaks are computed by readers, so they never go stale.
-- **Never lose a solve.** It is written to a durable queue before anything else happens.
+<table>
+<tr>
+<td width="50%"><img src="docs/store-assets/3-setup.png" alt="Setting up, in the light theme"></td>
+<td width="50%"><img src="docs/store-assets/2-popup.png" alt="Editing notes, in the dark theme, with sample data"></td>
+</tr>
+</table>
 
 ## Install
 
@@ -62,7 +61,7 @@ pnpm build
 Then open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and
 select the `.output/chrome-mv3` folder. Reload any LeetCode tab you already had open.
 
-## First-time setup
+## Set up
 
 [Create a repository](https://github.com/new) for your solutions. An empty one is fine.
 Public means anyone can read your solutions and notes. Then click the LeetResume toolbar icon.
@@ -80,9 +79,7 @@ Public means anyone can read your solutions and notes. Then click the LeetResume
    **Only select repositories** set to your repository, and **Contents: Read and write**.
 2. Enter `owner/repo` and the token, press **Test connection**, then **Save**.
 
-![The popup before GitHub is connected](docs/store-assets/3-setup.png)
-
-## Day to day
+## Use
 
 - **While solving**, open **Notes** at the bottom right of a problem page and think out loud.
   The scratchpad saves as you type.
@@ -92,11 +89,9 @@ Public means anyone can read your solutions and notes. Then click the LeetResume
   seconds. Typing extends the wait, up to 15 minutes after the submission.
 - **Edit later** from the popup, under **Notes for solved problems**.
 
-![Editing notes from the popup, with sample data](docs/store-assets/2-popup.png)
-
 Only solutions accepted after you install are saved; there is no import of past submissions.
 
-## What gets written to your repository
+## Your data
 
 ```
 README.md                          a table of everything solved, between markers
@@ -133,7 +128,7 @@ The full format is defined by [`schema/leetcode-index.schema.json`](schema/leetc
 know. The schema also rejects unknown fields, so readers need the matching schema when a field
 is added.
 
-## Privacy
+### Privacy
 
 No server, no analytics. Your GitHub tokens are stored unencrypted in the extension's local
 storage and sent only to GitHub, so give access to just the one repository. Details:
@@ -169,10 +164,10 @@ pnpm compile
 pnpm build
 ```
 
-`pnpm build:debug` adds a **Copy LeetResume log** button to problem pages for bug reports; it
-never includes your code. See [CONTRIBUTING.md](CONTRIBUTING.md).
+To collect a log for a bug report, switch on **Developer mode** in the popup; it never
+includes your code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Architecture
+## How it works
 
 ```
 page script          content script                 background worker        GitHub
@@ -183,6 +178,35 @@ verdict requests     accepted submission            notes, syncs            (Git
 - **The page is not trusted.** Its messages only trigger a lookup; what is stored comes from LeetCode's own API.
 - **Safe to repeat.** Solves are applied by submission id, so retries never duplicate.
 - **Testable.** Capture and sync logic in [`core/`](core) has no browser dependencies and runs against a fake GitHub.
+
+## Why I built this
+
+I originally just wanted a way to track all my LeetCode submissions in an organized, traceable
+manner that I could easily find later. I've come to love GitHub because of its robust version
+control system, which I've come to appreciate the more I mature as a software developer.
+
+This project also speaks to me personally because it is a tool that I genuinely want to use
+myself, not something I made as a generic product in some kind of hackathon that I would forget
+about. I have a genuine incentive to keep developing it, as I and many friends I know continue
+on the difficult job hunt that is characteristic of the tech industry, and LeetCode happens to
+be one of the biggest qualifiers for those applying to Big Tech internships and full-time roles.
+
+**To recruiters:** I built this as a product that I could proudly publish to the world, using my
+experience with AI-assisted agentic development to iterate rapidly and solve a problem that I
+actually had in my day-to-day life. I hope publishing it on the Chrome Web Store will help
+others solve the same problem. It is one of my first experimental forays into developing
+software not just for myself, but for others who share my use cases.
+
+LeetCode keeps your solutions but not your reasoning, and a repository of bare solution files
+shows that a problem was solved, not how the person thinks. So LeetResume captures the thinking
+while it is fresh and keeps it next to the code, where a companion site,
+[LeetWinston](https://github.com/WinstonTa/LeetWinston), can present it as a portfolio.
+
+Some decisions behind it:
+
+- **Your repository is the database.** No accounts, no hosting, nothing to trust but GitHub.
+- **Record facts, derive the rest.** Totals and streaks are computed by readers, so they never go stale.
+- **Never lose a solve.** It is written to a durable queue before anything else happens.
 
 ## Roadmap
 

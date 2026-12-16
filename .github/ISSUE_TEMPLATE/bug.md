@@ -10,4 +10,5 @@ labels: bug
 
 **Extension version, browser and LeetCode language**
 
-**Log** (from a `pnpm build:debug` build, "Copy LeetResume log"). Never paste your access token.
+**Log.** In the popup, switch on **Developer mode**, reload the problem page, repeat the problem and press
+"Copy LeetResume log". Never paste your access token.

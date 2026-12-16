@@ -4,7 +4,7 @@ title: LeetResume privacy policy
 
 # LeetResume privacy policy
 
-_Last updated: 15 December 2026_
+_Last updated: 16 December 2026_
 
 LeetResume is a browser extension that saves your accepted LeetCode solutions, and your
 notes about them, to a GitHub repository that you choose. It has **no server of its own**.
@@ -35,7 +35,8 @@ In the extension's local storage (`chrome.storage.local`), which is not synced b
 - solutions waiting to be uploaded, with their notes;
 - note edits waiting to be uploaded;
 - scratchpad drafts (the 50 most recent problems);
-- the status of the last upload.
+- the status of the last upload;
+- your appearance and Developer mode choices.
 
 Tokens are stored **unencrypted**. Anyone who can read your browser profile can read them.
 
@@ -45,6 +46,13 @@ Tokens are stored **unencrypted**. Anyone who can read your browser profile can 
   **Contents: Read and write**.
 
 Revoke either on GitHub if you lose the device.
+
+## Developer mode
+
+Off unless you switch it on in the popup. It adds a button that copies a troubleshooting log
+to your clipboard: extension and browser version, the problem page's path, submission ids,
+verdicts, attempts, timings and error messages. It leaves out your code and tokens. Nothing
+is sent anywhere; you decide whether to paste it into a bug report.
 
 ## Where data goes
 

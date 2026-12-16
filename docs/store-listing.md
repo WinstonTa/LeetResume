@@ -25,6 +25,7 @@ Copy these into the developer dashboard. Check the two URLs exist before submitt
 > - A scratchpad on each problem page, so you can think out loud while solving
 > - Edit notes for any solved problem later, from the toolbar
 > - Solves wait safely on your device if you are offline or not set up yet
+> - Light and dark themes, and an opt-in troubleshooting log for bug reports
 > - No LeetResume server, no analytics: data goes from your browser to your repository
 >
 > You need a GitHub account and a repository. Sign in with GitHub and choose that repository,

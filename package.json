@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "wxt",
     "build": "wxt build",
-    "build:debug": "wxt build --mode development",
     "zip": "wxt zip",
     "compile": "tsc --noEmit",
     "validator:build": "tsx scripts/build-validator.ts",

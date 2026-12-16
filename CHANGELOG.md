@@ -10,3 +10,5 @@ First public release.
 - Sign in with GitHub (GitHub App, device flow), or paste a fine-grained token.
 - Edit notes for solved problems from the toolbar popup.
 - Offline and failed uploads stay queued and retry.
+- Light and dark popup themes.
+- Developer mode: a "Copy LeetResume log" button on problem pages, for bug reports.

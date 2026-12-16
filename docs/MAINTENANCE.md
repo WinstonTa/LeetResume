@@ -1,7 +1,7 @@
 # When LeetCode changes
 
 The extension depends on undocumented behaviour of leetcode.com. Start here when solves stop
-being captured. Run `pnpm build:debug`, load `.output/chrome-mv3-dev`, reproduce, and press
+being captured. Run `pnpm build`, load `.output/chrome-mv3`, switch on **Developer mode** in the popup, reproduce, and press
 **Copy LeetResume log**: the log shows which step failed.
 
 | Assumption | Where | Symptom if it breaks |
