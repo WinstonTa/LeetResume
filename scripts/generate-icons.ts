@@ -1,5 +1,5 @@
-// Draws the extension icons (public/icon/*.png) without any image dependency:
-// a check mark over two lines of notes on a dark rounded square.
+// Draws the extension icons (public/icon/*.png) without any image dependency: a
+// resume page (folded corner, name line) whose body is a code tag, `</>`.
 // Run with `pnpm icons`.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { crc32, deflateSync } from 'node:zlib';
@@ -7,9 +7,11 @@ import { crc32, deflateSync } from 'node:zlib';
 type Rgb = [number, number, number];
 type Point = [number, number];
 
-const BACKGROUND: Rgb = [13, 17, 23];
-const CHECK: Rgb = [63, 185, 80];
-const LINE: Rgb = [230, 237, 243];
+const BACKGROUND: Rgb = [46, 63, 181];
+const PAGE: Rgb = [255, 255, 255];
+const FOLD: Rgb = [170, 182, 240];
+const INK: Rgb = [22, 33, 58];
+const AMBER: Rgb = [242, 153, 34];
 
 /** Distance from a point to a segment, for strokes with round caps. */
 function segment([px, py]: Point, [ax, ay]: Point, [bx, by]: Point): number {
@@ -19,15 +21,36 @@ function segment([px, py]: Point, [ax, ay]: Point, [bx, by]: Point): number {
   return Math.hypot(px - ax - t * dx, py - ay - t * dy);
 }
 
-/** Colour of the artwork at a point in the unit square, or null where transparent. */
-function paint(p: Point): Rgb | null {
-  const radius = 0.22;
-  const cx = Math.max(Math.abs(p[0] - 0.5) - (0.5 - radius), 0);
-  const cy = Math.max(Math.abs(p[1] - 0.5) - (0.5 - radius), 0);
-  if (Math.hypot(cx, cy) > radius) return null;
-  if (segment(p, [0.24, 0.34], [0.42, 0.52]) < 0.065 || segment(p, [0.42, 0.52], [0.76, 0.2]) < 0.065) return CHECK;
-  if (segment(p, [0.24, 0.69], [0.76, 0.69]) < 0.045 || segment(p, [0.24, 0.83], [0.58, 0.83]) < 0.045) return LINE;
-  return BACKGROUND;
+/** Whether a point is inside the unit square's rounded corners of radius `r`. */
+function rounded([x, y]: Point, r: number): boolean {
+  return Math.hypot(Math.max(Math.abs(x - 0.5) - (0.5 - r), 0), Math.max(Math.abs(y - 0.5) - (0.5 - r), 0)) <= r;
+}
+
+/**
+ * Colour of the artwork at a point in the unit square, or null where transparent.
+ * Small sizes drop the name line and thicken the tag so it stays readable.
+ */
+function paint(p: Point, small: boolean): Rgb | null {
+  if (!rounded(p, 0.22)) return null;
+  const [x, y] = p;
+  const [left, right, top, bottom, fold] = small ? [0.14, 0.86, 0.08, 0.92, 0.22] : [0.19, 0.81, 0.11, 0.89, 0.19];
+  if (x < left || x > right || y < top || y > bottom) return BACKGROUND;
+  const corner = x - (right - fold) - (y - top); // > 0 above the fold's diagonal
+  if (corner > 0) return BACKGROUND;
+  if (x > right - fold && y < top + fold) return FOLD;
+
+  const stroke = small ? 0.052 : 0.036;
+  const mid = small ? 0.57 : 0.63;
+  const reach = small ? 0.15 : 0.13;
+  if (segment(p, [0.36, mid - reach], [0.25, mid]) < stroke || segment(p, [0.25, mid], [0.36, mid + reach]) < stroke) return INK;
+  if (segment(p, [0.64, mid - reach], [0.75, mid]) < stroke || segment(p, [0.75, mid], [0.64, mid + reach]) < stroke) return INK;
+  if (segment(p, [0.545, mid - reach - 0.02], [0.455, mid + reach + 0.02]) < stroke) return AMBER;
+  if (!small) {
+    // A portrait dot and two lines: the top of a resume.
+    if (Math.hypot(x - 0.31, y - 0.27) < 0.07) return BACKGROUND;
+    if (segment(p, [0.45, 0.235], [0.57, 0.235]) < 0.025 || segment(p, [0.45, 0.33], [0.68, 0.33]) < 0.018) return INK;
+  }
+  return PAGE;
 }
 
 function render(size: number, padding: number): Buffer {
@@ -42,7 +65,7 @@ function render(size: number, padding: number): Buffer {
         for (let sx = 0; sx < samples; sx++) {
           const u = (x + (sx + 0.5) / samples - padding) / art;
           const v = (y + (sy + 0.5) / samples - padding) / art;
-          const colour = u >= 0 && u <= 1 && v >= 0 && v <= 1 ? paint([u, v]) : null;
+          const colour = u >= 0 && u <= 1 && v >= 0 && v <= 1 ? paint([u, v], size <= 32) : null;
           if (!colour) continue;
           covered++;
           colour.forEach((c, i) => (sum[i]! += c));
