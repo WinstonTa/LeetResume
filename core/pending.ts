@@ -13,6 +13,9 @@ const KEY = 'pendingSolves';
 /** How long a fresh solve waits for the author's notes before it is synced without them. */
 export const NOTES_GRACE_MS = 90_000;
 
+/** However long the author keeps typing, a solve is never held longer than this after it was submitted. */
+export const NOTES_MAX_HOLD_MS = 15 * 60_000;
+
 /** A queued solve; `releaseAt` (ms) is set while it is held for the notes panel, absent once ready. */
 type Stored = CapturedSolve & { releaseAt?: number };
 
@@ -82,6 +85,26 @@ export class PendingStore {
       all[submissionId] = { ...rest, ...(next ? { notes: next } : {}) };
       await this.storage.set(KEY, all);
       return true;
+    });
+  }
+
+  /**
+   * Pushes a held solve's release back to `nowMs + NOTES_GRACE_MS` while the author types,
+   * capped at NOTES_MAX_HOLD_MS after submission. Resolves the new release time, or null
+   * if the solve is not held (already released or synced).
+   */
+  extend(submissionId: string, nowMs: number): Promise<number | null> {
+    return this.serialize(async () => {
+      const all = await this.read();
+      const entry = all[submissionId];
+      if (!entry || entry.releaseAt === undefined || entry.releaseAt <= nowMs) return null;
+      const releaseAt = Math.min(nowMs + NOTES_GRACE_MS, entry.submittedAt * 1000 + NOTES_MAX_HOLD_MS);
+      if (releaseAt > entry.releaseAt) {
+        all[submissionId] = { ...entry, releaseAt };
+        await this.storage.set(KEY, all);
+        return releaseAt;
+      }
+      return entry.releaseAt;
     });
   }
 

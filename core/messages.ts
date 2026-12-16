@@ -15,6 +15,8 @@ export type RuntimeMessage =
   | { type: 'solve-captured'; solve: CapturedSolve }
   /** The notes panel finished: `notes` absent means the author skipped or dismissed it. */
   | { type: 'notes-submit'; submissionId: string; notes?: Notes }
+  /** The author is still writing: push the sync back (bounded by the store). */
+  | { type: 'notes-hold'; submissionId: string }
   | { type: 'sync-now' };
 
 /** The background worker's answer to a runtime message. `added` is set for solve-captured. */
@@ -100,6 +102,11 @@ export function parseCapturedSolve(data: unknown): CapturedSolve | null {
 export function parseRuntimeMessage(data: unknown): RuntimeMessage | null {
   if (!isRecord(data)) return null;
   if (data.type === 'sync-now') return { type: 'sync-now' };
+  if (data.type === 'notes-hold') {
+    return typeof data.submissionId === 'string' && ID_RE.test(data.submissionId)
+      ? { type: 'notes-hold', submissionId: data.submissionId }
+      : null;
+  }
   if (data.type === 'notes-submit') {
     if (typeof data.submissionId !== 'string' || !ID_RE.test(data.submissionId)) return null;
     const notes = sanitizeNotes(data.notes);

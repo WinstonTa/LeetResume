@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CapturedSolve } from '../core/leetcode/types';
-import { PendingStore, type KeyValueStorage } from '../core/pending';
+import { NOTES_GRACE_MS, NOTES_MAX_HOLD_MS, PendingStore, type KeyValueStorage } from '../core/pending';
 
 const make = (submissionId: string, submittedAt: number): CapturedSolve => ({
   submissionId,
@@ -144,6 +144,43 @@ describe('PendingStore', () => {
       const store = new PendingStore(slowStorage().storage);
       expect(await store.release('404', { pattern: 'x' })).toBe(false);
       expect(await store.list()).toEqual([]);
+    });
+  });
+
+  describe('extending a hold', () => {
+    const SUBMITTED = 1_000; // seconds
+
+    it('pushes the release to a full grace window from now', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      await store.add(make('1', SUBMITTED), SUBMITTED * 1000 + NOTES_GRACE_MS);
+      const now = SUBMITTED * 1000 + 60_000;
+      expect(await store.extend('1', now)).toBe(now + NOTES_GRACE_MS);
+      expect(await store.listReady(now + NOTES_GRACE_MS - 1)).toEqual([]);
+    });
+
+    it('never moves a release earlier', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      await store.add(make('1', SUBMITTED), SUBMITTED * 1000 + NOTES_GRACE_MS);
+      const now = SUBMITTED * 1000 + 10;
+      await store.extend('1', now);
+      expect(await store.extend('1', now - 5)).toBe(now + NOTES_GRACE_MS);
+    });
+
+    it('stops extending at the maximum hold after submission', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      await store.add(make('1', SUBMITTED), SUBMITTED * 1000 + NOTES_GRACE_MS);
+      const late = SUBMITTED * 1000 + NOTES_MAX_HOLD_MS - 1_000;
+      await store.add(make('2', SUBMITTED), late + 500);
+      expect(await store.extend('2', late)).toBe(SUBMITTED * 1000 + NOTES_MAX_HOLD_MS);
+    });
+
+    it('returns null for a solve that is not held, expired, or unknown', async () => {
+      const store = new PendingStore(slowStorage().storage);
+      await store.add(make('1', SUBMITTED));
+      await store.add(make('2', SUBMITTED), 5_000);
+      expect(await store.extend('1', 10)).toBeNull();
+      expect(await store.extend('2', 5_000)).toBeNull();
+      expect(await store.extend('404', 10)).toBeNull();
     });
   });
 });

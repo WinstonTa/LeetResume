@@ -65,6 +65,17 @@ export default defineBackground(() => {
       return;
     }
 
+    if (message.type === 'notes-hold') {
+      store
+        .extend(message.submissionId, Date.now())
+        .then(async (releaseAt) => {
+          sendResponse({ ok: true, found: releaseAt !== null, ...(releaseAt !== null ? { releaseAt } : {}) } satisfies BackgroundReply);
+          await scheduleRelease();
+        })
+        .catch((error: unknown) => sendResponse({ ok: false, error: String(error) } satisfies BackgroundReply));
+      return true;
+    }
+
     if (message.type === 'notes-submit') {
       store
         .release(message.submissionId, message.notes)

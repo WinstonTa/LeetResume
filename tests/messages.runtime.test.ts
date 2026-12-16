@@ -109,6 +109,11 @@ describe('notes in messages', () => {
     expect(parseRuntimeMessage({ type: 'notes-submit', submissionId: '12' })).toEqual({ type: 'notes-submit', submissionId: '12' });
   });
 
+  it('parses notes-hold and rejects a bad id', () => {
+    expect(parseRuntimeMessage({ type: 'notes-hold', submissionId: '12' })).toEqual({ type: 'notes-hold', submissionId: '12' });
+    expect(parseRuntimeMessage({ type: 'notes-hold', submissionId: '../x' })).toBeNull();
+  });
+
   it('rejects notes-submit with a bad id', () => {
     expect(parseRuntimeMessage({ type: 'notes-submit', submissionId: 'abc' })).toBeNull();
     expect(parseRuntimeMessage({ type: 'notes-submit' })).toBeNull();

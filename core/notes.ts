@@ -78,3 +78,11 @@ export function mergeNotes(existing: Notes | undefined, incoming: Notes, nowMs: 
   const { updatedAt: _ignored, ...rest } = existing ?? {};
   return { ...rest, ...incoming, updatedAt: new Date(nowMs).toISOString() };
 }
+
+/** Suggestions for the pattern field; free text is still allowed, but a shared vocabulary makes filters group well. */
+export const PATTERN_SUGGESTIONS = [
+  'Two pointers', 'Sliding window', 'Hash map', 'Binary search', 'Prefix sum', 'Intervals', 'Linked list',
+  'Stack', 'Monotonic stack', 'Heap / priority queue', 'Tree traversal', 'BFS', 'DFS', 'Graph',
+  'Union-find', 'Topological sort', 'Trie', 'Backtracking', 'Dynamic programming', 'Greedy',
+  'Divide and conquer', 'Bit manipulation', 'Math', 'Simulation',
+] as const;
