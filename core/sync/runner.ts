@@ -34,6 +34,8 @@ export interface RunnerDeps {
   /** Edits to notes of problems already in the repository. Optional so a runner can be built without them. */
   edits?: { list(): Promise<NoteEdit[]>; removeApplied(applied: NoteEdit[]): Promise<void> };
   loadSettings(): Promise<Settings | null>;
+  /** Fills in a current token for a signed-in user. Called only when there is work to send. */
+  authorize?(settings: Settings): Promise<Settings>;
   loadStatus(): Promise<SyncStatus>;
   saveStatus(status: SyncStatus): Promise<void>;
   /** Milliseconds since the epoch. */
@@ -92,10 +94,11 @@ export class SyncRunner {
     if (total === 0) return this.save({ ...prev, state: prev.lastSyncAt ? 'ok' : 'idle', pending: 0, error: undefined, rejected: [] });
 
     await this.save({ ...prev, state: 'syncing', pending: total, error: undefined });
-    const client = new GitHubClient(settings.token, settings.owner, settings.repo, deps.fetch);
     const config = { branch: settings.branch, timezone: settings.timezone };
 
     try {
+      const { token } = deps.authorize ? await deps.authorize(settings) : settings;
+      const client = new GitHubClient(token, settings.owner, settings.repo, deps.fetch);
       const outcome = queued.length
         ? await this.syncBatch(client, config, queued)
         : { synced: [], warnings: [] as string[], rejected: [] as SyncStatus['rejected'], commit: undefined as string | undefined, committed: false };

@@ -130,3 +130,16 @@ describe('notes in messages', () => {
     expect(parseRuntimeMessage({ type: 'notes-submit' })).toBeNull();
   });
 });
+
+describe('sign-in messages', () => {
+  it.each(['sign-in', 'sign-out', 'list-repos'])('accepts %s and drops anything extra', (type) => {
+    expect(parseRuntimeMessage({ type, token: 'x' })).toEqual({ type });
+  });
+
+  it('accepts a connection test only with all of its fields', () => {
+    const message = { type: 'test-connection', repo: 'me/leetcode', branch: '', timezone: 'UTC' };
+    expect(parseRuntimeMessage(message)).toEqual(message);
+    expect(parseRuntimeMessage({ type: 'test-connection', repo: 'me/leetcode' })).toBeNull();
+    expect(parseRuntimeMessage({ ...message, repo: 'x'.repeat(201) })).toBeNull();
+  });
+});

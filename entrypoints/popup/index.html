@@ -46,17 +46,45 @@
 
       <form id="settings" autocomplete="off">
         <h2>GitHub</h2>
+        <div id="signin" hidden>
+          <div id="signed-out">
+            <button id="sign-in" type="button">Sign in with GitHub</button>
+          </div>
+          <div id="code-view" hidden>
+            <p>Enter this code on GitHub:</p>
+            <p id="user-code"></p>
+            <div class="row">
+              <button id="copy-code" type="button">Copy code</button>
+              <button id="open-github" type="button">Open GitHub</button>
+              <button id="cancel-sign-in" type="button">Cancel</button>
+            </div>
+            <p class="hint">Only enter a code shown here, never one that someone sends you.</p>
+          </div>
+          <div id="signed-in" hidden>
+            <p>Signed in with GitHub.</p>
+            <p class="hint"><a id="install-link" target="_blank" rel="noreferrer">Choose which repositories LeetResume can use</a></p>
+            <div class="row">
+              <button id="refresh-repos" type="button">Refresh list</button>
+              <button id="sign-out" type="button">Sign out</button>
+            </div>
+          </div>
+          <p id="signin-message" role="status"></p>
+        </div>
         <label>Repository
-          <input id="repo" placeholder="your-name/leetcode" spellcheck="false" required />
+          <input id="repo" list="repos" placeholder="your-name/leetcode" spellcheck="false" required />
         </label>
-        <label>Access token
-          <input id="token" type="password" placeholder="github_pat_…" spellcheck="false" />
-        </label>
-        <p class="hint">
-          Use a
-          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">fine-grained token</a>
-          limited to that one repository, with <em>Contents: Read and write</em>. It is stored only on this device.
-        </p>
+        <datalist id="repos"></datalist>
+        <details id="token-section" open>
+          <summary hidden>Use an access token instead</summary>
+          <label>Access token
+            <input id="token" type="password" placeholder="github_pat_…" spellcheck="false" />
+          </label>
+          <p class="hint">
+            Use a
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">fine-grained token</a>
+            limited to that one repository, with <em>Contents: Read and write</em>. It is stored only on this device.
+          </p>
+        </details>
         <details>
           <summary>Optional</summary>
           <label>Branch <input id="branch" placeholder="default branch" spellcheck="false" /></label>

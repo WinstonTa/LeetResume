@@ -1,3 +1,4 @@
+import { SignInRequiredError } from '../core/auth/session';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { NoteEditStore } from '../core/note-edits';
 import { PendingStore, type KeyValueStorage } from '../core/pending';
@@ -335,5 +336,54 @@ describe('testConnection', () => {
     const r = await testConnection({ ...SETTINGS(), token: empty.token }, empty.fetch);
     expect(r.ok).toBe(true);
     expect(r.message).toContain('empty');
+  });
+});
+
+describe('signing in with GitHub', () => {
+  const input = { token: 'ignored', repo: 'me/leetcode', auth: 'app' as const };
+
+  it('saves settings without a token and loads them back', async () => {
+    const parsed = parseSettings(input, 'UTC');
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.settings.token).toBe('');
+    const store = new SettingsStore(new MemoryStorage());
+    await store.save(parsed.settings);
+    expect(await store.load()).toEqual(parsed.settings);
+  });
+
+  async function runWith(authorize: (s: Settings) => Promise<Settings>) {
+    let status = initialStatus();
+    const solve = makeSolve();
+    const removed: string[] = [];
+    const runner = new SyncRunner({
+      queue: {
+        list: async () => [solve],
+        listReady: async () => [solve],
+        removeMany: async (ids) => void removed.push(...ids),
+      },
+      loadSettings: async () => ({ ...SETTINGS(), token: '', auth: 'app' }),
+      authorize,
+      loadStatus: async () => status,
+      saveStatus: async (next) => void (status = next),
+      now: () => Date.UTC(2026, 11, 16),
+      fetch: fake.fetch,
+    });
+    return { status: await runner.run(), removed };
+  }
+
+  it('syncs with the token fetched just before use', async () => {
+    fake.seed({ 'README.md': '# x\n' });
+    const { status, removed } = await runWith(async (s) => ({ ...s, token: fake.token }));
+    expect(status.state).toBe('ok');
+    expect(removed).toEqual([makeSolve().submissionId]);
+  });
+
+  it('keeps the solve and says why when the sign-in has lapsed', async () => {
+    const { status, removed } = await runWith(async () => {
+      throw new SignInRequiredError();
+    });
+    expect(status).toMatchObject({ state: 'error', pending: 1, error: { transient: false } });
+    expect(status.error!.message).toContain('Sign in to GitHub again');
+    expect(removed).toEqual([]);
   });
 });

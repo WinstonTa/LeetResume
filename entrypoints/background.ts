@@ -1,10 +1,13 @@
+import { GITHUB_APP } from '../core/auth/config';
+import { listRepositories } from '../core/auth/repos';
+import { AuthSession } from '../core/auth/session';
 import { parseRuntimeMessage, type BackgroundReply } from '../core/messages';
 import { NoteEditStore } from '../core/note-edits';
 import { NOTES_GRACE_MS, PendingStore, type KeyValueStorage } from '../core/pending';
 import { STATUS_KEY, SyncRunner, initialStatus, type SyncStatus } from '../core/sync/runner';
 import { listProblems } from '../core/sync/engine';
 import { GitHubClient } from '../core/sync/github';
-import { SettingsStore, describeError } from '../core/sync/settings';
+import { SettingsStore, describeError, parseSettings, testConnection, type Settings } from '../core/sync/settings';
 
 const storage: KeyValueStorage = {
   get: async (key) => (await browser.storage.local.get(key))[key],
@@ -17,11 +20,18 @@ const edits = new NoteEditStore(storage);
 const RETRY_ALARM = 'leetresume-retry';
 const DRAIN_ALARM = 'leetresume-drain';
 const RELEASE_ALARM = 'leetresume-release';
+const SIGN_IN_ALARM = 'leetresume-sign-in';
+
+const session = new AuthSession(storage, GITHUB_APP.clientId);
+
+/** A signed-in user's settings carry no token until just before use. */
+const authorize = async (s: Settings): Promise<Settings> => (s.auth === 'app' ? { ...s, token: await session.accessToken() } : s);
 
 const runner = new SyncRunner({
   queue: store,
   edits,
   loadSettings: () => settings.load(),
+  authorize,
   loadStatus: async () => ({ ...initialStatus(), ...((await storage.get(STATUS_KEY)) as Partial<SyncStatus> | undefined) }),
   saveStatus: (status) => storage.set(STATUS_KEY, status),
   now: () => Date.now(),
@@ -47,11 +57,25 @@ async function sync(reason: string): Promise<void> {
   }
 }
 
+/**
+ * Waits for the user to approve the code on GitHub. The popup is closed by then, so
+ * this runs here; the alarm restarts it if the service worker is stopped meanwhile.
+ */
+async function finishSignIn(): Promise<void> {
+  if (!(await session.state()).pending) return void (await browser.alarms.clear(SIGN_IN_ALARM));
+  await browser.alarms.create(SIGN_IN_ALARM, { periodInMinutes: 0.5 });
+  await session.waitForApproval((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
+  await browser.alarms.clear(SIGN_IN_ALARM);
+  if ((await session.state()).tokens) await sync('signed-in');
+}
+
 export default defineBackground(() => {
+  void finishSignIn();
   // A slow safety net: drains anything left over after a browser restart or a missed retry.
   browser.runtime.onInstalled.addListener(() => void browser.alarms.create(DRAIN_ALARM, { periodInMinutes: 15 }));
   browser.runtime.onStartup.addListener(() => void sync('startup'));
   browser.alarms.onAlarm.addListener((alarm) => {
+    if (alarm.name === SIGN_IN_ALARM) void finishSignIn();
     if (alarm.name === RETRY_ALARM || alarm.name === DRAIN_ALARM || alarm.name === RELEASE_ALARM) void sync(alarm.name);
   });
 
@@ -62,6 +86,30 @@ export default defineBackground(() => {
     if (!message) {
       sendResponse({ ok: false, error: 'invalid message' } satisfies BackgroundReply);
       return;
+    }
+
+    if (message.type === 'sign-in' || message.type === 'sign-out' || message.type === 'list-repos' || message.type === 'test-connection') {
+      // These act on the account, so a content script may not ask for them.
+      if (!sender.url?.startsWith(browser.runtime.getURL('/'))) return;
+      const answer = async (): Promise<BackgroundReply> => {
+        if (message.type === 'sign-in') {
+          await session.start();
+          void finishSignIn();
+        } else if (message.type === 'sign-out') {
+          await session.signOut();
+        } else if (message.type === 'list-repos') {
+          return { ok: true, repos: await listRepositories(await session.accessToken()) };
+        } else {
+          const parsed = parseSettings({ ...message, token: '', auth: 'app' }, 'UTC');
+          if (!parsed.ok) return { ok: false, error: parsed.error };
+          return { ok: true, connection: await testConnection(await authorize(parsed.settings)) };
+        }
+        return { ok: true };
+      };
+      answer()
+        .then(sendResponse)
+        .catch((error: unknown) => sendResponse({ ok: false, error: describeError(error) } satisfies BackgroundReply));
+      return true;
     }
 
     if (message.type === 'sync-now') {
@@ -86,7 +134,7 @@ export default defineBackground(() => {
         .load()
         .then(async (s) => {
           if (!s) return sendResponse({ ok: false, error: 'Connect GitHub first.' } satisfies BackgroundReply);
-          const client = new GitHubClient(s.token, s.owner, s.repo);
+          const client = new GitHubClient((await authorize(s)).token, s.owner, s.repo);
           const problems = await listProblems(client, { branch: s.branch, timezone: s.timezone });
           sendResponse({ ok: true, problems } satisfies BackgroundReply);
         })

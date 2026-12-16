@@ -29,3 +29,4 @@ textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 3px;
 #notes-form h3 { font-size: 13px; margin: 8px 0 0; }
 .two { display: flex; gap: 8px; }
 .two > div { flex: 1; }
+#user-code { font: 700 22px/1.4 ui-monospace, monospace; letter-spacing: 2px; text-align: center; user-select: all; }

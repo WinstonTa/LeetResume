@@ -11,6 +11,8 @@ export interface Settings {
   branch: string;
   /** IANA zone for dates in a brand-new index. */
   timezone: string;
+  /** Set when the user signed in with GitHub: `token` is then filled in just before each use. */
+  auth?: 'app';
 }
 
 const OWNER_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
@@ -31,12 +33,13 @@ export function parseRepoInput(input: string): { owner: string; repo: string } |
   return { owner, repo };
 }
 
-export type SettingsInput = { token: string; repo: string; branch?: string; timezone?: string };
+export type SettingsInput = { token: string; repo: string; branch?: string; timezone?: string; auth?: 'app' };
 export type ParsedSettings = { ok: true; settings: Settings } | { ok: false; error: string };
 
 export function parseSettings(input: SettingsInput, fallbackTimezone: string): ParsedSettings {
-  const token = input.token.trim();
-  if (!token) return { ok: false, error: 'Paste a GitHub token.' };
+  const signedIn = input.auth === 'app';
+  const token = signedIn ? '' : input.token.trim();
+  if (!signedIn && !token) return { ok: false, error: 'Paste a GitHub token.' };
   if (/\s/.test(token)) return { ok: false, error: 'The token must not contain spaces or line breaks.' };
   const repo = parseRepoInput(input.repo);
   if (!repo) return { ok: false, error: 'Enter the repository as owner/name, for example jane/leetcode.' };
@@ -46,7 +49,7 @@ export function parseSettings(input: SettingsInput, fallbackTimezone: string): P
   }
   const timezone = (input.timezone ?? '').trim() || fallbackTimezone;
   if (!isValidTimeZone(timezone)) return { ok: false, error: `Unknown timezone "${timezone}". Use a name like America/Los_Angeles.` };
-  return { ok: true, settings: { token, ...repo, branch, timezone } };
+  return { ok: true, settings: { token, ...repo, branch, timezone, ...(signedIn ? { auth: 'app' as const } : {}) } };
 }
 
 const KEY = 'settings';
@@ -60,9 +63,12 @@ export class SettingsStore {
     if (typeof raw !== 'object' || raw === null) return null;
     const r = raw as Record<string, unknown>;
     const ok = (k: string) => typeof r[k] === 'string';
-    if (!ok('token') || !ok('owner') || !ok('repo') || !r.token || !r.owner || !r.repo) return null;
+    const signedIn = r.auth === 'app';
+    if (!ok('owner') || !ok('repo') || !r.owner || !r.repo) return null;
+    if (!signedIn && (!ok('token') || !r.token)) return null;
     return {
-      token: r.token as string,
+      token: signedIn ? '' : (r.token as string),
+      ...(signedIn ? { auth: 'app' as const } : {}),
       owner: r.owner as string,
       repo: r.repo as string,
       branch: ok('branch') ? (r.branch as string) : '',

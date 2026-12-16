@@ -3,6 +3,7 @@ import type { CapturedSolve } from './leetcode/types';
 import { sanitizeNotes } from './notes';
 import type { Notes } from './contract/types';
 import type { ProblemSummary } from './sync/engine';
+import type { ConnectionResult } from './sync/settings';
 
 /** window.postMessage channel between the MAIN-world sniffer and the isolated bridge. */
 export const PAGE_CHANNEL = 'leetresume/page';
@@ -22,12 +23,17 @@ export type RuntimeMessage =
   | { type: 'note-edit'; slug: string; notes?: Notes }
   /** Ask the worker for the repository's problems, for the popup's notes editor. */
   | { type: 'list-problems' }
-  | { type: 'sync-now' };
+  | { type: 'sync-now' }
+  /** The popup's sign-in controls. Only extension pages may send these. */
+  | { type: 'sign-in' }
+  | { type: 'sign-out' }
+  | { type: 'list-repos' }
+  | { type: 'test-connection'; repo: string; branch: string; timezone: string };
 
 /** The background worker's answer to a runtime message. `added` is set for solve-captured. */
 export type BackgroundReply =
   /** `releaseAt` (ms) is when a captured solve stops waiting for notes; `found` is false if a submit came too late. */
-  | { ok: true; added?: boolean; releaseAt?: number; found?: boolean; problems?: ProblemSummary[] }
+  | { ok: true; added?: boolean; releaseAt?: number; found?: boolean; problems?: ProblemSummary[]; repos?: string[]; connection?: ConnectionResult }
   | { ok: false; error: string };
 
 const MAX_CODE_LENGTH = 1_000_000;
@@ -108,6 +114,13 @@ export function parseRuntimeMessage(data: unknown): RuntimeMessage | null {
   if (!isRecord(data)) return null;
   if (data.type === 'sync-now') return { type: 'sync-now' };
   if (data.type === 'list-problems') return { type: 'list-problems' };
+  if (data.type === 'sign-in' || data.type === 'sign-out' || data.type === 'list-repos') return { type: data.type };
+  if (data.type === 'test-connection') {
+    const repo = optionalString(data.repo, 200);
+    const branch = optionalString(data.branch, 200);
+    const timezone = optionalString(data.timezone, 100);
+    return repo !== undefined && branch !== undefined && timezone !== undefined ? { type: 'test-connection', repo, branch, timezone } : null;
+  }
   if (data.type === 'note-edit') {
     if (typeof data.slug !== 'string' || !SLUG_RE.test(data.slug) || data.slug.length > 200) return null;
     const notes = sanitizeNotes(data.notes);
