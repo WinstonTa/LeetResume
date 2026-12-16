@@ -61,16 +61,21 @@ export default defineContentScript({
       if (slug) attempts.open(slug);
     };
     openCurrent();
+    console.info(TAG, 'ready on', location.pathname);
     (window as unknown as { navigation?: EventTarget }).navigation?.addEventListener('navigatesuccess', openCurrent);
 
     async function onSubmitted(slug: string, submissionId: string) {
       if (handled.has(submissionId)) return;
       handled.add(submissionId);
+      console.info(TAG, `submission ${submissionId} detected on ${slug}, waiting for the verdict`);
       try {
         const outcome = await captureSubmission(deps, { slug, submissionId });
         if (outcome.status === 'accepted') {
           const message: RuntimeMessage = { type: 'solve-captured', solve: outcome.solve };
           await browser.runtime.sendMessage(message);
+          console.info(TAG, `captured ${outcome.solve.slug} (attempt ${outcome.solve.attempts}) and queued it`);
+        } else if (outcome.status === 'not-accepted') {
+          console.info(TAG, `submission ${submissionId}: ${outcome.label}, recorded as a failed attempt`);
         } else if (outcome.status === 'failed' || outcome.status === 'timeout') {
           console.warn(TAG, `could not capture submission ${submissionId}:`, outcome);
         }
