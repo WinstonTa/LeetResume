@@ -10,6 +10,7 @@
     "build:debug": "wxt build --mode development",
     "zip": "wxt zip",
     "compile": "tsc --noEmit",
+    "validator:build": "tsx scripts/build-validator.ts",
     "fixtures": "tsx scripts/generate-fixtures.ts",
     "test": "vitest run",
     "test:watch": "vitest",

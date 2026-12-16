@@ -1,12 +1,12 @@
-import Ajv2020 from 'ajv/dist/2020.js';
-import addFormats from 'ajv-formats';
-import schema from '../../schema/leetcode-index.schema.json';
+// Precompiled from the JSON Schema by `pnpm validator:build`. ajv's runtime
+// compiler uses `new Function`, which Manifest V3 extensions may not do.
+import validateSchemaRaw from './schema-validator.generated.js';
 import { isValidTimeZone, localDate } from './dates';
 import type { LeetcodeIndex } from './types';
 
-const ajv = new Ajv2020({ allErrors: true, strict: true });
-addFormats(ajv);
-const validateSchema = ajv.compile<LeetcodeIndex>(schema);
+const validateSchema = validateSchemaRaw as unknown as ((data: unknown) => data is LeetcodeIndex) & {
+  errors?: { instancePath: string; message?: string }[] | null;
+};
 
 export type ValidationResult =
   | { ok: true; index: LeetcodeIndex }
