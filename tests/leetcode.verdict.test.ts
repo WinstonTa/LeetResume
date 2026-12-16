@@ -79,4 +79,11 @@ describe('toPercentile', () => {
     expect(toPercentile(55.5)).toBe(55.5);
     for (const v of [-0.1, 100.1, NaN, Infinity, null, undefined, '5']) expect(toPercentile(v)).toBeUndefined();
   });
+
+  it('removes floating-point noise but keeps LeetCode\'s four decimals', () => {
+    expect(toPercentile(18.413500000000006)).toBe(18.4135); // seen on live LeetCode
+    expect(toPercentile(54.570800000000034)).toBe(54.5708);
+    expect(toPercentile(69.1083)).toBe(69.1083);
+    expect(toPercentile(100)).toBe(100);
+  });
 });

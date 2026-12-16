@@ -35,9 +35,14 @@ export const STATUS_LABELS: Readonly<Record<number, string>> = {
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/** A percentile in [0, 100]; null (LeetCode sends it for failed runs) and junk become undefined. */
+/**
+ * A percentile in [0, 100]; null (LeetCode sends it for failed runs) and junk become undefined.
+ * Rounded to 4 decimals, LeetCode's own precision: it sometimes sends float noise such as
+ * 18.413500000000006, which would otherwise be stored and shown verbatim.
+ */
 export function toPercentile(v: unknown): number | undefined {
-  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 ? v : undefined;
+  if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 100) return undefined;
+  return Math.round(v * 1e4) / 1e4;
 }
 
 /**
