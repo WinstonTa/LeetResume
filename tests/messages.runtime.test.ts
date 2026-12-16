@@ -114,6 +114,17 @@ describe('notes in messages', () => {
     expect(parseRuntimeMessage({ type: 'notes-hold', submissionId: '../x' })).toBeNull();
   });
 
+  it('parses note-edit (sanitized) and list-problems', () => {
+    expect(parseRuntimeMessage({ type: 'note-edit', slug: 'two-sum', notes: { pattern: ' DP ' } })).toEqual({
+      type: 'note-edit',
+      slug: 'two-sum',
+      notes: { pattern: 'DP' },
+    });
+    expect(parseRuntimeMessage({ type: 'note-edit', slug: 'two-sum', notes: { pattern: ' ' } })).toEqual({ type: 'note-edit', slug: 'two-sum' });
+    expect(parseRuntimeMessage({ type: 'note-edit', slug: '../x' })).toBeNull();
+    expect(parseRuntimeMessage({ type: 'list-problems' })).toEqual({ type: 'list-problems' });
+  });
+
   it('rejects notes-submit with a bad id', () => {
     expect(parseRuntimeMessage({ type: 'notes-submit', submissionId: 'abc' })).toBeNull();
     expect(parseRuntimeMessage({ type: 'notes-submit' })).toBeNull();

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { NoteEditStore } from '../core/note-edits';
 import { PendingStore, type KeyValueStorage } from '../core/pending';
 import { INDEX_PATH } from '../core/sync/engine';
 import { SyncRunner, backoffSec, initialStatus, type SyncStatus } from '../core/sync/runner';
@@ -20,6 +21,7 @@ const NOW = Date.UTC(2026, 11, 16, 3, 0, 0);
 let fake: FakeGitHub;
 let storage: MemoryStorage;
 let queue: PendingStore;
+let edits: NoteEditStore;
 let saved: SyncStatus[];
 let settings: Settings | null;
 let status: SyncStatus;
@@ -32,11 +34,13 @@ beforeEach(() => {
   fake.seed({ 'README.md': '# x\n' });
   storage = new MemoryStorage();
   queue = new PendingStore(storage);
+  edits = new NoteEditStore(storage);
   saved = [];
   status = initialStatus();
   settings = SETTINGS();
   runner = new SyncRunner({
     queue,
+    edits,
     loadSettings: async () => settings,
     loadStatus: async () => status,
     saveStatus: async (s) => {
@@ -77,6 +81,44 @@ describe('SyncRunner', () => {
     await queue.add(makeSolve(), NOW - 1);
     await runner.run();
     expect(await queue.list()).toEqual([]);
+  });
+
+  it('commits a queued note edit for a problem already in the repository', async () => {
+    await queue.add(makeSolve());
+    await runner.run();
+    const before = fake.commitCount();
+    await edits.put('two-sum', { pattern: 'Hash map', takeaway: 'Store complements.' });
+    const result = await runner.run();
+    expect(result).toMatchObject({ state: 'ok', pending: 0, lastCommit: fake.head() });
+    expect(fake.commitCount()).toBe(before + 1);
+    expect(fake.message(fake.head()!)).toBe('notes: Two Sum');
+    expect(await edits.list()).toEqual([]);
+  });
+
+  it('applies a note edit in the same run as the solve it belongs to', async () => {
+    await queue.add(makeSolve());
+    await edits.put('two-sum', { pattern: 'Hash map' });
+    await runner.run();
+    const index = JSON.parse(fake.file('leetcode-index.json')!);
+    expect(index.problems['two-sum'].notes.pattern).toBe('Hash map');
+    expect(await edits.list()).toEqual([]);
+  });
+
+  it('drops an edit for an unknown problem and warns instead of retrying forever', async () => {
+    await queue.add(makeSolve());
+    await runner.run();
+    await edits.put('ghost', { pattern: 'x' });
+    const result = await runner.run();
+    expect(result.warnings.join(' ')).toContain('ghost');
+    expect(await edits.list()).toEqual([]);
+  });
+
+  it('keeps edits queued when GitHub is not configured', async () => {
+    settings = null;
+    await edits.put('two-sum', { pattern: 'x' });
+    const result = await runner.run();
+    expect(result).toMatchObject({ state: 'not-configured', pending: 1 });
+    expect(await edits.list()).toHaveLength(1);
   });
 
   it('reports a syncing state while it works', async () => {

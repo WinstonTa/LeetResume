@@ -1,7 +1,10 @@
 import { parseRuntimeMessage, type BackgroundReply } from '../core/messages';
+import { NoteEditStore } from '../core/note-edits';
 import { NOTES_GRACE_MS, PendingStore, type KeyValueStorage } from '../core/pending';
 import { STATUS_KEY, SyncRunner, initialStatus, type SyncStatus } from '../core/sync/runner';
-import { SettingsStore } from '../core/sync/settings';
+import { listProblems } from '../core/sync/engine';
+import { GitHubClient } from '../core/sync/github';
+import { SettingsStore, describeError } from '../core/sync/settings';
 
 const storage: KeyValueStorage = {
   get: async (key) => (await browser.storage.local.get(key))[key],
@@ -9,6 +12,7 @@ const storage: KeyValueStorage = {
 };
 const store = new PendingStore(storage);
 const settings = new SettingsStore(storage);
+const edits = new NoteEditStore(storage);
 
 const RETRY_ALARM = 'leetresume-retry';
 const DRAIN_ALARM = 'leetresume-drain';
@@ -16,6 +20,7 @@ const RELEASE_ALARM = 'leetresume-release';
 
 const runner = new SyncRunner({
   queue: store,
+  edits,
   loadSettings: () => settings.load(),
   loadStatus: async () => ({ ...initialStatus(), ...((await storage.get(STATUS_KEY)) as Partial<SyncStatus> | undefined) }),
   saveStatus: (status) => storage.set(STATUS_KEY, status),
@@ -63,6 +68,30 @@ export default defineBackground(() => {
       void sync('manual');
       sendResponse({ ok: true } satisfies BackgroundReply);
       return;
+    }
+
+    if (message.type === 'note-edit') {
+      edits
+        .put(message.slug, message.notes ?? null)
+        .then(() => {
+          sendResponse({ ok: true } satisfies BackgroundReply);
+          void sync('note-edit');
+        })
+        .catch((error: unknown) => sendResponse({ ok: false, error: String(error) } satisfies BackgroundReply));
+      return true;
+    }
+
+    if (message.type === 'list-problems') {
+      settings
+        .load()
+        .then(async (s) => {
+          if (!s) return sendResponse({ ok: false, error: 'Connect GitHub first.' } satisfies BackgroundReply);
+          const client = new GitHubClient(s.token, s.owner, s.repo);
+          const problems = await listProblems(client, { branch: s.branch, timezone: s.timezone });
+          sendResponse({ ok: true, problems } satisfies BackgroundReply);
+        })
+        .catch((error: unknown) => sendResponse({ ok: false, error: describeError(error) } satisfies BackgroundReply));
+      return true;
     }
 
     if (message.type === 'notes-hold') {

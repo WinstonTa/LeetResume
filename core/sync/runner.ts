@@ -1,5 +1,6 @@
 import type { CapturedSolve } from '../leetcode/types';
-import { syncSolves, RemoteIndexError, type SyncResult } from './engine';
+import type { NoteEdit } from '../note-edits';
+import { syncNoteEdits, syncSolves, RemoteIndexError, type SyncResult } from './engine';
 import { GitHubClient, GitHubError, type FetchLike } from './github';
 import { InvalidIndexError } from './index-update';
 import { describeError, type Settings } from './settings';
@@ -30,6 +31,8 @@ export interface RunnerDeps {
     listReady(nowMs: number): Promise<CapturedSolve[]>;
     removeMany(ids: string[]): Promise<void>;
   };
+  /** Edits to notes of problems already in the repository. Optional so a runner can be built without them. */
+  edits?: { list(): Promise<NoteEdit[]>; removeApplied(applied: NoteEdit[]): Promise<void> };
   loadSettings(): Promise<Settings | null>;
   loadStatus(): Promise<SyncStatus>;
   saveStatus(status: SyncStatus): Promise<void>;
@@ -82,26 +85,45 @@ export class SyncRunner {
     const prev = await deps.loadStatus();
     const settings = await deps.loadSettings();
     const queued = await deps.queue.listReady(deps.now());
+    const edits = (await deps.edits?.list()) ?? [];
+    const total = queued.length + edits.length;
 
-    if (!settings) return this.save({ ...prev, state: 'not-configured', pending: queued.length, error: undefined });
-    if (queued.length === 0) return this.save({ ...prev, state: prev.lastSyncAt ? 'ok' : 'idle', pending: 0, error: undefined, rejected: [] });
+    if (!settings) return this.save({ ...prev, state: 'not-configured', pending: total, error: undefined });
+    if (total === 0) return this.save({ ...prev, state: prev.lastSyncAt ? 'ok' : 'idle', pending: 0, error: undefined, rejected: [] });
 
-    await this.save({ ...prev, state: 'syncing', pending: queued.length, error: undefined });
+    await this.save({ ...prev, state: 'syncing', pending: total, error: undefined });
     const client = new GitHubClient(settings.token, settings.owner, settings.repo, deps.fetch);
     const config = { branch: settings.branch, timezone: settings.timezone };
 
     try {
-      const outcome = await this.syncBatch(client, config, queued);
+      const outcome = queued.length
+        ? await this.syncBatch(client, config, queued)
+        : { synced: [], warnings: [] as string[], rejected: [] as SyncStatus['rejected'], commit: undefined as string | undefined, committed: false };
       await deps.queue.removeMany(outcome.synced);
+
+      // Note edits go after solves, so notes for a problem solved in this same run find it in the index.
+      const warnings = [...outcome.warnings];
+      let { commit, committed } = outcome;
+      if (edits.length && deps.edits) {
+        const noted = await syncNoteEdits(client, config, edits, deps.now);
+        // Edits for problems the repository lacks can never apply; drop them, but say so.
+        const unknown = new Set(noted.missing);
+        await deps.edits.removeApplied([...noted.applied, ...edits.filter((e) => unknown.has(e.slug))]);
+        for (const slug of unknown) warnings.push(`Notes for "${slug}" were not saved: that problem is not in the repository index.`);
+        if (noted.status === 'committed') {
+          commit = noted.commit;
+          committed = true;
+        }
+      }
       const remaining = queued.length - outcome.synced.length;
       return this.save({
         state: remaining > 0 ? 'error' : 'ok',
         pending: remaining,
-        lastSyncAt: outcome.committed ? deps.now() : prev.lastSyncAt,
-        lastCommit: outcome.commit ?? prev.lastCommit,
+        lastSyncAt: committed ? deps.now() : prev.lastSyncAt,
+        lastCommit: commit ?? prev.lastCommit,
         failures: remaining > 0 ? prev.failures + 1 : 0,
         error: remaining > 0 ? { message: 'Some solves were rejected and stay queued; see below.', transient: false } : undefined,
-        warnings: outcome.warnings,
+        warnings,
         rejected: outcome.rejected,
       });
     } catch (error) {
@@ -111,7 +133,7 @@ export class SyncRunner {
       return this.save({
         ...prev,
         state: 'error',
-        pending: queued.length,
+        pending: total,
         failures,
         warnings: [],
         error: {

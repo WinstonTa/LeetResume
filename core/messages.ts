@@ -2,6 +2,7 @@ import { toPercentile, type FinalVerdict } from './leetcode/verdict';
 import type { CapturedSolve } from './leetcode/types';
 import { sanitizeNotes } from './notes';
 import type { Notes } from './contract/types';
+import type { ProblemSummary } from './sync/engine';
 
 /** window.postMessage channel between the MAIN-world sniffer and the isolated bridge. */
 export const PAGE_CHANNEL = 'leetresume/page';
@@ -17,12 +18,16 @@ export type RuntimeMessage =
   | { type: 'notes-submit'; submissionId: string; notes?: Notes }
   /** The author is still writing: push the sync back (bounded by the store). */
   | { type: 'notes-hold'; submissionId: string }
+  /** Edit the notes of a problem already in the repository; absent notes clear them. */
+  | { type: 'note-edit'; slug: string; notes?: Notes }
+  /** Ask the worker for the repository's problems, for the popup's notes editor. */
+  | { type: 'list-problems' }
   | { type: 'sync-now' };
 
 /** The background worker's answer to a runtime message. `added` is set for solve-captured. */
 export type BackgroundReply =
   /** `releaseAt` (ms) is when a captured solve stops waiting for notes; `found` is false if a submit came too late. */
-  | { ok: true; added?: boolean; releaseAt?: number; found?: boolean }
+  | { ok: true; added?: boolean; releaseAt?: number; found?: boolean; problems?: ProblemSummary[] }
   | { ok: false; error: string };
 
 const MAX_CODE_LENGTH = 1_000_000;
@@ -102,6 +107,12 @@ export function parseCapturedSolve(data: unknown): CapturedSolve | null {
 export function parseRuntimeMessage(data: unknown): RuntimeMessage | null {
   if (!isRecord(data)) return null;
   if (data.type === 'sync-now') return { type: 'sync-now' };
+  if (data.type === 'list-problems') return { type: 'list-problems' };
+  if (data.type === 'note-edit') {
+    if (typeof data.slug !== 'string' || !SLUG_RE.test(data.slug) || data.slug.length > 200) return null;
+    const notes = sanitizeNotes(data.notes);
+    return { type: 'note-edit', slug: data.slug, ...(notes ? { notes } : {}) };
+  }
   if (data.type === 'notes-hold') {
     return typeof data.submissionId === 'string' && ID_RE.test(data.submissionId)
       ? { type: 'notes-hold', submissionId: data.submissionId }
