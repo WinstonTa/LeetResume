@@ -11,6 +11,9 @@ export type PageMessage =
 /** Sent from the bridge to the background service worker. */
 export type RuntimeMessage = { type: 'solve-captured'; solve: CapturedSolve };
 
+/** The background worker's answer to a solve-captured message. */
+export type BackgroundReply = { ok: true; added: boolean } | { ok: false; error: string };
+
 const MAX_CODE_LENGTH = 1_000_000;
 const LANG_RE = /^[a-z0-9_+#]{1,50}$/;
 const optionalString = (v: unknown, max: number): string | undefined =>
