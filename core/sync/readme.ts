@@ -25,8 +25,13 @@ export function renderReadmeBlock(index: LeetcodeIndex): string {
   const problems = Object.entries(index.problems);
   const count = (d: string) => problems.filter(([, p]) => p.difficulty === d).length;
 
-  const firstSolved = new Map<string, string>();
-  for (const a of index.activity) if (!firstSolved.has(a.slug)) firstSolved.set(a.slug, a.date);
+  // Activity is oldest first, so the value left for each problem is its latest solve.
+  const latest = new Map<string, { at: number; date: string }>();
+  const solves = new Map<string, number>();
+  for (const a of index.activity) {
+    latest.set(a.slug, a);
+    solves.set(a.slug, (solves.get(a.slug) ?? 0) + 1);
+  }
 
   const last = index.activity[index.activity.length - 1];
   const lastProblem = last ? index.problems[last.slug] : undefined;
@@ -35,13 +40,14 @@ export function renderReadmeBlock(index: LeetcodeIndex): string {
     (last && lastProblem ? ` · Last solved: [${cell(lastProblem.title)}](https://leetcode.com/problems/${last.slug}/) on ${last.date}` : '');
 
   const rows = problems
-    .sort(([, a], [, b]) => compareFrontendId(a.frontendId, b.frontendId))
+    // Newest first; problem number settles ties.
+    .sort(([x, a], [y, b]) => (latest.get(y)?.at ?? 0) - (latest.get(x)?.at ?? 0) || compareFrontendId(a.frontendId, b.frontendId))
     .map(([slug, p]) => {
       const langs = Object.entries(p.solutions)
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([lang, s]) => `[${cell(lang)}](${encodeURI(s.path)})`)
         .join(', ');
-      return `| ${cell(p.frontendId)} | [${cell(p.title)}](https://leetcode.com/problems/${slug}/) | ${p.difficulty} | ${cell(p.tags.join(', '))} | ${langs} | ${firstSolved.get(slug) ?? ''} |`;
+      return `| ${cell(p.frontendId)} | [${cell(p.title)}](https://leetcode.com/problems/${slug}/) | ${p.difficulty} | ${cell(p.tags.join(', '))} | ${langs} | ${solves.get(slug) ?? 0} | ${latest.get(slug)?.date ?? ''} |`;
     });
 
   return [
@@ -51,8 +57,8 @@ export function renderReadmeBlock(index: LeetcodeIndex): string {
     '',
     summary,
     '',
-    '| # | Problem | Difficulty | Topics | Solutions | First solved |',
-    '| ---: | --- | --- | --- | --- | --- |',
+    '| # | Problem | Difficulty | Topics | Solutions | Solves | Last solved |',
+    '| ---: | --- | --- | --- | --- | ---: | --- |',
     ...rows,
     README_END,
   ].join('\n');

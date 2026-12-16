@@ -35,10 +35,25 @@ describe('renderReadmeBlock', () => {
     expect(block).toContain('Last solved: [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)');
   });
 
-  it('lists problems in numeric order with links to the solution files', () => {
-    const rows = block.split('\n').filter((l) => /^\| \d/.test(l));
-    expect(rows[0]).toContain('| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Array, Hash Table | [python3](problems/0001-two-sum/solution.py) | 2026-12-15 |');
-    expect(rows[1]).toContain('| 4 |');
+  const rowsOf = (text: string) => text.split('\n').filter((l) => /^\| \d/.test(l));
+
+  it('lists the most recently solved problem first, with links to the solution files', () => {
+    const rows = rowsOf(block);
+    expect(rows[0]).toContain('| 4 |');
+    expect(rows[1]).toContain('| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Array, Hash Table | [python3](problems/0001-two-sum/solution.py) | 1 | 2026-12-15 |');
+  });
+
+  it('moves a problem solved again to the top and counts its solves', () => {
+    const again = applySolves(sampleIndex(), [makeSolve({ submissionId: '3', submittedAt: 1797343240 + 86_400, percentilesAt: 1797343240 + 86_400 })], NOW).index;
+    const rows = rowsOf(renderReadmeBlock(again));
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toContain('[Two Sum]');
+    expect(rows[0]).toContain('| 2 | 2026-12-16 |');
+  });
+
+  it('orders solves made at the same moment by problem number', () => {
+    const tied = applySolves(emptyIndex('UTC', NOW), [makeSolve({ submissionId: '9', slug: 'add-two-numbers', frontendId: '2', title: 'Add Two Numbers' }), makeSolve()], NOW).index;
+    expect(rowsOf(renderReadmeBlock(tied))[0]).toContain('[Two Sum]');
   });
 
   it('escapes table-breaking characters in titles and tags', () => {
