@@ -1,0 +1,13 @@
+{
+  "data": {
+    "submissionDetails": {
+      "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        seen = {}\n        for i, x in enumerate(nums):\n            seen[x] = i\n            if target - x in seen:\n                return [seen[target - x], i]\n        return []\n",
+      "timestamp": 1797343226,
+      "statusCode": 11,
+      "runtimeDisplay": "N/A",
+      "memoryDisplay": "N/A",
+      "lang": { "name": "python3", "verboseName": "Python3" },
+      "question": { "questionId": "1", "titleSlug": "two-sum" }
+    }
+  }
+}

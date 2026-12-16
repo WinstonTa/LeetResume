@@ -1,0 +1,33 @@
+{
+  "name": "leetresume",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Syncs accepted LeetCode submissions, with your thought process, to GitHub.",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "tsc --noEmit",
+    "validator:build": "tsx scripts/build-validator.ts",
+    "fixtures": "tsx scripts/generate-fixtures.ts",
+    "icons": "tsx scripts/generate-icons.ts",
+    "screenshots": "tsx scripts/capture-screenshots.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.5",
+    "vitest": "^3.2.4",
+    "wxt": "^0.21.3"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
