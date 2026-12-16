@@ -131,14 +131,17 @@ export default defineContentScript({
             log.info(`captured ${outcome.solve.slug} (attempt ${outcome.solve.attempts}); background ${reply.added ? 'queued it' : 'already had it'}`);
           } else {
             log.warn(`captured ${outcome.solve.slug} but the background worker did not confirm`, reply ?? 'no reply');
+            panel?.showNotSaved();
           }
         } else if (outcome.status === 'not-accepted') {
           log.info(`submission ${submissionId}: ${outcome.label}, recorded as a failed attempt`);
         } else {
           log.warn(`could not capture submission ${submissionId}:`, outcome);
+          panel?.showNotSaved();
         }
       } catch (error) {
         log.warn(`capture error for submission ${submissionId}`, error);
+        panel?.showNotSaved();
       }
     }
 

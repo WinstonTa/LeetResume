@@ -195,3 +195,20 @@ describe('after a solve is accepted', () => {
     expect(q<HTMLElement>('.title').textContent).toBe('Solved: Two Sum');
   });
 });
+
+describe('capture failures', () => {
+  it('says the solve was not saved and how to recover', () => {
+    panel.setProblem('two-sum');
+    panel.showNotSaved();
+    expect(q<HTMLElement>('.card').hidden).toBe(false);
+    expect(q('.title').textContent).toBe('Solve not saved');
+    expect(q('.sub').textContent).toContain('Reload this tab');
+    expect(q<HTMLElement>('.solved-only').hidden).toBe(true);
+  });
+
+  it('leaves an open notes form alone', () => {
+    panel.showSolved({ submissionId: '1', slug: 'two-sum', title: 'Two Sum', releaseAt: NOW + 90_000 });
+    panel.showNotSaved();
+    expect(q('.title').textContent).toBe('Solved: Two Sum');
+  });
+});

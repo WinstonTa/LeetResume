@@ -84,9 +84,11 @@ $('settings').addEventListener('submit', async (event) => {
   if (typeof s === 'string') return say(s, 'bad');
   await settingsStore.save(s);
   await loadForm();
-  say('Saved. Syncing…', 'good');
+  say('Saved. Checking the connection…');
   void send({ type: 'sync-now' });
   await renderStatus();
+  const result = await testConnection(s);
+  say(`Saved. ${result.message}`, result.ok ? 'good' : 'bad');
 });
 
 $('sync').addEventListener('click', () => void send({ type: 'sync-now' }));

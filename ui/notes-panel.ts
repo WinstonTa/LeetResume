@@ -26,6 +26,8 @@ export interface NotesPanel {
   setProblem(slug: string | null): void;
   /** A solve was accepted: open the form with a sync countdown. */
   showSolved(info: SolvedInfo): void;
+  /** An accepted or unjudged submission could not be captured; say so instead of failing silently. */
+  showNotSaved(): void;
 }
 
 /** "1:23" for 83 s; never negative. */
@@ -244,6 +246,13 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
           updateCount();
         }
       });
+    },
+    showNotSaved() {
+      if (solved && !released) return; // never replace a form the author is filling in
+      show('scratch');
+      title.textContent = 'Solve not saved';
+      sub.className = 'sub warn';
+      sub.textContent = 'LeetResume could not save this submission. Reload this tab, then submit again.';
     },
     showSolved(info) {
       slug = info.slug;
