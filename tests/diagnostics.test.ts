@@ -56,6 +56,7 @@ describe('summarizeQueue', () => {
     memoryPercentile: 54.6,
     percentilesAt: 1797343243,
     submittedAt: 1797343240,
+    elapsedSec: 59,
     code: 'SECRET SOURCE',
   };
 
@@ -63,6 +64,7 @@ describe('summarizeQueue', () => {
     const lines = summarizeQueue({ '2217703741': solve });
     expect(lines).toHaveLength(1);
     expect(lines[0]).toContain('two-sum | python3 | submission 2217703741 | attempts 2 | failed: Wrong Answer');
+    expect(lines[0]).toContain('elapsed 59s');
     expect(lines[0]).toContain('runtime 69.1%');
     expect(lines[0]).toContain('percentiles at 2026-12-15T14:00:43.000Z'); // 1797343243
     expect(lines[0]).toContain('submitted 2026-12-15T14:00:40.000Z'); // 1797343240

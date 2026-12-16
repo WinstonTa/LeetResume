@@ -68,6 +68,8 @@ export function summarizeQueue(raw: unknown): string[] {
         `submission ${typeof s.submissionId === 'string' ? s.submissionId : '?'}`,
         `attempts ${num(s.attempts) ?? '?'}`,
       ];
+      const elapsed = num(s.elapsedSec);
+      if (elapsed !== undefined) parts.push(`elapsed ${elapsed}s`);
       const failed = Array.isArray(s.failedStatuses) ? s.failedStatuses.filter((f) => typeof f === 'string') : [];
       if (failed.length) parts.push(`failed: ${failed.join(', ')}`);
       const rp = num(s.runtimePercentile);
