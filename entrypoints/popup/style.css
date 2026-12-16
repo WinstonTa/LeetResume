@@ -1,0 +1,22 @@
+:root { color-scheme: light dark; --ok: #1a7f37; --warn: #9a6700; --err: #cf222e; --info: #0969da; }
+body { width: 340px; margin: 0; font: 13px/1.4 system-ui, sans-serif; }
+main { padding: 12px 14px 14px; }
+h1 { font-size: 16px; margin: 0 0 10px; }
+h2 { font-size: 13px; margin: 14px 0 6px; }
+p { margin: 4px 0; }
+.card { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-left-width: 4px; border-radius: 6px; padding: 8px 10px; }
+.card.ok { border-left-color: var(--ok); }
+.card.info { border-left-color: var(--info); }
+.card.warn { border-left-color: var(--warn); }
+.card.error { border-left-color: var(--err); }
+label { display: block; margin: 8px 0 0; font-weight: 600; }
+input { display: block; box-sizing: border-box; width: 100%; margin-top: 3px; padding: 6px 8px; font: inherit; font-weight: 400; }
+details { margin-top: 8px; }
+summary { cursor: pointer; }
+button { font: inherit; padding: 6px 12px; cursor: pointer; }
+#sync { margin-top: 6px; }
+.row { display: flex; gap: 8px; margin-top: 12px; }
+.hint { opacity: 0.75; font-size: 12px; }
+#message { min-height: 1.4em; }
+#message.bad { color: var(--err); }
+#message.good { color: var(--ok); }
