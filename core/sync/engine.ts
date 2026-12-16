@@ -29,13 +29,19 @@ export class RemoteIndexError extends Error {
 
 const withNewline = (text: string) => (text.endsWith('\n') ? text : `${text}\n`);
 
+const describe = (s: CapturedSolve) => `${s.frontendId}. ${s.title} (${s.difficulty}, ${s.lang})`;
+const SUBJECT_MAX = 72;
+
+/** Names the actual problems solved, so the git log reads as a record of the work. */
 export function commitMessage(solves: CapturedSolve[]): string {
-  if (solves.length === 1) {
-    const s = solves[0]!;
-    return `solve: ${s.frontendId}. ${s.title} (${s.lang})`;
+  if (solves.length === 1) return `solve: ${describe(solves[0]!)}`;
+  const titles = solves.map((s) => s.title);
+  let subject = `solve: ${titles.join(', ')}`;
+  if (subject.length > SUBJECT_MAX) {
+    const shown = titles.slice(0, 2).join(', ');
+    subject = `solve: ${shown} and ${titles.length - 2} more`;
   }
-  const lines = solves.map((s) => `- ${s.frontendId}. ${s.title} (${s.lang})`);
-  return `solve: ${solves.length} problems\n\n${lines.join('\n')}`;
+  return `${subject}\n\n${solves.map((s) => `- ${describe(s)}`).join('\n')}`;
 }
 
 async function readIndex(client: GitHubClient, head: string, config: SyncConfig, now: number): Promise<LeetcodeIndex> {

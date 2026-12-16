@@ -31,7 +31,7 @@ describe('syncSolves: the happy path', () => {
     expect(fake.paths()).toEqual(['README.md', 'leetcode-index.json', 'problems/0001-two-sum/solution.py']);
     expect(fake.file('problems/0001-two-sum/solution.py')).toBe('class Solution:\n    pass\n');
     expect(validateIndex(indexOf()).ok).toBe(true);
-    expect(fake.message(fake.head()!)).toBe('solve: 1. Two Sum (python3)');
+    expect(fake.message(fake.head()!)).toBe('solve: 1. Two Sum (Easy, python3)');
   });
 
   it('merges into the README without removing what the author wrote', async () => {
@@ -59,7 +59,7 @@ describe('syncSolves: the happy path', () => {
     await run(solves);
     expect(fake.commitCount()).toBe(before + 1);
     expect(fake.paths()).toContain('problems/0002-add-two-numbers/solution.py');
-    expect(fake.message(fake.head()!)).toContain('solve: 2 problems');
+    expect(fake.message(fake.head()!)).toContain('solve: Two Sum, Add Two Numbers');
   });
 
   it('commits to the configured branch when given', async () => {
@@ -280,11 +280,18 @@ describe('client details', () => {
 
 describe('commitMessage', () => {
   it('names a single solve', () => {
-    expect(commitMessage([makeSolve()])).toBe('solve: 1. Two Sum (python3)');
+    expect(commitMessage([makeSolve()])).toBe('solve: 1. Two Sum (Easy, python3)');
   });
-  it('summarises many', () => {
+  it('lists the problem titles in the subject', () => {
     const msg = commitMessage([makeSolve(), makeSolve({ frontendId: '2', title: 'Add Two Numbers', lang: 'cpp' })]);
-    expect(msg.split('\n')[0]).toBe('solve: 2 problems');
-    expect(msg).toContain('- 2. Add Two Numbers (cpp)');
+    expect(msg.split('\n')[0]).toBe('solve: Two Sum, Add Two Numbers');
+    expect(msg).toContain('- 2. Add Two Numbers (Easy, cpp)');
+  });
+  it('shortens a long subject but keeps every problem in the body', () => {
+    const many = ['Longest Substring Without Repeating Characters', 'Median of Two Sorted Arrays', 'Container With Most Water']
+      .map((title, i) => makeSolve({ frontendId: String(i + 3), title }));
+    const msg = commitMessage(many);
+    expect(msg.split('\n')[0]).toBe('solve: Longest Substring Without Repeating Characters, Median of Two Sorted Arrays and 1 more');
+    expect(msg).toContain('- 5. Container With Most Water');
   });
 });
