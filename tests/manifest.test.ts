@@ -2,6 +2,7 @@
 // a deliberate change, with its justification updated in docs/store-listing.md.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import pkg from '../package.json';
+import { LOGIN_ORIGIN } from '../core/auth/config';
 
 interface ContentScript {
   matches: string[];
@@ -28,7 +29,8 @@ describe('extension manifest', () => {
     expect(manifest.permissions).toEqual(['storage', 'alarms']);
     expect(manifest).not.toHaveProperty('host_permissions');
     expect(manifest).not.toHaveProperty('optional_permissions');
-    expect(manifest).not.toHaveProperty('optional_host_permissions');
+    // Requested only at sign-in, so installing shows no GitHub warning.
+    expect(manifest.optional_host_permissions).toEqual([LOGIN_ORIGIN]);
   });
 
   it('runs content scripts on LeetCode problem pages only', () => {

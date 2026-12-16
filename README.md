@@ -64,14 +64,21 @@ select the `.output/chrome-mv3` folder. Reload any LeetCode tab you already had 
 
 ## First-time setup
 
-1. [Create a repository](https://github.com/new) for your solutions. An empty one is fine.
-   Public means anyone can read your solutions and notes.
-2. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new):
-   - **Repository access:** *Only select repositories*, and pick that one repository.
-   - **Permissions:** under repository permissions, set **Contents** to **Read and write**.
-     Nothing else is needed.
-3. Click the LeetResume toolbar icon, enter `owner/repo` and the token, press
-   **Test connection**, then **Save**.
+[Create a repository](https://github.com/new) for your solutions. An empty one is fine.
+Public means anyone can read your solutions and notes. Then click the LeetResume toolbar icon.
+
+**Sign in with GitHub** (shown when the build has a [GitHub App](docs/GITHUB_APP.md) configured):
+
+1. Click **Sign in with GitHub** and allow the permission it asks for.
+2. Copy the code, open GitHub and enter it. Only enter a code LeetResume has just shown you.
+3. Follow **Choose which repositories LeetResume can use** and select your repository.
+4. Back in the popup, press **Refresh list**, pick the repository and **Save**.
+
+**Or use an access token:**
+
+1. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) with
+   **Only select repositories** set to your repository, and **Contents: Read and write**.
+2. Enter `owner/repo` and the token, press **Test connection**, then **Save**.
 
 ![The popup before GitHub is connected](docs/store-assets/3-setup.png)
 
@@ -128,8 +135,8 @@ is added.
 
 ## Privacy
 
-No server, no analytics. Your token is stored unencrypted in the extension's local storage
-and sent only to GitHub, so limit it to one repository as above. Details:
+No server, no analytics. Your GitHub tokens are stored unencrypted in the extension's local
+storage and sent only to GitHub, so give access to just the one repository. Details:
 [privacy policy](docs/PRIVACY.md).
 
 ## Troubleshooting
@@ -138,8 +145,8 @@ and sent only to GitHub, so limit it to one repository as above. Details:
 | --- | --- |
 | No **Notes** button, or nothing happens on submit | Reload the LeetCode tab. Tabs opened before installing or updating the extension are not connected. |
 | "Solve not saved" | Reload the tab and submit again. If it repeats, LeetCode may have changed: see [maintenance notes](docs/MAINTENANCE.md). |
-| "GitHub rejected the token" | The token is wrong or expired. Create a new one and save it. |
-| "does not have permission" | Give the token **Contents: Read and write** on the repository. |
+| "GitHub rejected the token" | Sign out and sign in again, or create a new token and save it. |
+| "does not have permission" | Signed in: add the repository under **Choose which repositories**. Token: give it **Contents: Read and write**. |
 | "Repository or branch not found" | Check `owner/repo`, the branch, and that the token includes that repository. |
 | "leetcode-index.json ... is not valid" | It was edited into an invalid state and left untouched. Fix it or delete it, then **Sync now**. |
 | Offline, rate limit or GitHub errors | Nothing to do. Solves stay queued and retry. |
@@ -180,7 +187,6 @@ verdict requests     accepted submission            notes, syncs            (Git
 ## Roadmap
 
 - Chrome Web Store release
-- Sign in with GitHub instead of pasting a token
 - Importing past submissions, if users ask for it
 
 ## License

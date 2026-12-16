@@ -11,6 +11,9 @@ export default defineConfig({
     // No host permissions: the GitHub API is called with CORS, and LeetCode access happens
     // through content scripts that are matched to leetcode.com only.
     permissions: ['storage', 'alarms'],
+    // Asked for only when the user clicks "Sign in with GitHub": GitHub's sign-in
+    // endpoints do not allow CORS, unlike its API.
+    optional_host_permissions: ['https://github.com/login/*'],
     action: { default_title: 'LeetResume' },
   },
 });

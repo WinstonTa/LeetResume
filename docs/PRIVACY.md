@@ -30,15 +30,21 @@ the code or test cases of failed attempts.
 
 In the extension's local storage (`chrome.storage.local`), which is not synced between devices:
 
-- your GitHub settings: access token, repository, branch and timezone;
+- your GitHub settings: repository, branch, timezone, and either the access token you pasted
+  or the tokens from signing in with GitHub;
 - solutions waiting to be uploaded, with their notes;
 - note edits waiting to be uploaded;
 - scratchpad drafts (the 50 most recent problems);
 - the status of the last upload.
 
-The access token is stored **unencrypted**. Anyone who can read your browser profile can
-read it. Use a fine-grained token limited to one repository with only
-**Contents: Read and write**, and revoke it on GitHub if you lose the device.
+Tokens are stored **unencrypted**. Anyone who can read your browser profile can read them.
+
+- **Sign in with GitHub** gives access only to the repositories you choose for the LeetResume
+  GitHub App. Its token expires after 8 hours and is renewed automatically.
+- **A pasted token** should be fine-grained, limited to one repository, with only
+  **Contents: Read and write**.
+
+Revoke either on GitHub if you lose the device.
 
 ## Where data goes
 
@@ -46,6 +52,7 @@ read it. Use a fine-grained token limited to one repository with only
 | --- | --- | --- |
 | `leetcode.com` | The submission id and problem name, with your session | To look up your own submission |
 | `api.github.com` | Your token, and the files to commit | To write to the repository you chose |
+| `github.com/login` | The app's public id and your sign-in codes and renewal token | Only if you sign in with GitHub |
 
 Nothing is sent anywhere else. A commit contains your solution code, your notes, problem
 details, submission ids and times, attempts, failed verdicts, solving time, runtime and
@@ -60,7 +67,8 @@ do not want that. GitHub's handling of the data is covered by
 - Removing the extension deletes everything it stored on your device.
 - Files already committed stay in your repository until you delete them. Deleting a file
   does not remove it from the repository's history.
-- Revoke the token at any time in GitHub under Settings, Developer settings.
+- **Sign out** in the popup deletes the sign-in tokens from your device. To withdraw access,
+  revoke the app under GitHub Settings, Applications, or a pasted token under Developer settings.
 
 ## Limited use
 

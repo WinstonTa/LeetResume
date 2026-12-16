@@ -27,8 +27,8 @@ Copy these into the developer dashboard. Check the two URLs exist before submitt
 > - Solves wait safely on your device if you are offline or not set up yet
 > - No LeetResume server, no analytics: data goes from your browser to your repository
 >
-> You need a GitHub account, a repository, and a fine-grained access token limited to that
-> repository. Only solutions accepted after installing are saved.
+> You need a GitHub account and a repository. Sign in with GitHub and choose that repository,
+> or paste an access token limited to it. Only solutions accepted after installing are saved.
 >
 > LeetResume is an independent project, not affiliated with or endorsed by LeetCode or GitHub.
 
@@ -51,6 +51,7 @@ Copy these into the developer dashboard. Check the two URLs exist before submitt
 | --- | --- |
 | `storage` | Keeps the user's GitHub settings, scratchpad drafts, and solutions waiting to be uploaded, so none are lost. |
 | `alarms` | Uploads a held solution when its note-taking window ends and retries uploads that failed. |
+| Optional host access (`github.com/login/*`) | Requested when the user clicks "Sign in with GitHub", to run GitHub's device sign-in. |
 | Host access (`leetcode.com/problems/*`, `leetcode.com/contest/*/problems/*`) | Detects the user's own submissions on problem pages, reads the accepted solution, and shows the notes panel. |
 
 The interceptor content script runs in the page's main world. If asked why: it only
@@ -59,7 +60,7 @@ it changes no request or response.
 
 **Remote code:** No. All code is in the package.
 
-**Data collected** (tick these): Authentication information (the GitHub token, stored
+**Data collected** (tick these): Authentication information (GitHub tokens, stored
 locally and sent only to GitHub) · Website content (solution code and problem details) ·
 User activity (submission times and attempts). Tick the three "I certify" statements.
 
@@ -67,8 +68,9 @@ User activity (submission times and attempts). Tick the three "I certify" statem
 
 ## Test instructions for the reviewer
 
-> Needs a free LeetCode account and a GitHub repository with a fine-grained token
-> (Contents: Read and write). Enter them in the toolbar popup, open
+> Needs a free LeetCode account and a GitHub repository. In the toolbar popup, sign in with
+> GitHub and choose the repository (or paste a fine-grained token with Contents: Read and
+> write), then open
 > https://leetcode.com/problems/two-sum/, submit a correct solution, and the notes panel
 > opens. Press "Save & sync" and the commit appears in the repository.
 

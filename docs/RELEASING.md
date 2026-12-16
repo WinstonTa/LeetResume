@@ -3,8 +3,9 @@
 ## Before the first submission
 
 1. Revoke any token used during development and create a fresh one.
-2. Register a [Chrome Web Store developer account](https://chrome.google.com/webstore/devconsole) (one-time fee).
-3. Publish this repository, then host the privacy policy: GitHub, Settings, Pages, deploy
+2. Register the GitHub App and fill in `core/auth/config.ts` ([steps](GITHUB_APP.md)).
+3. Register a [Chrome Web Store developer account](https://chrome.google.com/webstore/devconsole) (one-time fee).
+4. Publish this repository, then host the privacy policy: GitHub, Settings, Pages, deploy
    from `main`, folder `/docs`. The policy is then at
    `https://winstonta.github.io/LeetResume/PRIVACY`. Everything else in `docs/` is published too.
 
