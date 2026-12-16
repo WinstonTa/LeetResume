@@ -4,7 +4,7 @@ import { PendingStore, type KeyValueStorage } from '../core/pending';
 import { INDEX_PATH } from '../core/sync/engine';
 import { SyncRunner, backoffSec, initialStatus, type SyncStatus } from '../core/sync/runner';
 import { SettingsStore, parseRepoInput, parseSettings, redact, testConnection, type Settings } from '../core/sync/settings';
-import { FakeGitHub, rateLimited, serverError } from './fake-github';
+import { FakeGitHub, jsonResponse, rateLimited, serverError } from './fake-github';
 import { makeSolve } from './helpers';
 
 class MemoryStorage implements KeyValueStorage {
@@ -294,10 +294,23 @@ describe('settings', () => {
 });
 
 describe('testConnection', () => {
-  it('succeeds without writing anything', async () => {
+  it('succeeds without changing any files or history', async () => {
+    const before = fake.commitCount();
     const r = await testConnection(SETTINGS(), fake.fetch);
     expect(r).toEqual({ ok: true, message: 'Connected to me/leetcode on main.' });
-    expect(fake.writes()).toEqual([]);
+    // The only write is an unreferenced blob, which proves the token may write.
+    expect(fake.writes().map((w) => w.path)).toEqual(['/git/blobs']);
+    expect(fake.commitCount()).toBe(before);
+  });
+
+  it('catches a token that can read but not write, even when the account can push', async () => {
+    fake.failNext(
+      (r) => r.path === '/git/blobs',
+      () => jsonResponse(403, { message: 'Resource not accessible by personal access token' }),
+    );
+    const r = await testConnection(SETTINGS(), fake.fetch);
+    expect(r.ok).toBe(false);
+    expect(r.message).toContain('Contents: Read and write');
   });
 
   it('explains a read-only token', async () => {

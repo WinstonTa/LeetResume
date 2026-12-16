@@ -87,7 +87,11 @@ export function redact(settings: Settings): Omit<Settings, 'token'> & { token: s
 
 export type ConnectionResult = { ok: true; message: string } | { ok: false; message: string };
 
-/** Verifies a token and repository without writing anything. */
+/**
+ * Verifies a token and repository without touching any file or branch. GitHub reports the
+ * account's permissions, not the token's, so write access is proven by creating a blob that
+ * nothing references.
+ */
 export async function testConnection(settings: Settings, doFetch?: FetchLike): Promise<ConnectionResult> {
   const client = new GitHubClient(settings.token, settings.owner, settings.repo, doFetch);
   try {
@@ -97,6 +101,7 @@ export async function testConnection(settings: Settings, doFetch?: FetchLike): P
     try {
       const head = await client.getBranchHead(branch);
       if (head === null) return { ok: false, message: `The branch "${branch}" does not exist.` };
+      await client.createBlob('');
     } catch (error) {
       // An empty repository has no branches yet; the first sync creates the first commit.
       if (!(error instanceof GitHubError && error.kind === 'empty-repo')) throw error;
@@ -115,7 +120,7 @@ export function describeError(error: unknown): string {
       case 'auth':
         return 'GitHub rejected the token. It may be wrong or expired.';
       case 'forbidden':
-        return 'The token does not have permission for this repository.';
+        return 'The token does not have permission for this repository. Give it "Contents: Read and write" on it.';
       case 'not-found':
         return 'Repository or branch not found. Check the name, and that the token has access to it.';
       case 'rate-limit':
