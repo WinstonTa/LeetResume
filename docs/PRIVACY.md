@@ -28,7 +28,7 @@ It does not read your LeetCode password, profile or old submissions, or LeetCode
 **Failed submissions.** By default their code is not stored or uploaded; only the verdicts go
 with the accepted solution. If you switch on **Save missed attempts** in the popup, each
 submission LeetCode does not accept is also committed to your repository: its code, language,
-time, verdict, how many tests passed, and the problem's details.
+time, verdict, how many tests passed, the problem's details, and any notes you write about it.
 
 ## What is stored on your device
 

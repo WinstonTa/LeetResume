@@ -166,15 +166,13 @@ export default defineBackground(() => {
 
     // Queued durably first, held for the notes panel, and released by notes-submit or the alarm.
     // A failed sync never loses the solve.
-    // A miss has no notes to wait for, so it is committed straight away.
-    const releaseAt = message.solve.failed ? undefined : Date.now() + NOTES_GRACE_MS;
+    const releaseAt = Date.now() + NOTES_GRACE_MS;
     store
       .add(message.solve, releaseAt)
       .then(async (added) => {
-        console.log('LeetResume queued', message.solve.slug, added ? '(new)' : '(duplicate)');
-        sendResponse({ ok: true, added, ...(added && releaseAt !== undefined ? { releaseAt } : {}) } satisfies BackgroundReply);
-        if (message.solve.failed) await sync('missed-attempt');
-        else await scheduleRelease();
+        console.log('LeetResume queued', message.solve.slug, added ? '(new, held for notes)' : '(duplicate)');
+        sendResponse({ ok: true, added, ...(added ? { releaseAt } : {}) } satisfies BackgroundReply);
+        await scheduleRelease();
       })
       .catch((error: unknown) => sendResponse({ ok: false, error: String(error) } satisfies BackgroundReply));
     return true; // keep the channel open for the async reply

@@ -20,6 +20,7 @@ Additive only; `version` stays 1. An optional top-level `failedAttempts` array, 
 | `status` | yes | LeetCode's verdict, e.g. `Wrong Answer` |
 | `testsPassed`, `testsTotal` | no | Absent for compile errors, or if the page did not report them |
 | `path` | yes | The code as submitted, under `problems/<dir>/attempts/` |
+| `notes` | no | Same shape as other notes; what the author wrote about this miss |
 
 Example fixtures: `fixtures/missed-attempts.index.json` and
 `fixtures/invalid/duplicate-failed-attempt.json`.

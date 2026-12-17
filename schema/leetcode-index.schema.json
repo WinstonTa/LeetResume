@@ -63,6 +63,10 @@
           "type": "string",
           "pattern": "^problems/[^/]+/attempts/[^/]+$",
           "description": "Repo-relative path of the code as submitted."
+        },
+        "notes": {
+          "$ref": "#/$defs/notes",
+          "description": "What the author wrote about this miss. Never part of `problems[slug].notes`."
         }
       }
     },

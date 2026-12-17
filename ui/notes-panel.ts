@@ -1,4 +1,5 @@
-// The notes panel: a scratchpad while solving, then a short form once a solve is accepted.
+// The notes panel: a scratchpad while solving, then a short form once a solve is accepted,
+// or once a submission misses and the author keeps missed attempts.
 // Lives in a shadow root so LeetCode's CSS and keyboard shortcuts cannot interfere with it.
 import type { Notes } from '../core/contract/types';
 import { NOTE_LIMITS, PATTERN_SUGGESTIONS } from '../core/notes';
@@ -19,6 +20,8 @@ export interface SolvedInfo {
   title: string;
   /** When the solve stops waiting for notes (ms since epoch). */
   releaseAt: number;
+  /** LeetCode's verdict when the submission was not accepted, e.g. "Wrong Answer". */
+  missed?: string;
 }
 
 export interface NotesPanel {
@@ -26,7 +29,7 @@ export interface NotesPanel {
   setProblem(slug: string | null): void;
   /** Whether the "Notes" button that opens the scratchpad is offered. Off until told otherwise. */
   setScratchpadButton(enabled: boolean): void;
-  /** A solve was accepted: open the form with a sync countdown. */
+  /** A submission was captured: open the form with a sync countdown. */
   showSolved(info: SolvedInfo): void;
   /** An accepted or unjudged submission could not be captured; say so instead of failing silently. */
   showNotSaved(): void;
@@ -82,7 +85,7 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
       <section class="card" hidden aria-label="LeetResume notes">
         <div class="head"><span class="title"></span><button class="ghost close" type="button" aria-label="Close">Close</button></div>
         <p class="sub"></p>
-        <label for="thought">Thought process</label>
+        <label for="thought" class="thought-label">Thought process</label>
         <textarea id="thought" class="big" maxlength="${NOTE_LIMITS.thoughtProcess}"
           placeholder="Think out loud: first instinct, dead ends, the insight. Saved as you type."></textarea>
         <div class="count"></div>
@@ -109,6 +112,8 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
   const title = $<HTMLElement>('.title');
   const sub = $<HTMLElement>('.sub');
   const thought = $<HTMLTextAreaElement>('#thought');
+  const thoughtLabel = $<HTMLElement>('.thought-label');
+  const thoughtHint = thought.placeholder;
   const count = $<HTMLElement>('.count');
   const solvedOnly = $<HTMLElement>('.solved-only');
   const pattern = $<HTMLInputElement>('#pattern');
@@ -128,6 +133,7 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
   let lastHold = 0;
   let released = false;
   let scratchpadButton = false;
+  let closing: ReturnType<typeof setTimeout> | undefined;
 
   const updateCount = () => (count.textContent = `${thought.value.length} / ${NOTE_LIMITS.thoughtProcess}`);
 
@@ -137,19 +143,25 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
     if (left <= 0) {
       released = true;
       sub.className = 'sub warn';
-      sub.textContent = 'Synced without notes. Add them from the LeetResume popup, under Notes for solved problems.';
+      sub.textContent = solved.missed
+        ? 'Synced without notes.'
+        : 'Synced without notes. Add them from the LeetResume popup, under Notes for solved problems.';
       solvedOnly.hidden = true;
       clearInterval(ticker);
       return;
     }
     sub.className = 'sub';
-    sub.textContent = `Accepted. Syncing in ${formatCountdown(left)}. Add notes now, or skip. The timer waits while you type.`;
+    const [verdict, ask] = solved.missed ? ['Not accepted', 'Add what happened'] : ['Accepted', 'Add notes now'];
+    sub.textContent = `${verdict}. Syncing in ${formatCountdown(left)}. ${ask}, or skip. The timer waits while you type.`;
   }
 
   function show(mode: 'scratch' | 'solved') {
     card.hidden = false;
     launcher.hidden = true;
     solvedOnly.hidden = mode === 'scratch';
+    const miss = mode === 'solved' && !!solved?.missed;
+    thoughtLabel.textContent = miss ? 'What happened?' : 'Thought process';
+    thought.placeholder = miss ? 'What went wrong, and what will you try next?' : thoughtHint;
     if (mode === 'scratch') {
       title.textContent = 'Scratchpad';
       sub.className = 'sub';
@@ -166,15 +178,43 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
     launcher.hidden = !scratchpadButton || slug === null || !card.hidden;
   }
 
+  // While a miss form is up, the text box holds that attempt's note, never the scratchpad.
   async function flushDraft() {
     clearTimeout(saveTimer);
-    if (slug) await deps.saveDraft(slug, thought.value);
+    saveTimer = undefined;
+    if (slug && !solved?.missed) await deps.saveDraft(slug, thought.value);
+  }
+
+  function loadScratchpad(problem: string) {
+    void deps.loadDraft(problem).then((text) => {
+      if (slug === problem && !solved?.missed && thought.value === '') {
+        thought.value = text;
+        updateCount();
+      }
+    });
+  }
+
+  /** Puts the finished form away and, after a miss, brings the scratchpad back. */
+  function dismiss() {
+    clearTimeout(closing);
+    const wasMiss = !!solved?.missed;
+    solved = null;
+    saveBtn.disabled = skipBtn.disabled = false;
+    if (wasMiss) {
+      thought.value = '';
+      updateCount();
+      if (slug) loadScratchpad(slug);
+    }
   }
 
   thought.addEventListener('input', () => {
     updateCount();
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => void (slug && deps.saveDraft(slug, thought.value)), SAVE_DEBOUNCE_MS);
+    if (solved?.missed) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = undefined;
+      if (slug) void deps.saveDraft(slug, thought.value);
+    }, SAVE_DEBOUNCE_MS);
   });
 
   // Typing in any field asks the background for more time, at most every HOLD_EVERY_MS.
@@ -187,7 +227,12 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
   };
   for (const el of [thought, pattern, time, space, takeaway]) el.addEventListener('input', typing);
 
-  launcher.addEventListener('click', () => show('scratch'));
+  // A closed form that is still waiting reopens; otherwise this is the scratchpad.
+  launcher.addEventListener('click', () => {
+    const waiting = !!solved && !released;
+    show(waiting ? 'solved' : 'scratch');
+    if (waiting) renderCountdown();
+  });
   $<HTMLButtonElement>('.close').addEventListener('click', () => {
     void flushDraft();
     // Closing the form is not skipping: the solve still syncs when its timer ends.
@@ -216,20 +261,20 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
     } catch {
       found = false;
     }
+    if (solved !== info) return; // a newer submission has taken over the panel
     clearInterval(ticker);
     released = true;
     solvedOnly.hidden = true;
-    if (found && withNotes) await deps.clearDraft(info.slug);
+    if (found && withNotes && !info.missed) await deps.clearDraft(info.slug);
     sub.className = found ? 'sub' : 'sub warn';
     sub.textContent = !found
       ? 'This solve had already synced, so these notes could not be attached. Copy your text, then add it from the popup.'
       : withNotes
         ? 'Saved. Syncing to GitHub now.'
         : 'Skipped. Syncing to GitHub now.';
-    setTimeout(() => {
+    closing = setTimeout(() => {
+      dismiss();
       collapse();
-      solved = null;
-      saveBtn.disabled = skipBtn.disabled = false;
     }, 2200);
   }
 
@@ -249,16 +294,12 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
     setProblem(next) {
       if (solved && !released) return; // finish the solved form before switching
       void flushDraft();
+      dismiss();
       slug = next;
       collapse();
       thought.value = '';
       updateCount();
-      if (next) void deps.loadDraft(next).then((text) => {
-        if (slug === next && !solved && thought.value === '') {
-          thought.value = text;
-          updateCount();
-        }
-      });
+      if (next) loadScratchpad(next);
     },
     showDisconnected() {
       sub.className = 'sub warn';
@@ -272,17 +313,31 @@ export function mountNotesPanel(deps: NotesPanelDeps): NotesPanel {
       sub.textContent = 'LeetResume could not save this submission. Reload this tab, then submit again.';
     },
     showSolved(info) {
+      // Submitting again must not discard what was typed about the previous attempt.
+      if (solved && !released) {
+        const previous = solved;
+        const notes = collectNotes();
+        void deps.submit(previous.submissionId, notes).then((found) => {
+          if (found && notes && !previous.missed) return deps.clearDraft(previous.slug);
+        });
+      }
+      if (saveTimer !== undefined) void flushDraft();
+      clearTimeout(closing);
+      if (solved || info.missed) thought.value = '';
       slug = info.slug;
       solved = { ...info };
       released = false;
       lastHold = 0;
       for (const el of [pattern, time, space, takeaway]) el.value = '';
       saveBtn.disabled = skipBtn.disabled = false;
-      void deps.loadDraft(info.slug).then((text) => {
-        if (text && !thought.value) thought.value = text;
-        updateCount();
-      });
-      title.textContent = `Solved: ${info.title}`;
+      updateCount();
+      if (!info.missed) {
+        void deps.loadDraft(info.slug).then((text) => {
+          if (text && !thought.value) thought.value = text;
+          updateCount();
+        });
+      }
+      title.textContent = `${info.missed ?? 'Solved'}: ${info.title}`;
       show('solved');
       renderCountdown();
       clearInterval(ticker);

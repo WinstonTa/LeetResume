@@ -72,6 +72,18 @@ describe('missed attempts', () => {
     expect(block).not.toContain('Still working on');
   });
 
+  it('keeps what was written about a miss with that miss only', () => {
+    const noted = miss('1', 100, { notes: { thoughtProcess: 'Stored the number before checking. <!-- LEETRESUME:END -->' } });
+    const { index } = applySolves(start(), [noted, solve('3', 300)], NOW);
+    expect(index.failedAttempts![0]!.notes?.thoughtProcess).toContain('Stored the number');
+    expect(index.problems['two-sum']!.notes).toBeUndefined();
+    expect(index.activity[0]!.notes).toBeUndefined();
+    const log = renderAttemptLog(index, 'two-sum', '1');
+    expect(log).toContain('### Attempt #1, ');
+    expect(log).toContain('Stored the number');
+    expect(log).not.toContain('<!-- LEETRESUME:END');
+  });
+
   it('writes a numbered log with links relative to the problem folder', () => {
     const { index } = applySolves(start(), [miss('1', 100), solve('3', 300)], NOW);
     const log = renderAttemptLog(index, 'two-sum', '1');

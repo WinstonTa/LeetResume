@@ -84,6 +84,8 @@ export interface FailedAttempt {
   testsPassed?: number;
   testsTotal?: number;
   path: string;
+  /** What was written about this miss; never part of `Problem.notes`. */
+  notes?: Notes;
 }
 
 export interface LeetcodeIndex {

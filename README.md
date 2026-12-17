@@ -97,7 +97,8 @@ Only submissions made after you install are saved; there is no import of past on
 
 Switch on **Save missed attempts** in the popup and every submission LeetCode rejects gets its
 own commit, such as `attempt #2: 1. Two Sum (Wrong Answer, python3)`. The problem's folder
-gets a numbered history, and the numbers start again after each accept. Misses never count as
+gets a numbered history, and the numbers start again after each accept. The notes panel opens
+after a miss too, so you can record what went wrong. Misses never count as
 solves. It is off by default; in a public repository, anyone can read them.
 
 ## Your data

@@ -55,7 +55,10 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
 
     // A miss is only logged: it never becomes a solution, a solve or part of a streak.
     if (solve.failed) {
-      (index.failedAttempts ??= []).push(toFailedAttempt(solve, solve.failed, index.timezone));
+      (index.failedAttempts ??= []).push({
+        ...toFailedAttempt(solve, solve.failed, index.timezone),
+        ...(solve.notes ? { notes: mergeNotes(undefined, solve.notes, nowMs) } : {}),
+      });
       recorded.push(solve);
       continue;
     }

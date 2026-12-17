@@ -140,12 +140,22 @@ export default defineContentScript({
           }
         } else if (outcome.status === 'not-accepted') {
           log.info(`submission ${submissionId}: ${outcome.label}, recorded as a failed attempt`);
-          if (outcome.missError) log.warn(`missed attempt ${submissionId} not saved: ${outcome.missError}`);
+          if (outcome.missError) {
+            log.warn(`missed attempt ${submissionId} not saved: ${outcome.missError}`);
+            panel?.showNotSaved();
+          }
           if (outcome.miss) {
-            // No notes panel for a miss; it goes straight to the queue.
             const reply = await send({ type: 'solve-captured', solve: outcome.miss });
-            if (reply?.ok) log.info(`missed attempt ${submissionId} queued`);
-            else log.warn(`the background worker did not confirm missed attempt ${submissionId}`, reply ?? 'no reply');
+            if (reply?.ok) {
+              if (reply.added && reply.releaseAt !== undefined) {
+                const { slug: missed, title } = outcome.miss;
+                panel?.showSolved({ submissionId, slug: missed, title, releaseAt: reply.releaseAt, missed: outcome.label });
+              }
+              log.info(`missed attempt ${submissionId} queued`);
+            } else {
+              log.warn(`the background worker did not confirm missed attempt ${submissionId}`, reply ?? 'no reply');
+              panel?.showNotSaved();
+            }
           }
         } else {
           log.warn(`could not capture submission ${submissionId}:`, outcome);
