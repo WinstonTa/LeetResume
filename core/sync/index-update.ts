@@ -1,7 +1,7 @@
 import { isValidTimeZone, localDate } from '../contract/dates';
 import { attemptPath, solutionPath } from '../contract/paths';
 import { mergeNotes } from '../notes';
-import type { ActivityEntry, LeetcodeIndex, Notes, Problem, Solution } from '../contract/types';
+import type { ActivityEntry, FailedAttempt, LeetcodeIndex, Notes, Problem, Solution } from '../contract/types';
 import { validateIndex } from '../contract/validate';
 import type { CapturedSolve } from '../leetcode/types';
 import type { NoteEdit } from '../note-edits';
@@ -41,7 +41,7 @@ export interface ApplyResult {
  */
 export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs: number): ApplyResult {
   const index: LeetcodeIndex = structuredClone(base);
-  const known = new Set(index.activity.map((a) => a.submissionId));
+  const known = new Set([...index.activity, ...(index.failedAttempts ?? [])].map((a) => a.submissionId));
   const written: CapturedSolve[] = [];
   const recorded: CapturedSolve[] = [];
   const duplicates: string[] = [];
@@ -52,6 +52,13 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
       continue;
     }
     known.add(solve.submissionId);
+
+    // A miss is only logged: it never becomes a solution, a solve or part of a streak.
+    if (solve.failed) {
+      (index.failedAttempts ??= []).push(toFailedAttempt(solve, solve.failed, index.timezone));
+      recorded.push(solve);
+      continue;
+    }
 
     const existing = index.problems[solve.slug];
     const previous = existing?.solutions[solve.lang];
@@ -81,8 +88,7 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
       at: solve.submittedAt,
       lang: solve.lang,
       submissionId: solve.submissionId,
-      attempts: solve.attempts,
-      ...(solve.failedStatuses.length ? { failedStatuses: solve.failedStatuses } : {}),
+      ...countAttempts(index, solve),
       ...(solve.elapsedSec !== undefined ? { elapsedSec: solve.elapsedSec } : {}),
       path: attemptPath(solve.frontendId, solve.slug, solve.lang, solve.submissionId),
       ...(solve.runtime !== undefined ? { runtime: solve.runtime } : {}),
@@ -95,6 +101,7 @@ export function applySolves(base: LeetcodeIndex, solves: CapturedSolve[], nowMs:
   }
 
   index.activity.sort((a, b) => a.at - b.at); // stable, so equal timestamps keep arrival order
+  index.failedAttempts?.sort((a, b) => a.at - b.at);
   index.updatedAt = new Date(nowMs).toISOString();
 
   const check = validateIndex(index);
@@ -154,6 +161,38 @@ export function applyNoteEdits(base: LeetcodeIndex, edits: NoteEdit[], nowMs: nu
   const check = validateIndex(index);
   if (!check.ok) throw new InvalidIndexError(check.errors);
   return { index, changed, applied, missing };
+}
+
+/**
+ * The page forgets its misses on reload; saved ones do not. Use whichever record saw more
+ * of the run since the previous accept.
+ */
+function countAttempts(index: LeetcodeIndex, solve: CapturedSolve): { attempts: number; failedStatuses?: string[] } {
+  const previous = index.activity.findLast((a) => a.slug === solve.slug && a.at <= solve.submittedAt)?.at ?? -Infinity;
+  const saved = (index.failedAttempts ?? [])
+    .filter((a) => a.slug === solve.slug && a.at > previous && a.at <= solve.submittedAt)
+    .sort((a, b) => a.at - b.at);
+  const statuses = saved.length >= solve.attempts ? saved.slice(0, 20).map((a) => a.status) : solve.failedStatuses;
+  return {
+    attempts: Math.max(solve.attempts, saved.length + 1),
+    ...(statuses.length ? { failedStatuses: statuses } : {}),
+  };
+}
+
+function toFailedAttempt(solve: CapturedSolve, failed: NonNullable<CapturedSolve['failed']>, timezone: string): FailedAttempt {
+  return {
+    slug: solve.slug,
+    frontendId: solve.frontendId,
+    title: solve.title,
+    difficulty: solve.difficulty,
+    tags: solve.tags,
+    date: localDate(solve.submittedAt, timezone),
+    at: solve.submittedAt,
+    lang: solve.lang,
+    submissionId: solve.submissionId,
+    ...failed,
+    path: attemptPath(solve.frontendId, solve.slug, solve.lang, solve.submissionId),
+  };
 }
 
 function toSolution(solve: CapturedSolve): Solution {

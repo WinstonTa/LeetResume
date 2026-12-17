@@ -1,4 +1,5 @@
-import type { LeetcodeIndex } from '../contract/types';
+import { problemDir } from '../contract/paths';
+import type { FailedAttempt, LeetcodeIndex } from '../contract/types';
 
 export const README_START = '<!-- LEETRESUME:START -->';
 export const README_END = '<!-- LEETRESUME:END -->';
@@ -39,6 +40,16 @@ export function renderReadmeBlock(index: LeetcodeIndex): string {
     `**${problems.length} solved** · Easy ${count('Easy')} · Medium ${count('Medium')} · Hard ${count('Hard')}` +
     (last && lastProblem ? ` · Last solved: [${cell(lastProblem.title)}](https://leetcode.com/problems/${last.slug}/) on ${last.date}` : '');
 
+  // Misses get a column, and unsolved problems a table, only once there are any.
+  const misses = new Map<string, FailedAttempt[]>();
+  for (const a of index.failedAttempts ?? []) misses.set(a.slug, [...(misses.get(a.slug) ?? []), a]);
+  const history = (slug: string, frontendId: string) =>
+    misses.has(slug) ? `[${misses.get(slug)!.length}](${encodeURI(problemDir(frontendId, slug))})` : '0';
+  const unsolved = [...misses]
+    .filter(([slug]) => !index.problems[slug])
+    .map(([slug, list]) => ({ slug, last: list[list.length - 1]! }))
+    .sort((a, b) => b.last.at - a.last.at);
+
   const rows = problems
     // Newest first; problem number settles ties.
     .sort(([x, a], [y, b]) => (latest.get(y)?.at ?? 0) - (latest.get(x)?.at ?? 0) || compareFrontendId(a.frontendId, b.frontendId))
@@ -47,7 +58,7 @@ export function renderReadmeBlock(index: LeetcodeIndex): string {
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([lang, s]) => `[${cell(lang)}](${encodeURI(s.path)})`)
         .join(', ');
-      return `| ${cell(p.frontendId)} | [${cell(p.title)}](https://leetcode.com/problems/${slug}/) | ${p.difficulty} | ${cell(p.tags.join(', '))} | ${langs} | ${solves.get(slug) ?? 0} | ${latest.get(slug)?.date ?? ''} |`;
+      return `| ${cell(p.frontendId)} | [${cell(p.title)}](https://leetcode.com/problems/${slug}/) | ${p.difficulty} | ${cell(p.tags.join(', '))} | ${langs} | ${solves.get(slug) ?? 0} | ${latest.get(slug)?.date ?? ''} |${misses.size ? ` ${history(slug, p.frontendId)} |` : ''}`;
     });
 
   return [
@@ -57,9 +68,22 @@ export function renderReadmeBlock(index: LeetcodeIndex): string {
     '',
     summary,
     '',
-    '| # | Problem | Difficulty | Topics | Solutions | Solves | Last solved |',
-    '| ---: | --- | --- | --- | --- | ---: | --- |',
+    `| # | Problem | Difficulty | Topics | Solutions | Solves | Last solved |${misses.size ? ' Misses |' : ''}`,
+    `| ---: | --- | --- | --- | --- | ---: | --- |${misses.size ? ' ---: |' : ''}`,
     ...rows,
+    ...(unsolved.length
+      ? [
+          '',
+          '### Still working on',
+          '',
+          '| # | Problem | Difficulty | Attempts | Last result | Last tried |',
+          '| ---: | --- | --- | ---: | --- | --- |',
+          ...unsolved.map(
+            ({ slug, last }) =>
+              `| ${cell(last.frontendId)} | [${cell(last.title)}](https://leetcode.com/problems/${slug}/) | ${last.difficulty} | ${history(slug, last.frontendId)} | ${cell(last.status)} | ${last.date} |`,
+          ),
+        ]
+      : []),
     README_END,
   ].join('\n');
 }
