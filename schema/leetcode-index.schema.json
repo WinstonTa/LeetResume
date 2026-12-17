@@ -30,9 +30,42 @@
       "type": "array",
       "description": "Append-only log of accepted solves, oldest first. Re-solving a problem appends a new entry rather than rewriting history, so heatmaps and streaks stay correct. Entries are deduplicated by `submissionId`.",
       "items": { "$ref": "#/$defs/activityEntry" }
+    },
+    "failedAttempts": {
+      "type": "array",
+      "description": "Submissions LeetCode did not accept, oldest first. Present only if the author turned this on. Deliberately separate from `activity`, so solve counts and streaks ignore it. A problem listed here need not be in `problems`, which holds solved problems only. Attempt numbers are not stored: count a problem's misses since its previous accepted solve.",
+      "items": { "$ref": "#/$defs/failedAttempt" }
     }
   },
   "$defs": {
+    "failedAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "frontendId", "title", "difficulty", "tags", "date", "at", "lang", "submissionId", "status", "path"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "frontendId": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "difficulty": { "enum": ["Easy", "Medium", "Hard"] },
+        "tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Calendar date of the submission in the index `timezone`."
+        },
+        "at": { "type": "integer", "minimum": 0, "description": "Unix seconds." },
+        "lang": { "type": "string" },
+        "submissionId": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1, "maxLength": 100, "description": "LeetCode's verdict, e.g. \"Wrong Answer\"." },
+        "testsPassed": { "type": "integer", "minimum": 0, "description": "Test cases passed, when LeetCode reported it." },
+        "testsTotal": { "type": "integer", "minimum": 1 },
+        "path": {
+          "type": "string",
+          "pattern": "^problems/[^/]+/attempts/[^/]+$",
+          "description": "Repo-relative path of the code as submitted."
+        }
+      }
+    },
     "problem": {
       "type": "object",
       "additionalProperties": false,

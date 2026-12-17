@@ -57,5 +57,17 @@ export function validateIndex(data: unknown): ValidationResult {
     }
   });
 
+  let previousMissAt = -Infinity;
+  (index.failedAttempts ?? []).forEach((entry, i) => {
+    const where = `failedAttempts[${i}]`;
+    if (seenSubmissions.has(entry.submissionId)) errors.push(`${where}: duplicate submissionId "${entry.submissionId}"`);
+    seenSubmissions.add(entry.submissionId);
+    if (entry.at < previousMissAt) errors.push(`${where}: not in chronological order`);
+    previousMissAt = Math.max(previousMissAt, entry.at);
+    if (tzOk && localDate(entry.at, index.timezone) !== entry.date) {
+      errors.push(`${where}: date "${entry.date}" does not match ${localDate(entry.at, index.timezone)} in ${index.timezone}`);
+    }
+  });
+
   return errors.length ? { ok: false, errors } : { ok: true, index };
 }

@@ -7,7 +7,7 @@ const fixtures = path.resolve(__dirname, '..', 'fixtures');
 const load = (rel: string): unknown => JSON.parse(readFileSync(path.join(fixtures, rel), 'utf8'));
 
 describe('validateIndex: valid fixtures', () => {
-  it.each(['minimal.index.json', 'large.index.json'])('accepts %s', (file) => {
+  it.each(['minimal.index.json', 'large.index.json', 'missed-attempts.index.json'])('accepts %s', (file) => {
     const result = validateIndex(load(file));
     expect(result.ok, result.ok ? '' : result.errors.join('\n')).toBe(true);
   });
@@ -43,6 +43,7 @@ describe('validateIndex: rejects invalid input', () => {
     'bad-timezone': /not a valid IANA zone/,
     'percentile-out-of-range': /<= 100/,
     'percentile-without-timestamp': /percentilesAt/,
+    'duplicate-failed-attempt': /failedAttempts\[1\]: duplicate/,
   };
 
   it('has an expectation for every invalid fixture file', () => {
