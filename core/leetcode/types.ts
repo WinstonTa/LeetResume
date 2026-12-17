@@ -25,7 +25,7 @@ export interface SubmissionDetails {
   titleSlug?: string;
 }
 
-/** Everything the sync step needs about one accepted submission. */
+/** Everything the sync step needs about one submission: accepted, unless `failed` is set. */
 export interface CapturedSolve {
   submissionId: string;
   slug: string;
@@ -52,4 +52,6 @@ export interface CapturedSolve {
   elapsedSec?: number;
   /** The author's write-up, attached from the notes panel before the solve is synced. */
   notes?: Notes;
+  /** Set when LeetCode did not accept it; kept only if the author saves missed attempts. */
+  failed?: { status: string; testsPassed?: number; testsTotal?: number };
 }

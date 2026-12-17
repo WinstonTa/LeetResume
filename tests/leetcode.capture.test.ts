@@ -40,6 +40,36 @@ function setup(overrides: Partial<CaptureDeps> = {}) {
 
 const input = { slug: 'two-sum', submissionId: '2217703741' };
 
+describe('captureSubmission with missed attempts saved', () => {
+  const saving = () => setup({ fetchDetails: sequence<Parsed<SubmissionDetails>>(wrong), saveMisses: async () => true });
+
+  it('hands back the wrong code, its verdict and how far it got', async () => {
+    const { deps, hints } = saving();
+    hints.post(finalHint('check-wrong-answer.json'));
+    const outcome = await captureSubmission(deps, { slug: 'two-sum', submissionId: '2217703584' });
+    expect(outcome).toMatchObject({
+      status: 'not-accepted',
+      miss: {
+        submissionId: '2217703584',
+        slug: 'two-sum',
+        title: 'Two Sum',
+        lang: 'python3',
+        failed: { status: 'Wrong Answer', testsPassed: 50, testsTotal: 66 },
+      },
+    });
+  });
+
+  it('leaves the tally out when the page never reported it', async () => {
+    const outcome = await captureSubmission(saving().deps, input);
+    expect(outcome.status === 'not-accepted' && outcome.miss?.failed).toEqual({ status: 'Wrong Answer' });
+  });
+
+  it('saves nothing while the switch is off', async () => {
+    const { deps } = setup({ fetchDetails: sequence<Parsed<SubmissionDetails>>(wrong), saveMisses: async () => false });
+    expect(await captureSubmission(deps, input)).not.toHaveProperty('miss');
+  });
+});
+
 describe('captureSubmission', () => {
   it('captures an accepted solve using the page hint for percentiles', async () => {
     const { deps, hints } = setup();

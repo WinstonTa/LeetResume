@@ -1,4 +1,4 @@
-import { toPercentile, type FinalVerdict } from './leetcode/verdict';
+import { toPercentile, toTestCounts, type FinalVerdict } from './leetcode/verdict';
 import type { CapturedSolve } from './leetcode/types';
 import { sanitizeNotes } from './notes';
 import type { Notes } from './contract/types';
@@ -82,6 +82,14 @@ export function parseCapturedSolve(data: unknown): CapturedSolve | null {
   const elapsedSec =
     typeof d.elapsedSec === 'number' && Number.isInteger(d.elapsedSec) && d.elapsedSec >= 0 ? d.elapsedSec : undefined;
 
+  let failed: CapturedSolve['failed'];
+  if (d.failed !== undefined) {
+    if (!isRecord(d.failed)) return null;
+    const { status, testsPassed, testsTotal } = d.failed;
+    if (typeof status !== 'string' || status.length === 0 || status.length > 100) return null;
+    failed = { status, ...toTestCounts(testsPassed, testsTotal) };
+  }
+
   const notes = sanitizeNotes(d.notes);
   const runtime = optionalString(d.runtime, 40);
   const memory = optionalString(d.memory, 40);
@@ -106,6 +114,7 @@ export function parseCapturedSolve(data: unknown): CapturedSolve | null {
     failedStatuses: d.failedStatuses as string[],
     ...(elapsedSec !== undefined ? { elapsedSec } : {}),
     ...(notes ? { notes } : {}),
+    ...(failed ? { failed } : {}),
   };
 }
 
@@ -180,6 +189,7 @@ export function parsePageMessage(data: unknown): PageMessage | null {
         runtimePercentile: toPercentile(v.runtimePercentile),
         memoryPercentile: toPercentile(v.memoryPercentile),
         judgedAtSec: typeof judged === 'number' && Number.isFinite(judged) && judged > 0 ? Math.floor(judged) : undefined,
+        ...toTestCounts(v.testsPassed, v.testsTotal),
       },
     };
   }

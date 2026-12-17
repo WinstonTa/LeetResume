@@ -3,7 +3,7 @@ import type { AttemptTracker } from './attempts';
 import type { HintBoard } from './hints';
 import { pollSubmission } from './poll';
 import type { CapturedSolve, QuestionInfo, SubmissionDetails } from './types';
-import { STATUS_ACCEPTED, STATUS_LABELS } from './verdict';
+import { STATUS_ACCEPTED, STATUS_LABELS, toTestCounts } from './verdict';
 
 export interface CaptureDeps {
   fetchDetails(submissionId: string): Promise<Parsed<SubmissionDetails>>;
@@ -13,13 +13,16 @@ export interface CaptureDeps {
   now(): number;
   hints: HintBoard;
   attempts: AttemptTracker;
+  /** True when the author wants missed submissions saved too. Default: no. */
+  saveMisses?(): Promise<boolean>;
   /** How long to wait for the page's own verdict before polling ourselves. Default 10 s. */
   hintWaitMs?: number;
 }
 
 export type CaptureOutcome =
   | { status: 'accepted'; solve: CapturedSolve }
-  | { status: 'not-accepted'; statusCode: number; label: string }
+  /** `miss` is what to save, when the author keeps missed attempts; `missError` says why it could not be built. */
+  | { status: 'not-accepted'; statusCode: number; label: string; miss?: CapturedSolve; missError?: string }
   | { status: 'timeout' }
   | { status: 'failed'; message: string };
 
@@ -46,7 +49,12 @@ export async function captureSubmission(
   if (details.statusCode !== STATUS_ACCEPTED) {
     const label = hint?.statusMsg ?? STATUS_LABELS[details.statusCode] ?? `Status ${details.statusCode}`;
     deps.attempts.recordFailure(input.slug, label);
-    return { status: 'not-accepted', statusCode: details.statusCode, label };
+    const outcome = { status: 'not-accepted' as const, statusCode: details.statusCode, label };
+    if (!(await deps.saveMisses?.())) return outcome;
+    const asked = await deps.fetchQuestion(details.titleSlug ?? input.slug);
+    if (!asked.ok) return { ...outcome, missError: `question lookup failed: ${asked.reason}: ${asked.message}` };
+    const failed = { status: label, ...toTestCounts(hint?.testsPassed, hint?.testsTotal) };
+    return { ...outcome, miss: { ...identify(input.submissionId, details.titleSlug ?? input.slug, asked.value, details), attempts: 1, failedStatuses: [], failed } };
   }
 
   const slug = details.titleSlug ?? input.slug;
@@ -57,17 +65,7 @@ export async function captureSubmission(
   const hasPercentile = hint?.runtimePercentile !== undefined || hint?.memoryPercentile !== undefined;
 
   const solve: CapturedSolve = {
-    submissionId: input.submissionId,
-    slug,
-    questionId: question.value.questionId,
-    frontendId: question.value.frontendId,
-    title: question.value.title,
-    difficulty: question.value.difficulty,
-    tags: question.value.tags,
-    isPaidOnly: question.value.isPaidOnly,
-    lang: details.lang,
-    code: details.code,
-    submittedAt: details.timestamp,
+    ...identify(input.submissionId, slug, question.value, details),
     runtime: details.runtimeDisplay,
     memory: details.memoryDisplay,
     ...(hint?.runtimePercentile !== undefined ? { runtimePercentile: hint.runtimePercentile } : {}),
@@ -79,4 +77,21 @@ export async function captureSubmission(
     ...(session.elapsedSec !== undefined ? { elapsedSec: session.elapsedSec } : {}),
   };
   return { status: 'accepted', solve };
+}
+
+/** The facts every captured submission carries, accepted or not. */
+function identify(submissionId: string, slug: string, question: QuestionInfo, details: SubmissionDetails) {
+  return {
+    submissionId,
+    slug,
+    questionId: question.questionId,
+    frontendId: question.frontendId,
+    title: question.title,
+    difficulty: question.difficulty,
+    tags: question.tags,
+    isPaidOnly: question.isPaidOnly,
+    lang: details.lang,
+    code: details.code,
+    submittedAt: details.timestamp,
+  };
 }
