@@ -11,6 +11,8 @@ First public release.
 - Edit notes for solved problems from the toolbar popup.
 - Solving a problem again keeps every attempt's own code and notes; the README table lists the
   latest solves first.
+- Optionally (off by default) commits missed attempts, numbered, with a history in each
+  problem's folder.
 - Offline and failed uploads stay queued and retry.
 - Light and dark popup themes.
 - Developer mode: a scratchpad and a "Copy LeetResume log" button on problem pages.

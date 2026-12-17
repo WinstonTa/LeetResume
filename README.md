@@ -24,6 +24,8 @@ from your browser to GitHub.
 ## Features
 
 - **One commit per solve**, with a README table and a machine-readable index.
+- **Missed attempts, if you want them**: each wrong answer committed and numbered, so the path to
+  the solution is on record.
 - **A scratchpad while solving** (turn on Developer mode), so you can think out loud.
 - **Notes you can edit later**: pattern, time and space complexity, takeaway.
 - **Sign in with GitHub**, limited to the repositories you choose.
@@ -89,7 +91,14 @@ Public means anyone can read your solutions and notes. Then click the LeetResume
   seconds. Typing extends the wait, up to 15 minutes after the submission.
 - **Edit later** from the popup, under **Notes for solved problems**.
 
-Only solutions accepted after you install are saved; there is no import of past submissions.
+Only submissions made after you install are saved; there is no import of past ones.
+
+### Missed attempts
+
+Switch on **Save missed attempts** in the popup and every submission LeetCode rejects gets its
+own commit, such as `attempt #2: 1. Two Sum (Wrong Answer, python3)`. The problem's folder
+gets a numbered history, and the numbers start again after each accept. Misses never count as
+solves. It is off by default; in a public repository, anyone can read them.
 
 ## Your data
 
@@ -97,7 +106,8 @@ Only solutions accepted after you install are saved; there is no import of past 
 README.md                          a table of everything solved, between markers
 leetcode-index.json                every problem, solve and note
 problems/0001-two-sum/solution.py  the latest code, one file per problem and language
-problems/0001-two-sum/attempts/    the code of every accepted attempt, never overwritten
+problems/0001-two-sum/attempts/    the code of each saved attempt, never overwritten
+problems/0001-two-sum/README.md    numbered history, only for problems with saved misses
 ```
 
 An abridged `leetcode-index.json`:

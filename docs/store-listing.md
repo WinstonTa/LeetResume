@@ -22,6 +22,7 @@ Copy these into the developer dashboard. Check the two URLs exist before submitt
 > or you can skip. The solution and your notes then land in one commit, with a README table
 > and a machine-readable index of everything you have solved.
 >
+> - Optionally, save missed attempts too, numbered, so the path to the answer is on record
 > - An optional scratchpad on problem pages (Developer mode), to think out loud while solving
 > - Edit notes for any solved problem later, from the toolbar
 > - Solves wait safely on your device if you are offline or not set up yet
@@ -29,7 +30,7 @@ Copy these into the developer dashboard. Check the two URLs exist before submitt
 > - No LeetResume server, no analytics: data goes from your browser to your repository
 >
 > You need a GitHub account and a repository. Sign in with GitHub and choose that repository,
-> or paste an access token limited to it. Only solutions accepted after installing are saved.
+> or paste an access token limited to it. Only submissions made after installing are saved.
 >
 > LeetResume is an independent project, not affiliated with or endorsed by LeetCode or GitHub.
 
@@ -43,8 +44,8 @@ Copy these into the developer dashboard. Check the two URLs exist before submitt
 
 **Single purpose:**
 
-> Save the user's accepted LeetCode solutions, with the user's notes about them, to a GitHub
-> repository the user chooses.
+> Save the user's LeetCode solutions, with the user's notes about them, to a GitHub
+> repository the user chooses. Failed attempts are included only if the user switches that on.
 
 **Permission justifications:**
 
@@ -53,7 +54,7 @@ Copy these into the developer dashboard. Check the two URLs exist before submitt
 | `storage` | Keeps the user's GitHub settings, scratchpad drafts, and solutions waiting to be uploaded, so none are lost. |
 | `alarms` | Uploads a held solution when its note-taking window ends and retries uploads that failed. |
 | Optional host access (`github.com/login/*`) | Requested when the user clicks "Sign in with GitHub", to run GitHub's device sign-in. |
-| Host access (`leetcode.com/problems/*`, `leetcode.com/contest/*/problems/*`) | Detects the user's own submissions on problem pages, reads the accepted solution, and shows the notes panel. |
+| Host access (`leetcode.com/problems/*`, `leetcode.com/contest/*/problems/*`) | Detects the user's own submissions on problem pages, reads the submitted solution, and shows the notes panel. |
 
 The interceptor content script runs in the page's main world. If asked why: it only
 observes the page's own submit and result requests to learn that a submission happened;

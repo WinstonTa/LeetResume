@@ -4,7 +4,7 @@ title: LeetResume privacy policy
 
 # LeetResume privacy policy
 
-_Last updated: 16 December 2026_
+_Last updated: 17 December 2026_
 
 LeetResume is a browser extension that saves your accepted LeetCode solutions, and your
 notes about them, to a GitHub repository that you choose. It has **no server of its own**.
@@ -23,8 +23,12 @@ problem pages). There it:
 - records how many attempts you made, the verdicts of failed attempts, and the time since
   you opened the problem.
 
-It does not read your LeetCode password, profile or old submissions, and it does not store
-the code or test cases of failed attempts.
+It does not read your LeetCode password, profile or old submissions, or LeetCode's test cases.
+
+**Failed submissions.** By default their code is not stored or uploaded; only the verdicts go
+with the accepted solution. If you switch on **Save missed attempts** in the popup, each
+submission LeetCode does not accept is also committed to your repository: its code, language,
+time, verdict, how many tests passed, and the problem's details.
 
 ## What is stored on your device
 
@@ -36,7 +40,7 @@ In the extension's local storage (`chrome.storage.local`), which is not synced b
 - note edits waiting to be uploaded;
 - scratchpad drafts (the 50 most recent problems);
 - the status of the last upload;
-- your appearance and Developer mode choices.
+- your appearance, Developer mode and missed-attempts choices.
 
 Tokens are stored **unencrypted**. Anyone who can read your browser profile can read them.
 
@@ -64,7 +68,8 @@ is sent anywhere; you decide whether to paste it into a bug report.
 
 Nothing is sent anywhere else. A commit contains your solution code, your notes, problem
 details, submission ids and times, attempts, failed verdicts, solving time, runtime and
-memory figures, and your timezone.
+memory figures, and your timezone. With **Save missed attempts** on, it also contains the code and
+verdict of submissions that were not accepted.
 
 **If your repository is public, all of that is public.** Choose a private repository if you
 do not want that. GitHub's handling of the data is covered by
