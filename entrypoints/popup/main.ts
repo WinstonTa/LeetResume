@@ -9,6 +9,7 @@ import { initNotesEditor } from './notes-editor';
 import { initSignIn } from './sign-in';
 import { initThemeToggle } from './theme-toggle';
 import { DEVELOPER_MODE_KEY } from '../../core/developer-mode';
+import { SAVE_MISSES_KEY } from '../../core/missed-attempts';
 import { GITHUB_APP, LOGIN_ORIGIN, VERIFICATION_URL } from '../../core/auth/config';
 import { AUTH_KEY, readAuthState } from '../../core/auth/session';
 
@@ -30,6 +31,9 @@ const message = $('message');
 const developerMode = $<HTMLInputElement>('developer-mode');
 
 initThemeToggle($('theme'));
+const saveMisses = $<HTMLInputElement>('save-misses');
+void storage.get(SAVE_MISSES_KEY).then((on) => (saveMisses.checked = on === true));
+saveMisses.addEventListener('change', () => void storage.set(SAVE_MISSES_KEY, saveMisses.checked));
 void storage.get(DEVELOPER_MODE_KEY).then((on) => (developerMode.checked = on === true));
 developerMode.addEventListener('change', () => void storage.set(DEVELOPER_MODE_KEY, developerMode.checked));
 
