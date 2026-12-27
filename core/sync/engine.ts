@@ -4,7 +4,9 @@ import type { CapturedSolve } from '../leetcode/types';
 import { GitHubError, type GitHubClient, type TreeEntry } from './github';
 import type { NoteEdit } from '../note-edits';
 import { applyNoteEdits, applySolves, emptyIndex } from './index-update';
-import { mergeReadme, renderReadmeBlock } from './readme';
+import { problemDir } from '../contract/paths';
+import { numberedAttempts, renderAttemptLog } from './attempt-log';
+import { mergeReadme, README_END, README_START, renderReadmeBlock } from './readme';
 
 export const INDEX_PATH = 'leetcode-index.json';
 export const README_PATH = 'README.md';
@@ -34,15 +36,24 @@ const describe = (s: CapturedSolve) => `${s.frontendId}. ${s.title} (${s.difficu
 const SUBJECT_MAX = 72;
 
 /** Names the actual problems solved, so the git log reads as a record of the work. */
-export function commitMessage(solves: CapturedSolve[]): string {
-  if (solves.length === 1) return `solve: ${describe(solves[0]!)}`;
-  const titles = solves.map((s) => s.title);
-  let subject = `solve: ${titles.join(', ')}`;
-  if (subject.length > SUBJECT_MAX) {
-    const shown = titles.slice(0, 2).join(', ');
-    subject = `solve: ${shown} and ${titles.length - 2} more`;
+export function commitMessage(solves: CapturedSolve[], index?: LeetcodeIndex): string {
+  const numberOf = (s: CapturedSolve) =>
+    index ? (numberedAttempts(index, s.slug).find((a) => a.submissionId === s.submissionId)?.number ?? 1) : 1;
+  const line = (s: CapturedSolve) => {
+    const n = numberOf(s);
+    if (s.failed) return `attempt #${n}: ${s.frontendId}. ${s.title} (${s.failed.status}, ${s.lang})`;
+    return n > 1 ? `${describe(s)}, attempt #${n}` : describe(s);
+  };
+  if (solves.length === 1) return solves[0]!.failed ? line(solves[0]!) : `solve: ${line(solves[0]!)}`;
+
+  const solved = solves.filter((s) => !s.failed);
+  const prefix = solved.length ? 'solve' : 'attempt';
+  const titles = [...new Set((solved.length ? solved : solves).map((s) => s.title))];
+  let subject = `${prefix}: ${titles.join(', ')}`;
+  if (subject.length > SUBJECT_MAX && titles.length > 2) {
+    subject = `${prefix}: ${titles.slice(0, 2).join(', ')} and ${titles.length - 2} more`;
   }
-  return `${subject}\n\n${solves.map((s) => `- ${describe(s)}`).join('\n')}`;
+  return `${subject}\n\n${solves.map((s) => `- ${line(s)}`).join('\n')}`;
 }
 
 export async function readIndex(client: GitHubClient, head: string, config: SyncConfig, now: number): Promise<LeetcodeIndex> {
@@ -96,10 +107,23 @@ export async function syncSolves(
     const files = new Map<string, string>();
     for (const s of applied.written) files.set(applied.index.problems[s.slug]!.solutions[s.lang]!.path, withNewline(s.code));
     // Every attempt also keeps its own copy, which no later solve replaces.
-    const attemptPaths = new Map(applied.index.activity.map((a) => [a.submissionId, a.path]));
+    const attemptPaths = new Map(
+      [...applied.index.activity, ...(applied.index.failedAttempts ?? [])].map((a) => [a.submissionId, a.path]),
+    );
     for (const s of applied.recorded) files.set(attemptPaths.get(s.submissionId)!, withNewline(s.code));
     files.set(INDEX_PATH, `${JSON.stringify(applied.index, null, 2)}\n`);
     if (readme.ok) files.set(README_PATH, readme.text);
+    // A problem with saved misses keeps a numbered history in its folder.
+    const missed = new Set((applied.index.failedAttempts ?? []).map((a) => a.slug));
+    for (const s of new Map(applied.recorded.filter((r) => missed.has(r.slug)).map((r) => [r.slug, r])).values()) {
+      const path = `${problemDir(s.frontendId, s.slug)}/README.md`;
+      const block = [README_START, renderAttemptLog(applied.index, s.slug, s.frontendId), README_END].join('\n');
+      const existing = await client.getFileText(path, head);
+      const merged =
+        existing === null ? { ok: true as const, text: `# ${s.frontendId}. ${s.title}\n\n${block}\n` } : mergeReadme(existing, block);
+      if (merged.ok) files.set(path, merged.text);
+      else warnings.push(`${path}: ${merged.reason}`);
+    }
 
     const entries: TreeEntry[] = [];
     const blobs = new Map<string, string>(); // the latest solution and its attempt copy share one
@@ -110,7 +134,7 @@ export async function syncSolves(
     }
 
     const tree = await client.createTree(await client.getCommitTree(head), entries);
-    const commit = await client.createCommit(commitMessage(solves), tree, head);
+    const commit = await client.createCommit(commitMessage(applied.recorded.length ? applied.recorded : solves, applied.index), tree, head);
     try {
       await client.fastForward(branch, commit);
     } catch (error) {

@@ -67,6 +67,27 @@ export interface ActivityEntry {
   notes?: Notes;
 }
 
+/** A submission LeetCode did not accept. Self-contained: the problem may never have been solved. */
+export interface FailedAttempt {
+  slug: string;
+  frontendId: string;
+  title: string;
+  difficulty: Difficulty;
+  tags: string[];
+  /** YYYY-MM-DD in the index timezone. */
+  date: string;
+  /** Unix seconds. */
+  at: number;
+  lang: string;
+  submissionId: string;
+  status: string;
+  testsPassed?: number;
+  testsTotal?: number;
+  path: string;
+  /** What was written about this miss; never part of `Problem.notes`. */
+  notes?: Notes;
+}
+
 export interface LeetcodeIndex {
   version: 1;
   /** IANA zone, e.g. America/Los_Angeles. */
@@ -76,4 +97,6 @@ export interface LeetcodeIndex {
   problems: Record<string, Problem>;
   /** Append-only, oldest first. */
   activity: ActivityEntry[];
+  /** Oldest first. Absent unless the author saves missed attempts. */
+  failedAttempts?: FailedAttempt[];
 }

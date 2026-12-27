@@ -235,3 +235,57 @@ describe('a disconnected tab', () => {
     expect(q<HTMLTextAreaElement>('#thought').value).toBe('use a map');
   });
 });
+
+describe('after a missed submission', () => {
+  const miss = (submissionId = '1') => ({ submissionId, slug: 'two-sum', title: 'Two Sum', releaseAt: NOW + 90_000, missed: 'Wrong Answer' });
+
+  beforeEach(async () => {
+    drafts['two-sum'] = 'my scratchpad';
+    panel.setProblem('two-sum');
+    await flush();
+  });
+
+  it('asks what happened, in an empty box', async () => {
+    panel.showSolved(miss());
+    await flush();
+    expect(q('.title').textContent).toBe('Wrong Answer: Two Sum');
+    expect(q('.thought-label').textContent).toBe('What happened?');
+    expect(q<HTMLTextAreaElement>('#thought').value).toBe('');
+  });
+
+  it('saves the note to that attempt and leaves the scratchpad alone', async () => {
+    panel.showSolved(miss());
+    type('#thought', 'off by one');
+    q<HTMLButtonElement>('.save').click();
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(deps.submit).toHaveBeenCalledWith('1', { thoughtProcess: 'off by one' });
+    expect(drafts['two-sum']).toBe('my scratchpad');
+    expect(q<HTMLTextAreaElement>('#thought').value).toBe('my scratchpad');
+  });
+
+  it('keeps what was typed when the next submission arrives first', async () => {
+    panel.showSolved(miss('1'));
+    type('#thought', 'off by one');
+    panel.showSolved(miss('2'));
+    await flush();
+    expect(deps.submit).toHaveBeenCalledWith('1', { thoughtProcess: 'off by one' });
+    expect(q<HTMLTextAreaElement>('#thought').value).toBe('');
+  });
+
+  it('gives the accept form the scratchpad, not the miss note', async () => {
+    panel.showSolved(miss('1'));
+    type('#thought', 'off by one');
+    panel.showSolved({ submissionId: '2', slug: 'two-sum', title: 'Two Sum', releaseAt: NOW + 90_000 });
+    await flush();
+    expect(q<HTMLTextAreaElement>('#thought').value).toBe('my scratchpad');
+  });
+
+  it('is not closed by the previous form finishing', async () => {
+    panel.showSolved(miss('1'));
+    q<HTMLButtonElement>('.skip').click();
+    await flush();
+    panel.showSolved(miss('2'));
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(q<HTMLElement>('.card').hidden).toBe(false);
+  });
+});

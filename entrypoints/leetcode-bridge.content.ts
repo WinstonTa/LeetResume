@@ -16,6 +16,7 @@ import type { QuestionInfo } from '../core/leetcode/types';
 import { parsePageMessage, type BackgroundReply, type RuntimeMessage } from '../core/messages';
 import { DEVELOPER_MODE_KEY, followDeveloperMode } from '../core/developer-mode';
 import { DraftStore } from '../core/drafts';
+import { SAVE_MISSES_KEY } from '../core/missed-attempts';
 import { tabStorage } from '../core/tab-storage';
 import { mountDiagnosticsButton } from '../ui/diagnostics-button';
 import { mountNotesPanel, type NotesPanel } from '../ui/notes-panel';
@@ -61,6 +62,7 @@ export default defineContentScript({
     const deps: CaptureDeps = {
       hints,
       attempts,
+      saveMisses: async () => (await browser.storage.local.get(SAVE_MISSES_KEY))[SAVE_MISSES_KEY] === true,
       now: () => Date.now(),
       sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
       fetchDetails: async (id) =>
@@ -138,6 +140,23 @@ export default defineContentScript({
           }
         } else if (outcome.status === 'not-accepted') {
           log.info(`submission ${submissionId}: ${outcome.label}, recorded as a failed attempt`);
+          if (outcome.missError) {
+            log.warn(`missed attempt ${submissionId} not saved: ${outcome.missError}`);
+            panel?.showNotSaved();
+          }
+          if (outcome.miss) {
+            const reply = await send({ type: 'solve-captured', solve: outcome.miss });
+            if (reply?.ok) {
+              if (reply.added && reply.releaseAt !== undefined) {
+                const { slug: missed, title } = outcome.miss;
+                panel?.showSolved({ submissionId, slug: missed, title, releaseAt: reply.releaseAt, missed: outcome.label });
+              }
+              log.info(`missed attempt ${submissionId} queued`);
+            } else {
+              log.warn(`the background worker did not confirm missed attempt ${submissionId}`, reply ?? 'no reply');
+              panel?.showNotSaved();
+            }
+          }
         } else {
           log.warn(`could not capture submission ${submissionId}:`, outcome);
           panel?.showNotSaved();

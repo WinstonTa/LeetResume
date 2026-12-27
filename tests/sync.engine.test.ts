@@ -310,3 +310,31 @@ describe('commitMessage', () => {
     expect(msg).toContain('- 5. Container With Most Water');
   });
 });
+
+describe('syncSolves: missed attempts', () => {
+  beforeEach(() => fake.seed({ 'README.md': '# My LeetCode\n' }));
+  const miss = () => makeSolve({ submissionId: '900', submittedAt: 1797343100, code: 'wrong', failed: { status: 'Wrong Answer' } });
+
+  it('commits a miss with its code and a numbered log, and no solution file', async () => {
+    await run([miss()]);
+    expect(fake.paths()).toEqual([
+      'README.md',
+      'leetcode-index.json',
+      'problems/0001-two-sum/README.md',
+      'problems/0001-two-sum/attempts/900.py',
+    ]);
+    expect(fake.message(fake.head()!)).toBe('attempt #1: 1. Two Sum (Wrong Answer, python3)');
+    expect(validateIndex(indexOf()).ok).toBe(true);
+  });
+
+  it('adds the accept to the same log and leaves the author’s text there alone', async () => {
+    await run([miss()]);
+    const path = 'problems/0001-two-sum/README.md';
+    fake.seed({ [path]: `${fake.file(path)}\nMy own remark.\n` });
+    await run();
+    expect(fake.message(fake.head()!)).toBe('solve: 1. Two Sum (Easy, python3), attempt #2');
+    expect(fake.file(path)).toContain('| #2 |');
+    expect(fake.file(path)).toContain('My own remark.');
+    expect(fake.file('problems/0001-two-sum/attempts/900.py')).toBe('wrong\n');
+  });
+});

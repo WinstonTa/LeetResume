@@ -12,6 +12,9 @@ export interface FinalVerdict {
   memoryPercentile?: number;
   /** Unix seconds the judge finished (from task_finish_time, which is milliseconds). */
   judgedAtSec?: number;
+  /** How far a run got, e.g. 50 of 66. Null for compile errors. */
+  testsPassed?: number;
+  testsTotal?: number;
 }
 
 export type CheckResult =
@@ -45,6 +48,12 @@ export function toPercentile(v: unknown): number | undefined {
   return Math.round(v * 1e4) / 1e4;
 }
 
+/** A test tally that makes sense (0 <= passed <= total, total > 0), or nothing. */
+export function toTestCounts(passed: unknown, total: unknown): { testsPassed?: number; testsTotal?: number } {
+  const whole = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+  return whole(passed) && whole(total) && total > 0 && passed <= total ? { testsPassed: passed, testsTotal: total } : {};
+}
+
 /**
  * @param body parsed JSON of a check response
  * @param expectedId submission id from the request URL, used if the body omits it
@@ -76,5 +85,6 @@ export function parseCheckBody(body: unknown, expectedId?: string): CheckResult 
     runtimePercentile: toPercentile(body.runtime_percentile),
     memoryPercentile: toPercentile(body.memory_percentile),
     judgedAtSec: typeof finish === 'number' && Number.isFinite(finish) && finish > 0 ? Math.floor(finish / 1000) : undefined,
+    ...toTestCounts(body.total_correct, body.total_testcases),
   };
 }

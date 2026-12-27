@@ -78,6 +78,14 @@ describe('parseRuntimeMessage', () => {
     expect(parseRuntimeMessage({ type: 'solve-captured', solve })).toEqual({ type: 'solve-captured', solve });
   });
 
+  it('keeps a missed attempt marked as missed, and rejects a malformed mark', () => {
+    const missed = { ...solve, failed: { status: 'Wrong Answer', testsPassed: 50, testsTotal: 66 } };
+    expect(parseRuntimeMessage({ type: 'solve-captured', solve: missed })).toEqual({ type: 'solve-captured', solve: missed });
+    for (const failed of ['yes', {}, { status: '' }]) {
+      expect(parseRuntimeMessage({ type: 'solve-captured', solve: { ...solve, failed } })).toBeNull();
+    }
+  });
+
   it('accepts sync-now and ignores extra fields', () => {
     expect(parseRuntimeMessage({ type: 'sync-now', solve: 'junk' })).toEqual({ type: 'sync-now' });
   });
